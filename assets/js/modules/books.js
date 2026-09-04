@@ -56,9 +56,9 @@ class BookTriadModule {
   async loadAllBooks() {
     try {
       const [resPlayer, resMonsters, resDm] = await Promise.all([
-        fetch('data/player_rules.json'),
-        fetch('data/monsters.json'),
-        fetch('data/dm_rules.json')
+        fetch('data/player_rules.json?v=5'),
+        fetch('data/monsters.json?v=5'),
+        fetch('data/dm_rules.json?v=5')
       ]);
 
       if (resPlayer.ok) this.booksData.player = await resPlayer.json();
@@ -119,6 +119,19 @@ class BookTriadModule {
                   data-player-cat="${cat}" 
                   class="px-2.5 py-1 rounded-md text-[11px] font-bold transition-all ${this.selectedCategory === cat ? 'bg-amber-500/20 text-amber-300 border border-amber-500/50 shadow' : 'bg-slate-950 text-slate-400 hover:text-slate-200 border border-slate-800'}">
                   ${cat === 'all' ? '🌟 Todas as Seções' : cat}
+                </button>
+              `).join('')}
+            </div>
+          ` : ''}
+
+          <!-- Category Pills for DM Guide -->
+          ${this.activeBook === 'dm' ? `
+            <div class="flex flex-wrap gap-1.5 pt-3 border-t border-slate-800/80 mt-3">
+              ${['all', 'Itens Mágicos', 'Armadilhas', 'Encontros & ND', 'Tesouros', 'Planos', 'Regras Ambientais', 'Regras Opcionais'].map(cat => `
+                <button 
+                  data-dm-cat="${cat}" 
+                  class="px-2.5 py-1 rounded-md text-[11px] font-bold transition-all ${this.selectedCategory === cat ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/50 shadow' : 'bg-slate-950 text-slate-400 hover:text-slate-200 border border-slate-800'}">
+                  ${cat === 'all' ? '🏰 Todas as Seções' : cat}
                 </button>
               `).join('')}
             </div>
@@ -189,9 +202,24 @@ class BookTriadModule {
     }
 
     if (this.activeBook === 'dm') {
-      const sections = data.sections || [];
+      let sections = data.sections || [];
+      if (this.selectedCategory && this.selectedCategory !== 'all') {
+        sections = sections.filter(sec => (sec.category || '').toLowerCase() === this.selectedCategory.toLowerCase());
+      }
+      if (q) {
+        sections = sections.filter(sec => {
+          const matchSec = sec.title.toLowerCase().includes(q) || (sec.content || '').toLowerCase().includes(q) || (sec.category || '').toLowerCase().includes(q);
+          const matchItems = (sec.items || []).some(i => i.name.toLowerCase().includes(q) || (i.desc || '').toLowerCase().includes(q) || (i.rarity || '').toLowerCase().includes(q));
+          const matchTraps = (sec.traps || []).some(tr => tr.name.toLowerCase().includes(q) || (tr.danger || '').toLowerCase().includes(q) || (tr.effect || '').toLowerCase().includes(q));
+          const matchGuide = (sec.guidelines || []).some(g => g.topic.toLowerCase().includes(q) || (g.text || '').toLowerCase().includes(q));
+          return matchSec || matchItems || matchTraps || matchGuide;
+        });
+      }
+      if (sections.length === 0) {
+        return '<p class="text-slate-500 p-2 text-center text-xs">Nenhum capítulo do Mestre encontrado com esse filtro.</p>';
+      }
       return sections.map(sec => `
-        <a href="#sec_${sec.id}" class="block p-2 rounded-lg hover:bg-slate-800 text-slate-300 hover:text-amber-300 transition-colors">
+        <a href="#sec_${sec.id}" class="block p-2 rounded-lg hover:bg-slate-800 text-slate-300 hover:text-cyan-300 transition-colors">
           <div class="font-bold flex items-center gap-1.5">
             <span>${sec.icon || '🏰'}</span>
             <span>${escapeHtml(sec.title)}</span>
@@ -363,7 +391,29 @@ class BookTriadModule {
 
     // 3. Livro do Mestre (Dungeon Master's Guide)
     if (this.activeBook === 'dm') {
-      const sections = data.sections || [];
+      let sections = data.sections || [];
+      if (this.selectedCategory && this.selectedCategory !== 'all') {
+        sections = sections.filter(sec => (sec.category || '').toLowerCase() === this.selectedCategory.toLowerCase());
+      }
+      if (q) {
+        sections = sections.filter(sec => {
+          const matchSec = sec.title.toLowerCase().includes(q) || (sec.content || '').toLowerCase().includes(q) || (sec.category || '').toLowerCase().includes(q);
+          const matchItems = (sec.items || []).some(i => i.name.toLowerCase().includes(q) || (i.desc || '').toLowerCase().includes(q) || (i.rarity || '').toLowerCase().includes(q));
+          const matchTraps = (sec.traps || []).some(tr => tr.name.toLowerCase().includes(q) || (tr.danger || '').toLowerCase().includes(q) || (tr.effect || '').toLowerCase().includes(q));
+          const matchGuide = (sec.guidelines || []).some(g => g.topic.toLowerCase().includes(q) || (g.text || '').toLowerCase().includes(q));
+          return matchSec || matchItems || matchTraps || matchGuide;
+        });
+      }
+
+      if (sections.length === 0) {
+        return `
+          <div class="text-center py-20 text-slate-500 space-y-2">
+            <p class="text-base font-arcane text-cyan-400">Nenhum capítulo ou regra do Mestre encontrada</p>
+            <p class="text-xs">Tente buscar por termos como "Vorpal", "Armadilha", "Orçamento de XP", "Tesouro", "Astral" ou "Flanquear".</p>
+          </div>
+        `;
+      }
+
       return `
         <div class="space-y-8">
           <div class="pb-4 border-b border-cyan-500/30">
@@ -374,22 +424,48 @@ class BookTriadModule {
             <p class="text-[11px] text-slate-500 mt-0.5">${escapeHtml(data.attribution)}</p>
           </div>
 
-          ${sections.map(sec => `
+          ${sections.map(sec => {
+            let filteredItems = sec.items || [];
+            let filteredTraps = sec.traps || [];
+            let filteredGuidelines = sec.guidelines || [];
+
+            if (q) {
+              const secMatches = sec.title.toLowerCase().includes(q) || (sec.category || '').toLowerCase().includes(q);
+              if (!secMatches) {
+                filteredItems = filteredItems.filter(i => i.name.toLowerCase().includes(q) || (i.desc || '').toLowerCase().includes(q) || (i.rarity || '').toLowerCase().includes(q));
+                filteredTraps = filteredTraps.filter(tr => tr.name.toLowerCase().includes(q) || (tr.danger || '').toLowerCase().includes(q) || (tr.effect || '').toLowerCase().includes(q));
+                filteredGuidelines = filteredGuidelines.filter(g => g.topic.toLowerCase().includes(q) || (g.text || '').toLowerCase().includes(q));
+              }
+            }
+
+            return `
             <div id="sec_${sec.id}" class="space-y-4 pt-2">
-              <h3 class="font-arcane font-bold text-lg text-slate-100 flex items-center gap-2 pb-2 border-b border-slate-800">
-                <span>${sec.icon || '🏰'}</span>
-                <span>${escapeHtml(sec.title)}</span>
-              </h3>
+              <div class="flex items-center justify-between pb-2 border-b border-slate-800">
+                <h3 class="font-arcane font-bold text-lg text-slate-100 flex items-center gap-2">
+                  <span>${sec.icon || '🏰'}</span>
+                  <span>${escapeHtml(sec.title)}</span>
+                </h3>
+                <span class="text-xs px-2.5 py-0.5 rounded-full bg-cyan-950/80 text-cyan-300 border border-cyan-700/50 font-mono font-semibold">
+                  ${escapeHtml(sec.category)}
+                </span>
+              </div>
+
+              ${sec.content ? `
+                <div class="text-xs text-slate-300 leading-relaxed font-sans prose prose-invert max-w-none">
+                  ${this.formatMarkdown(sec.content)}
+                </div>
+              ` : ''}
 
               <!-- Magic Items -->
-              ${sec.items ? `
-                <div class="space-y-3">
-                  ${sec.items.map(i => `
-                    <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800/80 space-y-1">
-                      <div class="flex items-center justify-between text-xs">
+              ${filteredItems.length > 0 ? `
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                  ${filteredItems.map(i => `
+                    <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800/80 space-y-1.5 hover:border-cyan-500/40 transition-colors">
+                      <div class="flex items-center justify-between text-xs gap-2">
                         <h4 class="font-arcane font-bold text-sm text-amber-300">${escapeHtml(i.name)}</h4>
-                        <span class="text-purple-400 font-semibold">${escapeHtml(i.rarity)} • ${escapeHtml(i.type)}</span>
+                        <span class="text-purple-400 font-semibold text-[11px] whitespace-nowrap">${escapeHtml(i.rarity)}</span>
                       </div>
+                      <div class="text-[10px] text-cyan-400 font-mono">${escapeHtml(i.type)}</div>
                       <p class="text-xs text-slate-300 leading-relaxed">${escapeHtml(i.desc)}</p>
                     </div>
                   `).join('')}
@@ -397,17 +473,17 @@ class BookTriadModule {
               ` : ''}
 
               <!-- Traps -->
-              ${sec.traps ? `
-                <div class="space-y-3">
-                  ${sec.traps.map(tr => `
-                    <div class="p-4 rounded-xl bg-slate-950/70 border border-red-950/60 space-y-1">
-                      <div class="flex items-center justify-between text-xs">
+              ${filteredTraps.length > 0 ? `
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                  ${filteredTraps.map(tr => `
+                    <div class="p-4 rounded-xl bg-slate-950/70 border border-red-950/60 space-y-2 hover:border-red-600/50 transition-colors">
+                      <div class="flex items-center justify-between text-xs gap-2">
                         <h4 class="font-arcane font-bold text-sm text-red-400">${escapeHtml(tr.name)}</h4>
-                        <span class="text-slate-400">${escapeHtml(tr.danger)}</span>
+                        <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-red-950 text-red-300 border border-red-800/60">${escapeHtml(tr.danger)}</span>
                       </div>
-                      <div class="text-xs text-slate-300 space-y-0.5 pt-1">
-                        <div><strong>Detecção:</strong> ${escapeHtml(tr.detection)}</div>
-                        <div><strong>Gatilho:</strong> ${escapeHtml(tr.trigger)}</div>
+                      <div class="text-xs text-slate-300 space-y-1 pt-1 bg-slate-900/60 p-2.5 rounded border border-slate-800/80">
+                        <div><strong class="text-amber-300">Detecção:</strong> ${escapeHtml(tr.detection)}</div>
+                        <div><strong class="text-amber-300">Gatilho:</strong> ${escapeHtml(tr.trigger)}</div>
                         <div class="text-red-200"><strong>Efeito:</strong> ${escapeHtml(tr.effect)}</div>
                       </div>
                     </div>
@@ -416,18 +492,23 @@ class BookTriadModule {
               ` : ''}
 
               <!-- Guidelines -->
-              ${sec.guidelines ? `
-                <div class="space-y-3">
-                  ${sec.guidelines.map(g => `
-                    <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800/80 space-y-2">
-                      <h4 class="font-arcane font-bold text-sm text-cyan-300">${escapeHtml(g.topic)}</h4>
-                      <div class="text-xs text-slate-300 leading-relaxed whitespace-pre-line">${escapeHtml(g.text)}</div>
+              ${filteredGuidelines.length > 0 ? `
+                <div class="space-y-4">
+                  ${filteredGuidelines.map(g => `
+                    <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800/80 space-y-2 hover:border-cyan-500/30 transition-colors">
+                      <h4 class="font-arcane font-bold text-sm text-cyan-300 flex items-center gap-2">
+                        <span>📜</span> ${escapeHtml(g.topic)}
+                      </h4>
+                      <div class="text-xs text-slate-300 leading-relaxed space-y-2 whitespace-pre-line font-sans">
+                        ${this.formatMarkdown(g.text)}
+                      </div>
                     </div>
                   `).join('')}
                 </div>
               ` : ''}
             </div>
-          `).join('')}
+            `;
+          }).join('')}
         </div>
       `;
     }
@@ -451,6 +532,16 @@ class BookTriadModule {
     this.container.querySelectorAll('[data-player-cat]').forEach(btn => {
       btn.addEventListener('click', () => {
         this.selectedCategory = btn.dataset.playerCat;
+        sound.playClick();
+        this.render();
+        this.bindEvents();
+      });
+    });
+
+    // DM category filters
+    this.container.querySelectorAll('[data-dm-cat]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        this.selectedCategory = btn.dataset.dmCat;
         sound.playClick();
         this.render();
         this.bindEvents();

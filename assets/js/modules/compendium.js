@@ -19,6 +19,8 @@ class CompendiumModule {
       factions: []
     };
     this.activeCategory = 'all'; // 'all' | 'monsters' | 'locations' | 'spells' | 'items' | 'factions'
+    this.spellCircleFilter = 'all'; // 'all' | 0..9
+    this.spellSchoolFilter = 'all'; // 'all' | 'Evocação' etc.
     this.searchQuery = '';
     this.selectedItem = null;
   }
@@ -34,9 +36,10 @@ class CompendiumModule {
 
   async loadData() {
     try {
-      const [resLore, resMonsters] = await Promise.all([
-        fetch('data/lore.json'),
-        fetch('data/monsters.json').catch(() => null)
+      const [resLore, resMonsters, resSpells] = await Promise.all([
+        fetch('data/lore.json?v=5'),
+        fetch('data/monsters.json?v=5').catch(() => null),
+        fetch('data/spells.json?v=5').catch(() => null)
       ]);
 
       let loreJson = {};
@@ -56,10 +59,23 @@ class CompendiumModule {
         monstersList = Array.from(map.values());
       }
 
+      let spellsList = loreJson.spells || [];
+      if (resSpells && resSpells.ok) {
+        const sData = await resSpells.json();
+        const rawSpells = sData.spells || (Array.isArray(sData) ? sData : []);
+        const map = new Map();
+        rawSpells.forEach(s => map.set(s.id || s.name, s));
+        spellsList.forEach(s => {
+          const key = s.id || s.name;
+          if (!map.has(key)) map.set(key, s);
+        });
+        spellsList = Array.from(map.values());
+      }
+
       this.data = {
         monsters: monstersList,
         locations: loreJson.locations || [],
-        spells: loreJson.spells || [],
+        spells: spellsList,
         items: loreJson.items || [],
         factions: loreJson.factions || []
       };
@@ -93,8 +109,12 @@ class CompendiumModule {
 
     if (this.activeCategory === 'all' || this.activeCategory === 'spells') {
       this.data.spells.forEach(s => {
-        if (!q || s.name.toLowerCase().includes(q) || s.school.toLowerCase().includes(q) || (s.desc && s.desc.toLowerCase().includes(q))) {
-          itemsToDisplay.push({ ...s, _category: 'spells', _categoryLabel: 'Magia Arcana' });
+        const matchCircle = this.spellCircleFilter === 'all' || String(s.level) === String(this.spellCircleFilter);
+        const matchSchool = this.spellSchoolFilter === 'all' || (s.school && s.school.toLowerCase() === this.spellSchoolFilter.toLowerCase());
+        if (matchCircle && matchSchool) {
+          if (!q || s.name.toLowerCase().includes(q) || (s.school && s.school.toLowerCase().includes(q)) || (s.desc && s.desc.toLowerCase().includes(q)) || (s.classes && s.classes.some(c => c.toLowerCase().includes(q)))) {
+            itemsToDisplay.push({ ...s, _category: 'spells', _categoryLabel: 'Magia Arcana' });
+          }
         }
       });
     }
@@ -157,6 +177,47 @@ class CompendiumModule {
               </button>
             `).join('')}
           </div>
+
+          <!-- Sub-filters for Spells (Circle & School) -->
+          ${this.activeCategory === 'spells' ? `
+            <div class="space-y-2 pt-3 border-t border-purple-500/20 mt-3">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="text-[11px] text-purple-400 font-bold mr-1">Círculo:</span>
+                ${[
+                  { id: 'all', label: 'Todos os Círculos' },
+                  { id: '0', label: 'Truques (0)' },
+                  { id: '1', label: '1º Círculo' },
+                  { id: '2', label: '2º Círculo' },
+                  { id: '3', label: '3º Círculo' },
+                  { id: '4', label: '4º Círculo' },
+                  { id: '5', label: '5º Círculo' },
+                  { id: '6', label: '6º Círculo' },
+                  { id: '7', label: '7º Círculo' },
+                  { id: '8', label: '8º Círculo' },
+                  { id: '9', label: '9º Círculo' }
+                ].map(cir => `
+                  <button 
+                    data-spell-circle="${cir.id}" 
+                    class="px-2 py-0.5 rounded text-[10px] font-semibold transition-all ${this.spellCircleFilter === cir.id ? 'bg-purple-600 text-white shadow font-bold' : 'bg-slate-950 text-slate-400 hover:text-slate-200 border border-slate-800'}">
+                    ${cir.label}
+                  </button>
+                `).join('')}
+              </div>
+
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="text-[11px] text-purple-400 font-bold mr-1">Escola:</span>
+                ${[
+                  'all', 'Abjuração', 'Adivinhação', 'Conjuração', 'Encantamento', 'Evocação', 'Ilusão', 'Necromancia', 'Transmutação'
+                ].map(sch => `
+                  <button 
+                    data-spell-school="${sch}" 
+                    class="px-2 py-0.5 rounded text-[10px] font-semibold transition-all ${this.spellSchoolFilter === sch ? 'bg-amber-500 text-slate-950 shadow font-bold' : 'bg-slate-950 text-slate-400 hover:text-slate-200 border border-slate-800'}">
+                    ${sch === 'all' ? 'Todas as Escolas' : sch}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          ` : ''}
         </div>
 
         <!-- Cards Grid -->
@@ -269,32 +330,41 @@ class CompendiumModule {
 
     if (item._category === 'spells') {
       return `
-        <div class="arcane-card arcane-panel p-5 rounded-xl border border-purple-500/25 flex flex-col justify-between">
+        <div class="arcane-card arcane-panel p-5 rounded-xl border border-purple-500/30 flex flex-col justify-between hover:border-purple-400/60 transition-colors">
           <div>
             <div class="flex items-center justify-between text-xs text-purple-300 font-semibold mb-1">
-              <span>${item.level === 0 ? 'Truque' : `${item.level}º Círculo`}</span>
-              <span class="text-slate-400">${escapeHtml(item.school)}</span>
+              <span class="px-2 py-0.5 rounded bg-purple-950/80 text-purple-300 border border-purple-800/60 text-[10px] font-bold">
+                ${item.level === 0 ? 'Truque' : `${item.level}º Círculo`}
+              </span>
+              <span class="text-amber-400 font-medium text-[11px]">${escapeHtml(item.school)}</span>
             </div>
 
-            <h4 class="font-arcane font-bold text-base text-amber-300 mb-2">
+            <h4 class="font-arcane font-bold text-base text-slate-100 mb-2 mt-1">
               ${escapeHtml(item.name)}
             </h4>
 
-            <div class="text-[11px] text-slate-400 space-y-1 mb-3 bg-slate-950/60 p-2 rounded-lg border border-slate-800">
-              <div>Conjuração: <strong class="text-slate-200">${escapeHtml(item.castTime)}</strong></div>
+            <div class="text-[11px] text-slate-400 space-y-1 mb-3 bg-slate-950/70 p-2.5 rounded-lg border border-slate-800/80">
+              <div>Tempo: <strong class="text-slate-200">${escapeHtml(item.castTime)}</strong></div>
               <div>Alcance: <strong class="text-slate-200">${escapeHtml(item.range)}</strong></div>
               <div>Duração: <strong class="text-slate-200">${escapeHtml(item.duration)}</strong></div>
+              ${item.components ? `<div>Comp.: <span class="font-mono text-slate-300">${escapeHtml(item.components)}</span></div>` : ''}
             </div>
 
-            <p class="text-xs text-slate-300 leading-relaxed line-clamp-3 mb-4">
+            <p class="text-xs text-slate-300 leading-relaxed line-clamp-3 mb-3 font-sans">
               ${escapeHtml(item.desc)}
             </p>
+
+            ${item.classes && item.classes.length > 0 ? `
+              <div class="flex flex-wrap gap-1 mb-4">
+                ${item.classes.map(c => `<span class="px-1.5 py-0.5 rounded bg-slate-900 border border-purple-900/40 text-[9px] text-purple-300 font-medium">${escapeHtml(c)}</span>`).join('')}
+              </div>
+            ` : ''}
           </div>
 
           <button 
             data-view-spell="${item.id}" 
-            class="w-full py-1.5 rounded-lg bg-slate-800 hover:bg-purple-900/50 border border-slate-700 hover:border-purple-500/50 text-xs font-semibold text-purple-200 transition-all">
-            Detalhes da Invocação 🔮
+            class="w-full py-2 rounded-lg bg-purple-950/60 hover:bg-purple-900 border border-purple-700/60 hover:border-purple-500 text-xs font-bold text-purple-200 transition-all flex items-center justify-center gap-1.5 shadow">
+            <span>🔮</span> Detalhes da Invocação
           </button>
         </div>
       `;
@@ -355,6 +425,26 @@ class CompendiumModule {
     this.container.querySelectorAll('.comp-cat-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         this.activeCategory = btn.dataset.compCat;
+        sound.playClick();
+        this.render();
+        this.bindEvents();
+      });
+    });
+
+    // Spell circle filter
+    this.container.querySelectorAll('[data-spell-circle]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        this.spellCircleFilter = btn.dataset.spellCircle;
+        sound.playClick();
+        this.render();
+        this.bindEvents();
+      });
+    });
+
+    // Spell school filter
+    this.container.querySelectorAll('[data-spell-school]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        this.spellSchoolFilter = btn.dataset.spellSchool;
         sound.playClick();
         this.render();
         this.bindEvents();
@@ -577,10 +667,17 @@ class CompendiumModule {
       <div class="flex items-center justify-between pb-3 border-b border-purple-500/40 mb-4">
         <div>
           <h3 class="font-arcane font-black text-xl text-amber-300">${escapeHtml(s.name)}</h3>
-          <span class="text-xs text-purple-400 font-semibold">${s.level === 0 ? 'Truque' : `${s.level}º Círculo`} de ${escapeHtml(s.school)}</span>
+          <span class="text-xs text-purple-400 font-semibold">${s.level === 0 ? 'Truque' : `${s.level}º Círculo`} • Escola de ${escapeHtml(s.school)}</span>
         </div>
         <button id="btn-close-spell" class="text-slate-400 hover:text-white text-2xl font-bold">&times;</button>
       </div>
+
+      ${s.classes && s.classes.length > 0 ? `
+        <div class="mb-4 flex items-center gap-1.5 flex-wrap p-2 rounded-lg bg-slate-950/80 border border-slate-800">
+          <span class="text-[11px] text-slate-400 font-semibold mr-1">Classes Conjuradoras:</span>
+          ${s.classes.map(c => `<span class="px-2 py-0.5 rounded-md bg-purple-950 text-purple-300 border border-purple-700/50 text-[10px] font-bold">${escapeHtml(c)}</span>`).join('')}
+        </div>
+      ` : ''}
 
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs p-3 rounded-lg bg-slate-950 border border-slate-800 mb-4">
         <div><span class="text-slate-500 block">Tempo:</span> <strong class="text-slate-200">${escapeHtml(s.castTime)}</strong></div>
@@ -589,13 +686,14 @@ class CompendiumModule {
         <div><span class="text-slate-500 block">Duração:</span> <strong class="text-slate-200">${escapeHtml(s.duration)}</strong></div>
       </div>
 
-      <div class="text-xs text-slate-300 leading-relaxed mb-4">
-        ${escapeHtml(s.desc)}
+      <div class="text-xs text-slate-300 leading-relaxed mb-4 font-sans space-y-2">
+        <p>${escapeHtml(s.desc)}</p>
       </div>
 
       ${s.higherLevels ? `
-        <div class="text-xs p-3 rounded-lg bg-purple-950/40 border border-purple-800/50 text-purple-200">
-          <strong class="text-purple-300">Em Níveis Superiores:</strong> ${escapeHtml(s.higherLevels)}
+        <div class="text-xs p-3 rounded-lg bg-purple-950/50 border border-purple-700/60 text-purple-200 leading-relaxed font-sans">
+          <strong class="text-purple-300 flex items-center gap-1 mb-1"><span>✨</span> Em Níveis Superiores:</strong>
+          <span>${escapeHtml(s.higherLevels)}</span>
         </div>
       ` : ''}
     `;

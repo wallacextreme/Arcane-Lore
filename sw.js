@@ -3,7 +3,7 @@
  * Caches core code, lore database, images and runtime CDN assets
  */
 
-const CACHE_NAME = 'arcane-lore-cache-v4';
+const CACHE_NAME = 'arcane-lore-cache-v5';
 
 const STATIC_ASSETS = [
   './',
@@ -14,6 +14,7 @@ const STATIC_ASSETS = [
   './data/player_rules.json',
   './data/monsters.json',
   './data/dm_rules.json',
+  './data/spells.json',
   './assets/css/styles.css',
   './assets/js/app.js',
   './assets/js/store.js',

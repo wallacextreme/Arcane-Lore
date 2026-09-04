@@ -9,10 +9,10 @@ import { dice } from './modules/dice.js';
 import { character } from './modules/character.js';
 import { quests } from './modules/quests.js';
 import { initiative } from './modules/initiative.js';
-import { compendium } from './modules/compendium.js';
+import { compendium } from './modules/compendium.js?v=5';
 import { auth } from './modules/auth.js';
 import { vault } from './modules/vault.js';
-import { books } from './modules/books.js';
+import { books } from './modules/books.js?v=5';
 import { inventory } from './modules/inventory.js';
 import { combatEngine } from './modules/combat-engine.js';
 
