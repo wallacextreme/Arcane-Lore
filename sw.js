@@ -3,7 +3,7 @@
  * Caches core code, lore database, images and runtime CDN assets
  */
 
-const CACHE_NAME = 'arcane-lore-cache-v5';
+const CACHE_NAME = 'arcane-lore-cache-v6';
 
 const STATIC_ASSETS = [
   './',
@@ -29,6 +29,7 @@ const STATIC_ASSETS = [
   './assets/js/modules/books.js',
   './assets/js/modules/inventory.js',
   './assets/js/modules/combat-engine.js',
+  './assets/js/modules/guides.js',
   './assets/images/Abyss.jpg',
   './assets/images/Beholder.jpg',
   './assets/images/castelo.png',

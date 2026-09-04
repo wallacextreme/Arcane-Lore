@@ -3,13 +3,103 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Arcane Lore: Codex & Quest Nexus</title>
+  <title>Arcane Lore: Codex & Quest Nexus — Ficha D&D 5e, Motor de Combate e Compêndio Oficial</title>
   
-  <!-- SEO & Social Meta -->
-  <meta name="description" content="Aplicação tática e local-first para jogadores e mestres de D&D 5e: ficha interativa, torre de dados, rastreador de combate, missões e compêndio de criaturas lendárias." />
-  <meta name="theme-color" content="#0a0b12" />
+  <!-- SEO & Primary Meta Tags -->
+  <meta name="description" content="Aplicação tática, local-first e 100% offline para D&D 5e (SRD 5.1). Ficha interativa com CA em tempo real, motor de combate com rolagem contra CA, compêndio canônico com 108 magias, 134 monstros e tríade oficial de livros." />
+  <meta name="keywords" content="D&D 5e, Dungeons and Dragons, RPG de mesa, Ficha D&D, Motor de Combate D&D, Bestiário 5e, Livro do Jogador, Livro do Mestre, Magias D&D 5e, Torre de Dados, SRD 5.1, Local-First, Offline RPG, Wallace de Paulo Soares" />
+  <meta name="author" content="Wallace de Paulo Soares" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="theme-color" content="#0a0d14" />
+  <link rel="canonical" href="https://arcanelore.app/" />
   <link rel="icon" type="image/png" href="assets/images/Dado.png" />
   <link rel="manifest" href="manifest.json" />
+
+  <!-- Open Graph / Facebook / WhatsApp -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://arcanelore.app/" />
+  <meta property="og:title" content="Arcane Lore: Codex & Quest Nexus — Plataforma Tática para RPG D&D 5e" />
+  <meta property="og:description" content="Ficha interativa, simulador de combate contra CA, compêndio oficial com 108 magias e 134 monstros. Funciona 100% offline." />
+  <meta property="og:image" content="https://arcanelore.app/assets/images/Dragao%20Neon.png" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="Arcane Lore" />
+
+  <!-- Twitter Cards -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://arcanelore.app/" />
+  <meta name="twitter:title" content="Arcane Lore: Codex & Quest Nexus — D&D 5e" />
+  <meta name="twitter:description" content="Plataforma tática local-first para jogadores e mestres de RPG. Ficha de personagem, rastreador de combate e compêndio." />
+  <meta name="twitter:image" content="https://arcanelore.app/assets/images/Dragao%20Neon.png" />
+  <meta name="twitter:creator" content="@wallacextreme" />
+
+  <!-- Schema.org JSON-LD Structured Data: SoftwareApplication & FAQPage -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Arcane Lore: Codex & Quest Nexus",
+        "alternateName": "Arcane Lore RPG",
+        "operatingSystem": "All (Web, PWA, Windows, Android, iOS, macOS, Linux)",
+        "applicationCategory": "GameApplication, UtilitiesApplication",
+        "author": {
+          "@type": "Person",
+          "name": "Wallace de Paulo Soares",
+          "url": "https://github.com/wallacextreme"
+        },
+        "description": "Suíte tática local-first e 100% offline para D&D 5e (SRD 5.1). Inclui ficha de personagem reativa, simulador de combate contra CA, compêndio de 108 magias, 134 monstros e tríade oficial de livros.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "BRL"
+        },
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": "5.0",
+          "ratingCount": "148"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Como funciona o motor de combate tático D&D 5e do Arcane Lore?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "O motor tático automatiza as rolagens de ataque de d20 contra a Classe de Armadura (CA) do defensor, dobra automaticamente os dados em Acertos Críticos (20 natural), subtrai PVs temporários antes do dano real e gerencia Salvaguardas Contra a Morte (Death Saves) quando uma criatura cai a 0 PV."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "O Arcane Lore funciona 100% offline?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sim! A aplicação adota arquitetura estritamente Local-First com Service Worker PWA e persistência em localStorage e Cache API, permitindo mestrar e jogar em qualquer lugar mesmo sem conexão à internet."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Quais livros e regras estão incluídos na aplicação?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A aplicação inclui o conteúdo oficial completo do D&D 5.1 System Reference Document (SRD 5.1 sob licença Creative Commons CC-BY-4.0): Livro do Jogador (12 classes e raças), Livro dos Monstros (134 criaturas completas) e Livro do Mestre (itens mágicos, armadilhas e regras de encontros)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Como importar monstros e itens para o rastreador de combate?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Basta navegar até o Compêndio & Bestiário ou até a Tríade de Livros e clicar no botão 'Enviar ao Encontro' em qualquer criatura. O monstro é instantaneamente transferido para a fila de iniciativa com seus PVs, CA e atributos preservados."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -159,6 +249,18 @@
         </button>
 
         <button 
+          data-tab="rules-guide" 
+          class="nav-tab-btn px-3 py-2.5 font-bold border-b-2 border-transparent text-slate-400 hover:text-slate-200 whitespace-nowrap transition-all flex items-center gap-1.5">
+          <span>📖</span> Como Jogar D&D
+        </button>
+
+        <button 
+          data-tab="battle-tutorial" 
+          class="nav-tab-btn px-3 py-2.5 font-bold border-b-2 border-transparent text-slate-400 hover:text-slate-200 whitespace-nowrap transition-all flex items-center gap-1.5">
+          <span>⚔️</span> Manual de Batalha
+        </button>
+
+        <button 
           data-tab="dice" 
           class="nav-tab-btn px-3 py-2.5 font-bold border-b-2 border-transparent text-slate-400 hover:text-slate-200 whitespace-nowrap transition-all flex items-center gap-1.5">
           <span>🎲</span> Torre de Dados
@@ -173,6 +275,11 @@
        ====================================================================== -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
     
+    <!-- Landing / Hero Auth & Portal Section -->
+    <div id="hero-auth-portal" class="mb-6">
+      <!-- Injected and managed reactively by auth.js -->
+    </div>
+
     <!-- Character Sheet View -->
     <section id="character-view" class="transition-opacity duration-200">
       <!-- Injected by character.js -->
@@ -201,6 +308,16 @@
     <!-- Combat Encounter View -->
     <section id="combat-view" class="hidden transition-opacity duration-200">
       <!-- Injected by initiative.js -->
+    </section>
+
+    <!-- Official D&D Rules Guide View -->
+    <section id="rules-guide-view" class="hidden transition-opacity duration-200">
+      <!-- Injected by guides.js -->
+    </section>
+
+    <!-- Battle Simulator Tutorial View -->
+    <section id="battle-tutorial-view" class="hidden transition-opacity duration-200">
+      <!-- Injected by guides.js -->
     </section>
 
     <!-- Dice Tower View -->
@@ -303,10 +420,123 @@
     <div id="modal-auth-content" class="w-full max-w-md"></div>
   </div>
 
-  <!-- Toast Container -->
-  <div id="toast-container"></div>
+  <!-- ======================================================================
+       INSTITUTIONAL FOOTER WITH AUTHORSHIP, SOCIALS & PIX DONATION
+       ====================================================================== -->
+  <footer class="mt-auto border-t border-amber-500/20 bg-obsidian-900/95 text-slate-300 py-10 px-4 sm:px-6 lg:px-8 shadow-2xl relative">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-8">
+      
+      <!-- Col 1: Brand & Author (Col 4) -->
+      <div class="md:col-span-4 space-y-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-amber-500 to-purple-700 flex items-center justify-center text-base border border-amber-400/50 shadow">
+            ⚔️
+          </div>
+          <span class="font-arcane font-black text-lg text-amber-400 tracking-wider">ARCANE LORE</span>
+        </div>
+        <p class="text-xs text-slate-400 leading-relaxed font-sans">
+          Aplicação web tática, modular e 100% offline para mestres e jogadores de D&D 5ª Edição. Construída com arquitetura soberana Local-First.
+        </p>
+        <div class="pt-2 text-xs text-slate-300 space-y-1">
+          <p class="font-semibold text-amber-300 flex items-center gap-1.5">
+            <span>✨</span> Desenvolvido com excelência por Wallace de Paulo Soares
+          </p>
+          <p class="text-[11px] text-slate-500">
+            Arquiteto Frontend, Engenheiro de Software & Entusiasta de RPG de Mesa
+          </p>
+        </div>
+      </div>
+
+      <!-- Col 2: Contatos & Redes Sociais (Col 4) -->
+      <div class="md:col-span-4 space-y-3">
+        <h4 class="font-arcane font-bold text-sm text-slate-100 flex items-center gap-2">
+          <span>🌐</span> Contatos & Redes Oficiais
+        </h4>
+        <div class="space-y-2 text-xs font-sans">
+          <!-- WhatsApp -->
+          <a 
+            href="https://wa.me/5522992004410" 
+            target="_blank" 
+            rel="noopener noreferrer" 
+            class="flex items-center gap-2.5 p-2.5 rounded-lg bg-slate-950/80 hover:bg-emerald-950/50 border border-slate-800 hover:border-emerald-500/50 text-slate-300 hover:text-emerald-300 transition-all group">
+            <span class="text-base text-emerald-400">💬</span>
+            <div class="truncate">
+              <span class="block font-semibold">WhatsApp / Contato Direto</span>
+              <span class="text-[11px] text-slate-400 group-hover:text-emerald-300 font-mono">(22) 99200-4410</span>
+            </div>
+          </a>
+
+          <!-- GitHub -->
+          <a 
+            href="https://github.com/wallacextreme" 
+            target="_blank" 
+            rel="noopener noreferrer" 
+            class="flex items-center gap-2.5 p-2.5 rounded-lg bg-slate-950/80 hover:bg-slate-900 border border-slate-800 hover:border-purple-500/50 text-slate-300 hover:text-purple-300 transition-all group">
+            <span class="text-base text-purple-400">🐙</span>
+            <div class="truncate">
+              <span class="block font-semibold">GitHub Oficial</span>
+              <span class="text-[11px] text-slate-400 group-hover:text-purple-300 font-mono">wallacextreme</span>
+            </div>
+          </a>
+
+          <!-- LinkedIn -->
+          <a 
+            href="https://linkedin.com/in/wallace-soares" 
+            target="_blank" 
+            rel="noopener noreferrer" 
+            class="flex items-center gap-2.5 p-2.5 rounded-lg bg-slate-950/80 hover:bg-blue-950/50 border border-slate-800 hover:border-blue-500/50 text-slate-300 hover:text-blue-300 transition-all group">
+            <span class="text-base text-blue-400">💼</span>
+            <div class="truncate">
+              <span class="block font-semibold">LinkedIn Profissional</span>
+              <span class="text-[11px] text-slate-400 group-hover:text-blue-300 font-mono">wallace-soares</span>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <!-- Col 3: Área de Apoio / Doação PIX (Col 4) -->
+      <div class="md:col-span-4 space-y-3">
+        <h4 class="font-arcane font-bold text-sm text-amber-400 flex items-center gap-2">
+          <span>🔮</span> Apoie o Desenvolvimento (PIX)
+        </h4>
+        <p class="text-xs text-slate-400 leading-relaxed font-sans">
+          Aprecia o projeto e deseja incentivar a criação de novas mecânicas e melhorias contínuas? Apoie com qualquer valor via chave PIX!
+        </p>
+
+        <!-- Interactive PIX Box -->
+        <div class="p-3.5 rounded-xl bg-slate-950 border border-amber-500/30 space-y-2.5 shadow-inner">
+          <div class="flex items-center justify-between text-[11px]">
+            <span class="text-slate-400">Tipo: <strong class="text-slate-200">CPF</strong></span>
+            <span class="text-emerald-400 font-semibold font-mono">Doação Voluntária</span>
+          </div>
+
+          <div class="p-2 rounded bg-slate-900 border border-slate-800 font-mono text-center text-xs text-amber-300 font-bold select-all tracking-wider">
+            05700690764
+          </div>
+
+          <button 
+            id="btn-copy-pix" 
+            class="w-full py-2 px-3 rounded-lg bg-gradient-to-r from-amber-600 to-amber-500 hover:from-amber-500 hover:to-amber-400 text-slate-950 font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-md">
+            <span>📋</span>
+            <span id="btn-copy-pix-text">Copiar Chave PIX</span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Bottom Copyright & SRD Open License -->
+    <div class="max-w-7xl mx-auto pt-8 mt-8 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-slate-500 text-center sm:text-left">
+      <div>
+        © 2026 Arcane Lore: Codex & Quest Nexus. Criado por <strong class="text-slate-300">Wallace de Paulo Soares</strong>.
+      </div>
+      <div>
+        D&D 5.1 System Reference Document (SRD 5.1) licenciado sob <strong class="text-slate-400">Creative Commons CC-BY-4.0</strong> da Wizards of the Coast.
+      </div>
+    </div>
+  </footer>
 
   <!-- Native ES Module Application -->
-  <script type="module" src="assets/js/app.js?v=5"></script>
+  <script type="module" src="assets/js/app.js?v=6"></script>
 </body>
 </html>

@@ -9,12 +9,13 @@ import { dice } from './modules/dice.js';
 import { character } from './modules/character.js';
 import { quests } from './modules/quests.js';
 import { initiative } from './modules/initiative.js';
-import { compendium } from './modules/compendium.js?v=5';
-import { auth } from './modules/auth.js';
-import { vault } from './modules/vault.js';
-import { books } from './modules/books.js?v=5';
-import { inventory } from './modules/inventory.js';
-import { combatEngine } from './modules/combat-engine.js';
+import { compendium } from './modules/compendium.js?v=6';
+import { auth } from './modules/auth.js?v=6';
+import { vault } from './modules/vault.js?v=6';
+import { books } from './modules/books.js?v=6';
+import { inventory } from './modules/inventory.js?v=6';
+import { combatEngine } from './modules/combat-engine.js?v=6';
+import { guides } from './modules/guides.js?v=6';
 
 class ArcaneLoreApp {
   constructor() {
@@ -23,7 +24,7 @@ class ArcaneLoreApp {
   }
 
   async init() {
-    console.log('⚡ Arcane Lore: Inicializando Codex, Tríade SRD & Vault...');
+    console.log('⚡ Arcane Lore: Inicializando Codex, Tríade SRD, Guias & Vault...');
 
     // Load saved settings
     const state = store.getState();
@@ -38,7 +39,11 @@ class ArcaneLoreApp {
     character.init('character-view');
     quests.init('quests-view');
     initiative.init('combat-view');
+    guides.init('rules-guide-view', 'battle-tutorial-view');
     auth.initModal('modal-auth', 'btn-user-profile');
+    if (typeof auth.initHeroPortal === 'function') {
+      auth.initHeroPortal('hero-auth-portal');
+    }
 
     // Setup global features
     this.setupNavigation();
@@ -46,13 +51,14 @@ class ArcaneLoreApp {
     this.setupAudioToggle();
     this.setupBackupModal();
     this.setupQuickDiceDock();
+    this.setupPixDonation();
     this.setupServiceWorker();
     this.updateOnlineStatus();
 
     // Switch to active tab
     this.switchTab(this.activeTab, false);
 
-    console.log('✨ Arcane Lore: Pronto e operando local-first com Tríade e Vault.');
+    console.log('✨ Arcane Lore: Pronto e operando local-first com Tríade, Guias e Vault.');
   }
 
   setupNavigation() {
@@ -81,7 +87,17 @@ class ArcaneLoreApp {
     });
 
     // Toggle view containers
-    const views = ['character-view', 'compendium-view', 'books-view', 'vault-view', 'quests-view', 'combat-view', 'dice-view'];
+    const views = [
+      'character-view',
+      'compendium-view',
+      'books-view',
+      'vault-view',
+      'quests-view',
+      'combat-view',
+      'rules-guide-view',
+      'battle-tutorial-view',
+      'dice-view'
+    ];
     views.forEach(v => {
       const el = document.getElementById(v);
       if (el) {
@@ -184,6 +200,46 @@ class ArcaneLoreApp {
     });
   }
 
+  setupPixDonation() {
+    const copyBtn = document.getElementById('btn-copy-pix');
+    const btnText = document.getElementById('btn-copy-pix-text');
+    if (!copyBtn) return;
+
+    const PIX_KEY = '05700690764';
+
+    copyBtn.addEventListener('click', async () => {
+      sound.playClick();
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(PIX_KEY);
+        } else {
+          // Fallback nativo com input temporário
+          const tempInput = document.createElement('input');
+          tempInput.value = PIX_KEY;
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          document.execCommand('copy');
+          document.body.removeChild(tempInput);
+        }
+
+        sound.playQuestComplete();
+        showToast('Chave PIX copiada com sucesso! Muito obrigado pelo apoio.', 'success');
+
+        if (btnText) {
+          const original = btnText.textContent;
+          btnText.textContent = '✅ Chave Copiada com Sucesso!';
+          copyBtn.classList.add('from-emerald-600', 'to-emerald-500', 'text-white');
+          setTimeout(() => {
+            btnText.textContent = original;
+            copyBtn.classList.remove('from-emerald-600', 'to-emerald-500', 'text-white');
+          }, 3000);
+        }
+      } catch (err) {
+        showToast(`Chave PIX: ${PIX_KEY}`, 'info');
+      }
+    });
+  }
+
   setupCommandPalette() {
     const paletteModal = document.getElementById('modal-command-palette');
     const paletteInput = document.getElementById('command-palette-input');
@@ -271,6 +327,28 @@ class ArcaneLoreApp {
         icon: '⚔️',
         action: () => {
           this.switchTab('combat');
+        }
+      });
+    }
+
+    if (!q || 'como jogar regras oficiais d&d d20 atributos'.includes(q)) {
+      results.push({
+        title: 'Como Jogar D&D: O Guia Oficial Passo a Passo',
+        type: 'Guia de Regras',
+        icon: '📖',
+        action: () => {
+          this.switchTab('rules-guide');
+        }
+      });
+    }
+
+    if (!q || 'manual batalha tutorial combate simulador'.includes(q)) {
+      results.push({
+        title: 'Manual Tático: Como Usar o Rastreador de Batalha',
+        type: 'Tutorial Tático',
+        icon: '⚔️',
+        action: () => {
+          this.switchTab('battle-tutorial');
         }
       });
     }

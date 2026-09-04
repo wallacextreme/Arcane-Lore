@@ -385,6 +385,179 @@ class AuthManager {
       }
     });
   }
+
+  initHeroPortal(containerId = 'hero-auth-portal') {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+
+    const render = () => {
+      const user = this.getCurrentUser();
+      if (user) {
+        container.innerHTML = `
+          <div class="arcane-panel p-5 rounded-2xl border border-amber-500/30 bg-gradient-to-r from-obsidian-950 via-slate-900/60 to-obsidian-950 shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+              <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-500 to-purple-700 p-0.5 shadow-lg border border-amber-400/50 shrink-0 overflow-hidden">
+                <img src="${escapeHtml(user.avatar || 'assets/images/Dado.png')}" alt="${escapeHtml(user.name)}" class="w-full h-full object-cover rounded-[14px]" />
+              </div>
+              <div>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <h3 class="font-arcane font-bold text-lg text-amber-300">${escapeHtml(user.name)}</h3>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-950/80 text-emerald-300 border border-emerald-500/40">
+                    🛡️ Sessão Ativa
+                  </span>
+                </div>
+                <p class="text-xs text-slate-300 font-sans mt-0.5">
+                  <span class="text-purple-300 font-semibold">${escapeHtml(user.classType || 'Aventureiro')}</span> • Nível <strong class="text-amber-400">${user.level || 1}</strong> • Campanha: <span class="text-slate-400">${escapeHtml(user.campaign || 'Geral')}</span>
+                </p>
+                <p class="text-[11px] text-slate-500 font-mono mt-0.5">${escapeHtml(user.email)}</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2 w-full md:w-auto">
+              <button id="btn-hero-switch-acc" class="flex-1 md:flex-none px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-semibold text-slate-300 hover:text-white transition-all flex items-center justify-center gap-1.5 shadow">
+                <span>🔄</span> Trocar Conta
+              </button>
+              <button id="btn-hero-logout" class="flex-1 md:flex-none px-4 py-2 rounded-xl bg-red-950/50 hover:bg-red-900/60 border border-red-800/50 text-xs font-semibold text-red-300 hover:text-red-200 transition-all flex items-center justify-center gap-1.5 shadow">
+                <span>🚪</span> Sair
+              </button>
+            </div>
+          </div>
+        `;
+
+        container.querySelector('#btn-hero-switch-acc')?.addEventListener('click', () => {
+          this.currentUser = null;
+          this._saveSession(null);
+          this._notify();
+        });
+
+        container.querySelector('#btn-hero-logout')?.addEventListener('click', () => {
+          this.logout();
+        });
+      } else {
+        container.innerHTML = `
+          <div class="arcane-panel p-6 rounded-2xl border border-amber-500/30 bg-obsidian-950/90 shadow-2xl relative overflow-hidden">
+            <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+              
+              <div class="max-w-md space-y-2">
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-amber-500/20 text-amber-300 border border-amber-500/40 inline-block">
+                  Portal de Acesso Arcano
+                </span>
+                <h3 class="font-arcane font-black text-xl sm:text-2xl text-amber-400">
+                  Entre no Nexus ou Inicie sua Jornada
+                </h3>
+                <p class="text-xs text-slate-300 leading-relaxed font-sans">
+                  Conecte seu perfil de jogador para salvar suas campanhas, fichas e histórico de batalha localmente com persistência garantida.
+                </p>
+              </div>
+
+              <div class="w-full lg:max-w-md bg-slate-950/80 p-5 rounded-xl border border-slate-800 shadow-inner">
+                <!-- Tabs Entrar / Criar Conta -->
+                <div class="flex border-b border-slate-800 mb-4">
+                  <button id="btn-hero-tab-login" class="flex-1 py-2 font-arcane text-xs font-bold border-b-2 border-amber-500 text-amber-400 transition-all">
+                    🔑 Entrar
+                  </button>
+                  <button id="btn-hero-tab-register" class="flex-1 py-2 font-arcane text-xs font-bold border-b-2 border-transparent text-slate-400 hover:text-slate-200 transition-all">
+                    ✨ Criar Conta
+                  </button>
+                </div>
+
+                <!-- Form Login -->
+                <form id="hero-form-login" class="space-y-3 text-xs">
+                  <div>
+                    <label class="block font-semibold text-slate-300 mb-1">E-mail do Jogador</label>
+                    <input type="email" id="hero-login-email" required value="valeros@arcanelore.realm" class="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-lg text-slate-200 focus:outline-none focus:border-amber-500" placeholder="seu@email.com" />
+                  </div>
+                  <div>
+                    <label class="block font-semibold text-slate-300 mb-1">Senha Arcana</label>
+                    <input type="password" id="hero-login-password" required value="arcanelore123" class="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-lg text-slate-200 focus:outline-none focus:border-amber-500" placeholder="Sua senha" />
+                  </div>
+                  <div class="flex items-center justify-between text-[11px] text-slate-400">
+                    <label class="flex items-center gap-1.5 cursor-pointer">
+                      <input type="checkbox" id="hero-login-remember" checked class="rounded bg-slate-900 border-slate-700 text-amber-500 focus:ring-0" />
+                      <span>Lembrar-me neste navegador</span>
+                    </label>
+                  </div>
+                  <button type="submit" class="w-full py-2.5 bg-gradient-to-r from-amber-600 to-amber-500 hover:from-amber-500 hover:to-amber-400 text-slate-950 font-bold text-xs uppercase tracking-wider rounded-lg shadow transition-all">
+                    Entrar no Nexus
+                  </button>
+                </form>
+
+                <!-- Form Register -->
+                <form id="hero-form-register" class="space-y-3 text-xs hidden">
+                  <div>
+                    <label class="block font-semibold text-slate-300 mb-1">Nome do Jogador / Personagem *</label>
+                    <input type="text" id="hero-reg-name" required class="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-lg text-slate-200 focus:outline-none focus:border-purple-500" placeholder="Ex: Mestre Arcano" />
+                  </div>
+                  <div>
+                    <label class="block font-semibold text-slate-300 mb-1">E-mail *</label>
+                    <input type="email" id="hero-reg-email" required class="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-lg text-slate-200 focus:outline-none focus:border-purple-500" placeholder="mestre@reino.com" />
+                  </div>
+                  <div class="grid grid-cols-2 gap-2">
+                    <div>
+                      <label class="block font-semibold text-slate-300 mb-1">Senha *</label>
+                      <input type="password" id="hero-reg-password" required class="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-lg text-slate-200 focus:outline-none focus:border-purple-500" placeholder="Senha" />
+                    </div>
+                    <div>
+                      <label class="block font-semibold text-slate-300 mb-1">Confirmar Senha *</label>
+                      <input type="password" id="hero-reg-confirm" required class="w-full px-3 py-2 bg-slate-900 border border-slate-700 rounded-lg text-slate-200 focus:outline-none focus:border-purple-500" placeholder="Confirmar" />
+                    </div>
+                  </div>
+                  <button type="submit" class="w-full py-2.5 bg-gradient-to-r from-purple-800 to-purple-600 hover:from-purple-700 text-white font-bold text-xs uppercase tracking-wider rounded-lg shadow transition-all">
+                    Iniciar Jornada
+                  </button>
+                </form>
+              </div>
+
+            </div>
+          </div>
+        `;
+
+        const tabLogin = container.querySelector('#btn-hero-tab-login');
+        const tabRegister = container.querySelector('#btn-hero-tab-register');
+        const formLogin = container.querySelector('#hero-form-login');
+        const formRegister = container.querySelector('#hero-form-register');
+
+        tabLogin?.addEventListener('click', () => {
+          tabLogin.className = 'flex-1 py-2 font-arcane text-xs font-bold border-b-2 border-amber-500 text-amber-400 transition-all';
+          tabRegister.className = 'flex-1 py-2 font-arcane text-xs font-bold border-b-2 border-transparent text-slate-400 hover:text-slate-200 transition-all';
+          formLogin.classList.remove('hidden');
+          formRegister.classList.add('hidden');
+        });
+
+        tabRegister?.addEventListener('click', () => {
+          tabRegister.className = 'flex-1 py-2 font-arcane text-xs font-bold border-b-2 border-purple-500 text-purple-400 transition-all';
+          tabLogin.className = 'flex-1 py-2 font-arcane text-xs font-bold border-b-2 border-transparent text-slate-400 hover:text-slate-200 transition-all';
+          formRegister.classList.remove('hidden');
+          formLogin.classList.add('hidden');
+        });
+
+        formLogin?.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const email = container.querySelector('#hero-login-email')?.value;
+          const pass = container.querySelector('#hero-login-password')?.value;
+          this.login(email, pass);
+        });
+
+        formRegister?.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const name = container.querySelector('#hero-reg-name')?.value;
+          const email = container.querySelector('#hero-reg-email')?.value;
+          const pass = container.querySelector('#hero-reg-password')?.value;
+          const confirm = container.querySelector('#hero-reg-confirm')?.value;
+
+          if (pass !== confirm) {
+            showToast('As senhas digitadas não coincidem!', 'warning');
+            return;
+          }
+
+          this.register({ name, email, password: pass });
+        });
+      }
+    };
+
+    render();
+    this.subscribe(() => render());
+  }
 }
 
 export const auth = new AuthManager();
