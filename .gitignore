@@ -1,0 +1,11 @@
+# Large PDF collection from external drive downloads
+acervo pdf/
+*.pdf
+
+# Python cache & artifacts
+__pycache__/
+*.pyc
+
+# OS metadata
+.DS_Store
+Thumbs.db

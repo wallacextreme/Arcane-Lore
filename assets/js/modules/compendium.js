@@ -34,19 +34,38 @@ class CompendiumModule {
 
   async loadData() {
     try {
-      const res = await fetch('data/lore.json');
-      if (!res.ok) throw new Error(`HTTP error ${res.status}`);
-      const json = await res.json();
+      const [resLore, resMonsters] = await Promise.all([
+        fetch('data/lore.json'),
+        fetch('data/monsters.json').catch(() => null)
+      ]);
+
+      let loreJson = {};
+      if (resLore && resLore.ok) loreJson = await resLore.json();
+
+      let monstersList = loreJson.monsters || [];
+      if (resMonsters && resMonsters.ok) {
+        const mData = await resMonsters.json();
+        const srdMonsters = mData.monsters || [];
+        const map = new Map();
+        // Priority to srdMonsters which have full canonical statblocks
+        srdMonsters.forEach(m => map.set(m.id || m.name, m));
+        monstersList.forEach(m => {
+          const key = m.id || m.name;
+          if (!map.has(key)) map.set(key, m);
+        });
+        monstersList = Array.from(map.values());
+      }
+
       this.data = {
-        monsters: json.monsters || [],
-        locations: json.locations || [],
-        spells: json.spells || [],
-        items: json.items || [],
-        factions: json.factions || []
+        monsters: monstersList,
+        locations: loreJson.locations || [],
+        spells: loreJson.spells || [],
+        items: loreJson.items || [],
+        factions: loreJson.factions || []
       };
     } catch (err) {
       console.error('Falha ao carregar compêndio:', err);
-      showToast('Aviso: Falha ao carregar compêndio lore.json', 'warning');
+      showToast('Aviso: Falha ao carregar compêndio', 'warning');
     }
   }
 
@@ -465,6 +484,10 @@ class CompendiumModule {
         ${m.senses ? `<div><strong>Sentidos:</strong> ${escapeHtml(m.senses)}</div>` : ''}
         ${m.languages ? `<div><strong>Idiomas:</strong> ${escapeHtml(m.languages)}</div>` : ''}
         <div><strong>Nível de Desafio:</strong> <span class="text-amber-400 font-bold">${m.cr}</span> (${m.xp} XP)</div>
+        ${(m.damageImmunities && m.damageImmunities.length > 0) ? `<div><strong>Imunidades a Dano:</strong> <span class="text-emerald-300 font-mono">${escapeHtml(m.damageImmunities.join(', '))}</span></div>` : ''}
+        ${(m.damageResistances && m.damageResistances.length > 0) ? `<div><strong>Resistências a Dano:</strong> <span class="text-blue-300 font-mono">${escapeHtml(m.damageResistances.join(', '))}</span></div>` : ''}
+        ${(m.damageVulnerabilities && m.damageVulnerabilities.length > 0) ? `<div><strong>Vulnerabilidades a Dano:</strong> <span class="text-red-300 font-mono">${escapeHtml(m.damageVulnerabilities.join(', '))}</span></div>` : ''}
+        ${(m.conditionImmunities && m.conditionImmunities.length > 0) ? `<div><strong>Imunidades a Condições:</strong> <span class="text-purple-300">${escapeHtml(m.conditionImmunities.join(', '))}</span></div>` : ''}
       </div>
 
       <!-- Traits -->

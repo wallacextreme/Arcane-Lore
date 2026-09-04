@@ -274,6 +274,16 @@ class BookTriadModule {
                 `).join('')}
               </div>
 
+              <!-- Elemental Affinities & Senses -->
+              ${(m.damageImmunities?.length > 0 || m.damageResistances?.length > 0 || m.damageVulnerabilities?.length > 0 || m.conditionImmunities?.length > 0) ? `
+                <div class="p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-[11px] space-y-1">
+                  ${m.damageImmunities?.length > 0 ? `<div><strong class="text-emerald-400">Imunidades a Dano:</strong> <span class="text-slate-200 font-mono">${escapeHtml(m.damageImmunities.join(', '))}</span></div>` : ''}
+                  ${m.damageResistances?.length > 0 ? `<div><strong class="text-blue-400">Resistências a Dano:</strong> <span class="text-slate-200 font-mono">${escapeHtml(m.damageResistances.join(', '))}</span></div>` : ''}
+                  ${m.damageVulnerabilities?.length > 0 ? `<div><strong class="text-red-400">Vulnerabilidades a Dano:</strong> <span class="text-slate-200 font-mono">${escapeHtml(m.damageVulnerabilities.join(', '))}</span></div>` : ''}
+                  ${m.conditionImmunities?.length > 0 ? `<div><strong class="text-purple-400">Imunidades a Condições:</strong> <span class="text-slate-200">${escapeHtml(m.conditionImmunities.join(', '))}</span></div>` : ''}
+                </div>
+              ` : ''}
+
               <!-- Traits and Actions -->
               <div class="space-y-2 text-xs text-slate-300">
                 ${(m.traits || []).map(t => `
