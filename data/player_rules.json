@@ -1,0 +1,100 @@
+{
+  "book": "Livro do Jogador (Player's Handbook)",
+  "edition": "D&D SRD 5.1 (Creative Commons CC-BY-4.0)",
+  "version": "1.0",
+  "attribution": "Este material baseia-se no System Reference Document 5.1 (SRD 5.1) da Wizards of the Coast LLC, sob licença Creative Commons Attribution 4.0 International.",
+  "sections": [
+    {
+      "id": "regras_combate",
+      "title": "Regras Fundamentais de Combate",
+      "category": "Regras Básicas",
+      "icon": "⚔️",
+      "content": "O combate no D&D 5e é estruturado em Rodadas e Turnos. Uma rodada representa aproximadamente 6 segundos no mundo do jogo.\n\n### Ordem de Combate:\n1. **Determinar Surpresa:** O Mestre determina quem está surpreso.\n2. **Estabelecer Posições:** O Mestre decide as posições dos combatentes.\n3. **Rolar Iniciativa:** Cada participante faz um teste de Destreza (1d20 + Modificador de Des).\n4. **Turnos:** Os combatentes agem em ordem decrescente de iniciativa.\n5. **Iniciar a Próxima Rodada:** Após o último participante agir, a rodada se encerra e uma nova se inicia.",
+      "subsections": [
+        {
+          "title": "Ações em Combate",
+          "text": "Em seu turno, uma criatura pode se mover uma distância até seu deslocamento e realizar UMA ação principal:\n- **Atacar:** Realiza um ataque corpo-a-corpo ou à distância com arma.\n- **Conjurar Magia:** Executa uma magia com tempo de conjuração de 1 ação.\n- **Disparada (Dash):** Dobra seu deslocamento disponível na rodada.\n- **Desengajar (Disengage):** Seu movimento não provoca ataques de oportunidade pelo resto do turno.\n- **Esquivar (Dodge):** Até o início do seu próximo turno, qualquer ataque contra você tem desvantagem se você puder ver o atacante.\n- **Ajudar (Help):** Concede vantagem ao teste de um aliado ou ao próximo ataque contra um alvo.\n- **Esconder-se (Hide):** Faz um teste de Destreza (Furtividade) contestado pela Percepção Passiva dos inimigos.\n- **Preparar (Ready):** Espera por um gatilho específico para usar sua reação antes do próximo turno.\n- **Usar Objeto:** Interage com um segundo objeto (como beber uma poção ou puxar uma alavanca)."
+        },
+        {
+          "title": "Descanso & Recuperação",
+          "text": "- **Descanso Curto:** Período de pelo menos 1 hora de repouso leve. O personagem pode gastar um ou mais Dados de Vida para recuperar pontos de vida.\n- **Descanso Longo:** Período de pelo menos 8 horas de repouso (dormindo ou em guarda leve de até 2 horas). Recupera todos os pontos de vida perdidos e metade do total de Dados de Vida gastos. Um personagem só pode se beneficiar de um descanso longo a cada 24 horas."
+        }
+      ]
+    },
+    {
+      "id": "racas_srd",
+      "title": "Raças dos Reinos",
+      "category": "Criação de Personagens",
+      "icon": "🧝‍♂️",
+      "content": "As raças fornecem a ancestralidade biológica e mágica de cada aventureiro, moldando atributos e dons herdados.",
+      "subsections": [
+        {
+          "title": "Humano",
+          "text": "**Aumentos no Valor de Habilidade:** Todos os seis valores de habilidade aumentam em +1.\n**Idade:** Atingem a maturidade aos 18 anos e vivem menos de um século.\n**Tamanho:** Médio (1,50m a 1,90m).\n**Deslocamento:** 9 metros.\n**Idiomas:** Você pode falar, ler e escrever Comum e um idioma adicional à sua escolha."
+        },
+        {
+          "title": "Elfo (Alto Elfo & Silvestre)",
+          "text": "**Aumentos:** Destreza +2. Alto Elfo: Inteligência +1 | Elfo Silvestre: Sabedoria +1.\n**Deslocamento:** 9m (Silvestre: 10,5m).\n**Visão no Escuro:** Enxerga na penumbra a até 18m como se fosse luz plena, e no escuro como penumbra.\n**Sentidos Aguçados:** Proficiência na perícia Percepção.\n**Ancestralidade Feérica:** Vantagem em testes contra ser enfeitiçado e magia não pode colocá-lo para dormir.\n**Transe:** Elfos não precisam dormir; meditam profundamente por 4 horas por dia para obter os benefícios de um descanso longo."
+        },
+        {
+          "title": "Anão (Colina & Montanha)",
+          "text": "**Aumentos:** Constituição +2. Anão da Colina: Sabedoria +1, PV máximo aumenta em +1 por nível | Anão da Montanha: Força +2, proficiência com armaduras leves e médias.\n**Deslocamento:** 7,5m (não reduzido por armadura pesada).\n**Visão no Escuro:** 18 metros.\n**Resiliência Anã:** Vantagem em salvaguardas contra veneno e resistência a dano de veneno.\n**Treinamento Anão:** Proficiência com machados de batalha, machadinhas, martelos leves e martelos de guerra."
+        },
+        {
+          "title": "Halfling (Pés-Leves & Robusto)",
+          "text": "**Aumentos:** Destreza +2. Pés-Leves: Carisma +1 | Robusto: Constituição +1.\n**Tamanho:** Pequeno (cerca de 0,90m).\n**Deslocamento:** 7,5 metros.\n**Sortudo:** Quando você rolar um 1 natural em uma jogada de ataque, teste de habilidade ou salvaguarda, pode rolar novamente e deve usar o novo resultado.\n**Corajoso:** Vantagem em testes de resistência contra ficar amedrontado.\n**Agilidade Halfling:** Pode se mover pelo espaço de qualquer criatura que seja de tamanho maior que o seu."
+        }
+      ]
+    },
+    {
+      "id": "classes_srd",
+      "title": "Classes de Aventureiros",
+      "category": "Criação de Personagens",
+      "icon": "🛡️",
+      "content": "As classes definem a vocação, as técnicas de combate e o poder sobrenatural do aventureiro.",
+      "subsections": [
+        {
+          "title": "Guerreiro (Fighter)",
+          "text": "**Dado de Vida:** 1d10 por nível.\n**Habilidade Primária:** Força ou Destreza.\n**Salvaguardas:** Força e Constituição.\n**Proficiências:** Todas as armaduras, escudos, armas simples e marciais.\n**Características Marcantes:**\n- *Estilo de Luta:* Especialização em Arquearia, Defesa, Duelismo, Combate com Armas Grandes ou Proteção.\n- *Retomar o Fôlego (Second Wind):* Recupera 1d10 + nível de guerreiro em PV como ação bônus (1/descanso).\n- *Surto de Ação (Action Surge):* Realiza uma ação adicional no mesmo turno (1/descanso curto ou longo).\n- *Indomável:* Rola novamente uma salvaguarda na qual falhou."
+        },
+        {
+          "title": "Mago (Wizard)",
+          "text": "**Dado de Vida:** 1d6 por nível.\n**Habilidade Primária:** Inteligência.\n**Salvaguardas:** Inteligência e Sabedoria.\n**Proficiências:** Adagas, dardos, fundas, bordões, bestas leves.\n**Características Marcantes:**\n- *Grimório de Magias:* Registra e prepara magias do arcano.\n- *Recuperação Arcana:* Durante um descanso curto, recupera espaços de magia gastos até metade do nível de mago.\n- *Tradições Arcanas:* Especialização em Escolas (Evocação, Abjuração, Necromancia, Ilusão, Adivinhação, Encantamento, Transmutação, Conjuração)."
+        },
+        {
+          "title": "Ladino (Rogue)",
+          "text": "**Dado de Vida:** 1d8 por nível.\n**Habilidade Primária:** Destreza.\n**Salvaguardas:** Destreza e Inteligência.\n**Proficiências:** Armadura leve, armas simples, bestas de mão, espadas longas, rapieiras, espadas curtas e ferramentas de ladrão.\n**Características Marcantes:**\n- *Ataque Furtivo (Sneak Attack):* Causa dano extra (iniciando em 1d6 e subindo até 10d6) uma vez por turno quando tiver vantagem ou um aliado adjacente ao alvo.\n- *Ação Astuta (Cunning Action):* Usa ação bônus para Disparar, Desengajar ou Esconder-se.\n- *Evasão:* Não sofre dano em sucessos de testes de Destreza e apenas metade em falhas."
+        },
+        {
+          "title": "Clérigo (Cleric)",
+          "text": "**Dado de Vida:** 1d8 por nível.\n**Habilidade Primária:** Sabedoria.\n**Salvaguardas:** Sabedoria e Carisma.\n**Proficiências:** Armaduras leves e médias, escudos, armas simples.\n**Características Marcantes:**\n- *Domínio Divino:* Concede magias de domínio e proficiências bônus (Vida, Luz, Guerra, etc.).\n- *Canalizar Divindade (Expulsar Mortos-Vivos):* Faz mortos-vivos fugirem desesperadamente perante seu símbolo sagrado."
+        }
+      ]
+    },
+    {
+      "id": "condicoes_srd",
+      "title": "Condições & Efeitos de Status",
+      "category": "Regras Básicas",
+      "icon": "💫",
+      "content": "As condições alteram as capacidades de uma criatura e persistem até serem curadas ou expirarem.",
+      "subsections": [
+        {
+          "title": "Cego (Blinded)",
+          "text": "A criatura não pode ver e falha automaticamente em qualquer teste que dependa da visão. Ataques contra ela têm vantagem e seus próprios ataques têm desvantagem."
+        },
+        {
+          "title": "Amedrontado (Frightened)",
+          "text": "A criatura tem desvantagem em testes de habilidade e ataques enquanto a fonte do seu medo estiver na sua linha de visão. Ela não pode se mover voluntariamente para mais perto da fonte."
+        },
+        {
+          "title": "Paralisado (Paralyzed)",
+          "text": "A criatura fica incapacitada e não pode se mover ou falar. Falha automaticamente em salvaguardas de Força e Destreza. Ataques contra ela têm vantagem e qualquer acerto a até 1,5m é um Acerto Crítico automático."
+        },
+        {
+          "title": "Inconsciente (Unconscious)",
+          "text": "A criatura fica incapacitada, larga o que estiver segurando e cai no chão. Falha automaticamente em salvaguardas de Força e Destreza. Ataques contra ela têm vantagem e qualquer acerto a até 1,5m é um Acerto Crítico automático."
+        }
+      ]
+    }
+  ]
+}

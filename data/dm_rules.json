@@ -1,0 +1,96 @@
+{
+  "book": "Livro do Mestre (Dungeon Master's Guide)",
+  "edition": "D&D SRD 5.1 (Creative Commons CC-BY-4.0)",
+  "version": "1.0",
+  "attribution": "Regras para Mestres, Itens Mágicos e Armadilhas sob a licença Creative Commons Attribution 4.0 International.",
+  "sections": [
+    {
+      "id": "itens_magicos_dm",
+      "title": "Catálogo de Itens Mágicos & Relíquias",
+      "category": "Tesouro & Recompensas",
+      "icon": "💍",
+      "items": [
+        {
+          "name": "Bolsa de Carga (Bag of Holding)",
+          "rarity": "Incomum",
+          "type": "Item Maravilhoso",
+          "attunement": false,
+          "desc": "Esta bolsa tem um espaço interior consideravelmente maior que suas dimensões externas. Pode conter até 250 kg sem que seu peso exterior exceda 7 kg. Colocar uma bolsa de carga dentro de outro espaço extradimensional cria um portal imediato para o Plano Astral."
+        },
+        {
+          "name": "Manoplas de Força do Ogro",
+          "rarity": "Incomum",
+          "type": "Item Maravilhoso",
+          "attunement": true,
+          "desc": "Seu valor de Força torna-se 19 enquanto você veste estas manoplas de ferro batido. O item não tem efeito se sua Força natural já for 19 ou superior."
+        },
+        {
+          "name": "Anel de Proteção (Ring of Protection)",
+          "rarity": "Raro",
+          "type": "Anel",
+          "attunement": true,
+          "desc": "Você ganha um bônus de +1 na Classe de Armadura e em todas as salvaguardas enquanto estiver usando este anel forjado com platina e runas protetoras."
+        },
+        {
+          "name": "Manto do Deslocador (Cloak of Displacement)",
+          "rarity": "Raro",
+          "type": "Item Maravilhoso",
+          "attunement": true,
+          "desc": "O manto projeta uma ilusão mágica que faz o portador parecer estar a passos de distância de sua posição real. Ataques contra você sofrem desvantagem até que você sofra dano na rodada."
+        },
+        {
+          "name": "Espada da Vorpalidade (Vorpal Sword)",
+          "rarity": "Lendária",
+          "type": "Arma (Espada Longa)",
+          "attunement": true,
+          "desc": "Ganha +3 em jogadas de ataque e dano e ignora resistências a dano cortante. Ao rolar um 20 natural no ataque contra uma criatura com cabeça, decepa uma de suas cabeças imediatamente."
+        }
+      ]
+    },
+    {
+      "id": "armadilhas_dm",
+      "title": "Armadilhas & Perigos de Masmorra",
+      "category": "Perigos Ambientais",
+      "icon": "⚡",
+      "traps": [
+        {
+          "name": "Fosso Oculto com Estacas",
+          "danger": "Grau de Ameaça: Moderado (Níveis 1-4)",
+          "detection": "Percepção Passiva ou Investigação CD 15.",
+          "trigger": "Placa de pressão sob o piso de paralelepípedos.",
+          "effect": "A criatura cai 6 metros sofrendo 2d6 de dano de queda mais 2d10 de dano perfurante das estacas no fundo do fosso."
+        },
+        {
+          "name": "Agulha Venenosa na Fechadura",
+          "danger": "Grau de Ameaça: Furtivo (Níveis 1-4)",
+          "detection": "Investigação CD 20.",
+          "trigger": "Tentar abrir a tranca sem a chave correta sem desarmar com ferramentas de ladrão (Destreza CD 15).",
+          "effect": "Uma agulha minúscula injeta veneno: 1 de dano perfurante mais 11 (2d10) de dano de veneno e a criatura deve passar em salvaguarda de Constituição CD 13 ou fica envenenada por 1 hora."
+        },
+        {
+          "name": "Esfera de Aniquilação Rolante",
+          "danger": "Grau de Ameaça: Letal (Níveis 11-16)",
+          "detection": "Arcanismo ou Percepção CD 20.",
+          "trigger": "Remover o artefato do pedestal central da sala do trono.",
+          "effect": "Uma esfera negra de vácuo puro com 3 metros de diâmetro rola pelo corredor a 9m por rodada. Qualquer matéria não-mágica que entrar em contato com ela é instantaneamente pulverizada."
+        }
+      ]
+    },
+    {
+      "id": "diretrizes_dm",
+      "title": "Criação de Encontros & Tesouro",
+      "category": "Mestrado Tático",
+      "icon": "📊",
+      "guidelines": [
+        {
+          "topic": "Orçamento de XP por Encontro (D&D 5e)",
+          "text": "Para balancear encontros para 4 personagens:\n- **Fácil:** 25 XP (Nível 1) | 250 XP (Nível 5) | 1.000 XP (Nível 10)\n- **Médio:** 50 XP (Nível 1) | 500 XP (Nível 5) | 1.900 XP (Nível 10)\n- **Difícil:** 75 XP (Nível 1) | 750 XP (Nível 5) | 2.800 XP (Nível 10)\n- **Mortal:** 100 XP (Nível 1) | 1.100 XP (Nível 5) | 4.100 XP (Nível 10)"
+        },
+        {
+          "topic": "Geração de Tesouro Rápido",
+          "text": "- **ND 0-4:** 4d6 x 100 PC, 1d6 x 10 PO, com 10% de chance de Poção de Cura.\n- **ND 5-10:** 2d8 x 100 PO, 3d6 x 10 PP, 1 item mágico incomum.\n- **ND 11-16:** 4d6 x 1.000 PO, 5d6 x 100 PP, 1 item mágico raro ou muito raro.\n- **ND 17+:** 12d6 x 1.000 PO, 8d6 x 1.000 PP, artefatos lendários e gemas preciosas."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,615 @@
+/**
+ * ARCANE LORE - COMPENDIUM & BESTIARY CODEX MODULE
+ * Searchable D&D 5e Bestiary, Spells, Magical Relics, Locations and Factions
+ * Integrated statblock modal with combat summoner & dice roller
+ */
+
+import { initiative } from './initiative.js';
+import { dice } from './dice.js';
+import { sound, escapeHtml, showToast } from '../utils/helpers.js';
+
+class CompendiumModule {
+  constructor() {
+    this.container = null;
+    this.data = {
+      monsters: [],
+      locations: [],
+      spells: [],
+      items: [],
+      factions: []
+    };
+    this.activeCategory = 'all'; // 'all' | 'monsters' | 'locations' | 'spells' | 'items' | 'factions'
+    this.searchQuery = '';
+    this.selectedItem = null;
+  }
+
+  async init(containerId = 'compendium-view') {
+    this.container = document.getElementById(containerId);
+    if (!this.container) return;
+
+    await this.loadData();
+    this.render();
+    this.bindEvents();
+  }
+
+  async loadData() {
+    try {
+      const res = await fetch('data/lore.json');
+      if (!res.ok) throw new Error(`HTTP error ${res.status}`);
+      const json = await res.json();
+      this.data = {
+        monsters: json.monsters || [],
+        locations: json.locations || [],
+        spells: json.spells || [],
+        items: json.items || [],
+        factions: json.factions || []
+      };
+    } catch (err) {
+      console.error('Falha ao carregar compêndio:', err);
+      showToast('Aviso: Falha ao carregar compêndio lore.json', 'warning');
+    }
+  }
+
+  render() {
+    const q = this.searchQuery.toLowerCase();
+
+    // Prepare unified or filtered list
+    const itemsToDisplay = [];
+
+    if (this.activeCategory === 'all' || this.activeCategory === 'monsters') {
+      this.data.monsters.forEach(m => {
+        if (!q || m.name.toLowerCase().includes(q) || m.type.toLowerCase().includes(q) || (m.cr && m.cr.includes(q))) {
+          itemsToDisplay.push({ ...m, _category: 'monsters', _categoryLabel: 'Monstro / Bestiário' });
+        }
+      });
+    }
+
+    if (this.activeCategory === 'all' || this.activeCategory === 'locations') {
+      this.data.locations.forEach(l => {
+        if (!q || l.name.toLowerCase().includes(q) || (l.summary && l.summary.toLowerCase().includes(q)) || (l.type && l.type.toLowerCase().includes(q))) {
+          itemsToDisplay.push({ ...l, _category: 'locations', _categoryLabel: 'Plano & Local' });
+        }
+      });
+    }
+
+    if (this.activeCategory === 'all' || this.activeCategory === 'spells') {
+      this.data.spells.forEach(s => {
+        if (!q || s.name.toLowerCase().includes(q) || s.school.toLowerCase().includes(q) || (s.desc && s.desc.toLowerCase().includes(q))) {
+          itemsToDisplay.push({ ...s, _category: 'spells', _categoryLabel: 'Magia Arcana' });
+        }
+      });
+    }
+
+    if (this.activeCategory === 'all' || this.activeCategory === 'items') {
+      this.data.items.forEach(i => {
+        if (!q || i.name.toLowerCase().includes(q) || (i.rarity && i.rarity.toLowerCase().includes(q)) || (i.desc && i.desc.toLowerCase().includes(q))) {
+          itemsToDisplay.push({ ...i, _category: 'items', _categoryLabel: 'Item Mágico' });
+        }
+      });
+    }
+
+    if (this.activeCategory === 'all' || this.activeCategory === 'factions') {
+      this.data.factions.forEach(f => {
+        if (!q || f.name.toLowerCase().includes(q) || (f.leader && f.leader.toLowerCase().includes(q)) || (f.desc && f.desc.toLowerCase().includes(q))) {
+          itemsToDisplay.push({ ...f, _category: 'factions', _categoryLabel: 'Facção' });
+        }
+      });
+    }
+
+    this.container.innerHTML = `
+      <div class="space-y-6">
+
+        <!-- Compendium Header & Search Bar -->
+        <div class="arcane-panel p-5 rounded-xl border border-amber-500/20">
+          <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 pb-4 border-b border-slate-800">
+            <div>
+              <h3 class="text-lg font-bold font-arcane text-amber-400 flex items-center gap-2">
+                <span>📜</span> Compêndio Arcano & Bestiário
+              </h3>
+              <p class="text-xs text-slate-400">Grimório tático de criaturas lendárias, magias, itens mágicos e geografia dos reinos</p>
+            </div>
+
+            <!-- Global Search Box -->
+            <div class="w-full md:w-80">
+              <input 
+                type="text" 
+                id="compendium-search" 
+                placeholder="Buscar no compêndio (Tiamat, Beholder, Bola de Fogo...)" 
+                value="${escapeHtml(this.searchQuery)}"
+                class="w-full px-3.5 py-2 bg-slate-950 border border-slate-700 rounded-lg text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-amber-500 shadow-inner"
+              />
+            </div>
+          </div>
+
+          <!-- Category Filter Pills -->
+          <div class="flex flex-wrap gap-2 pt-4">
+            ${[
+              { id: 'all', label: 'Todos os Registros' },
+              { id: 'monsters', label: '🐉 Bestiário' },
+              { id: 'locations', label: '🏰 Planos & Locais' },
+              { id: 'spells', label: '🔮 Magias' },
+              { id: 'items', label: '⚔️ Itens Mágicos' },
+              { id: 'factions', label: '🛡️ Facções' }
+            ].map(cat => `
+              <button 
+                data-comp-cat="${cat.id}" 
+                class="comp-cat-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${this.activeCategory === cat.id ? 'bg-amber-500 text-slate-950 shadow-md font-bold' : 'bg-slate-900 text-slate-300 hover:text-white border border-slate-800'}">
+                ${cat.label}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+
+        <!-- Cards Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          ${itemsToDisplay.length === 0 ? `
+            <div class="col-span-full text-center py-16 arcane-panel rounded-xl border border-slate-800">
+              <span class="text-4xl block mb-2">🔍</span>
+              <p class="text-slate-400 text-sm font-semibold">Nenhum tomo arcano encontrado para "${escapeHtml(this.searchQuery)}".</p>
+              <p class="text-slate-500 text-xs mt-1">Experimente outros termos de busca ou selecione outra categoria.</p>
+            </div>
+          ` : itemsToDisplay.map(item => this.renderCard(item)).join('')}
+        </div>
+
+      </div>
+
+      <!-- Statblock / Lore Detail Modal -->
+      <div id="modal-compendium-detail" class="fixed inset-0 z-50 flex items-center justify-center p-4 modal-backdrop hidden">
+        <div id="modal-compendium-content" class="arcane-panel p-6 rounded-2xl border border-amber-500/40 w-full max-w-2xl max-h-[90vh] overflow-y-auto shadow-2xl relative">
+          <!-- Dynamic detail content -->
+        </div>
+      </div>
+    `;
+  }
+
+  renderCard(item) {
+    if (item._category === 'monsters') {
+      return `
+        <div class="arcane-card arcane-panel rounded-xl border border-amber-500/20 flex flex-col justify-between overflow-hidden">
+          ${item.image ? `
+            <div class="h-44 w-full overflow-hidden relative group">
+              <img src="${item.image}" alt="${escapeHtml(item.name)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent"></div>
+              <span class="absolute top-3 right-3 px-2.5 py-0.5 text-xs font-black bg-amber-500 text-slate-950 rounded-full shadow">
+                ND ${item.cr}
+              </span>
+            </div>
+          ` : ''}
+
+          <div class="p-4 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between text-xs text-purple-400 font-semibold mb-1">
+                <span>${escapeHtml(item.type)}</span>
+                <span>${escapeHtml(item.size)}</span>
+              </div>
+
+              <h4 class="font-arcane font-bold text-base text-slate-100 mb-2">
+                ${escapeHtml(item.name)}
+              </h4>
+
+              <div class="grid grid-cols-2 gap-2 p-2 rounded-lg bg-slate-950/70 border border-slate-800/80 text-xs mb-3">
+                <div>CA: <strong class="text-amber-400">${item.ac}</strong> (${escapeHtml(item.acType || 'Armadura')})</div>
+                <div>PV: <strong class="text-red-400">${item.hp}</strong> <span class="text-[10px] text-slate-400">(${item.hpFormula})</span></div>
+              </div>
+
+              <p class="text-xs text-slate-300 line-clamp-2 leading-relaxed mb-4">
+                ${escapeHtml(item.description)}
+              </p>
+            </div>
+
+            <div class="flex items-center gap-2 pt-3 border-t border-slate-800">
+              <button 
+                data-view-monster="${item.id}" 
+                class="flex-1 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-200 transition-all">
+                Ver Statblock 📖
+              </button>
+              <button 
+                data-summon-monster="${item.id}" 
+                class="px-3 py-1.5 rounded-lg bg-red-950/80 hover:bg-red-900 border border-red-700/60 text-xs font-bold text-red-200 transition-all flex items-center gap-1 shadow">
+                <span>⚔️</span> Combate
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    if (item._category === 'locations') {
+      return `
+        <div class="arcane-card arcane-panel rounded-xl border border-amber-500/20 flex flex-col justify-between overflow-hidden">
+          ${item.image ? `
+            <div class="h-44 w-full overflow-hidden relative group">
+              <img src="${item.image}" alt="${escapeHtml(item.name)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/30 to-transparent"></div>
+              <span class="absolute top-3 right-3 px-2 py-0.5 text-[10px] font-bold bg-purple-950/90 text-purple-200 border border-purple-500/40 rounded-full shadow">
+                ${escapeHtml(item.dangerLevel)}
+              </span>
+            </div>
+          ` : ''}
+
+          <div class="p-4 flex-1 flex flex-col justify-between">
+            <div>
+              <span class="text-[11px] font-semibold text-cyan-400 block mb-1">${escapeHtml(item.type)}</span>
+              <h4 class="font-arcane font-bold text-base text-slate-100 mb-2">
+                ${escapeHtml(item.name)}
+              </h4>
+              <p class="text-xs text-slate-300 leading-relaxed mb-4">
+                ${escapeHtml(item.summary)}
+              </p>
+            </div>
+
+            <button 
+              data-view-location="${item.id}" 
+              class="w-full py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-200 transition-all">
+              Explorar Crônicas 📜
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    if (item._category === 'spells') {
+      return `
+        <div class="arcane-card arcane-panel p-5 rounded-xl border border-purple-500/25 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between text-xs text-purple-300 font-semibold mb-1">
+              <span>${item.level === 0 ? 'Truque' : `${item.level}º Círculo`}</span>
+              <span class="text-slate-400">${escapeHtml(item.school)}</span>
+            </div>
+
+            <h4 class="font-arcane font-bold text-base text-amber-300 mb-2">
+              ${escapeHtml(item.name)}
+            </h4>
+
+            <div class="text-[11px] text-slate-400 space-y-1 mb-3 bg-slate-950/60 p-2 rounded-lg border border-slate-800">
+              <div>Conjuração: <strong class="text-slate-200">${escapeHtml(item.castTime)}</strong></div>
+              <div>Alcance: <strong class="text-slate-200">${escapeHtml(item.range)}</strong></div>
+              <div>Duração: <strong class="text-slate-200">${escapeHtml(item.duration)}</strong></div>
+            </div>
+
+            <p class="text-xs text-slate-300 leading-relaxed line-clamp-3 mb-4">
+              ${escapeHtml(item.desc)}
+            </p>
+          </div>
+
+          <button 
+            data-view-spell="${item.id}" 
+            class="w-full py-1.5 rounded-lg bg-slate-800 hover:bg-purple-900/50 border border-slate-700 hover:border-purple-500/50 text-xs font-semibold text-purple-200 transition-all">
+            Detalhes da Invocação 🔮
+          </button>
+        </div>
+      `;
+    }
+
+    if (item._category === 'items') {
+      return `
+        <div class="arcane-card arcane-panel p-5 rounded-xl border border-amber-500/25 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between text-xs font-semibold mb-1 text-amber-400">
+              <span>${escapeHtml(item.rarity)}</span>
+              <span class="text-slate-400 font-mono">${escapeHtml(item.value || '')}</span>
+            </div>
+
+            <h4 class="font-arcane font-bold text-base text-slate-100 mb-2">
+              ${escapeHtml(item.name)}
+            </h4>
+
+            <div class="text-[11px] text-slate-400 mb-3">${escapeHtml(item.type)}</div>
+
+            <p class="text-xs text-slate-300 leading-relaxed line-clamp-3 mb-4">
+              ${escapeHtml(item.desc)}
+            </p>
+          </div>
+
+          <button 
+            data-view-item="${item.id}" 
+            class="w-full py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-amber-200 transition-all">
+            Inspecionar Relíquia ⚔️
+          </button>
+        </div>
+      `;
+    }
+
+    // Factions
+    return `
+      <div class="arcane-card arcane-panel p-5 rounded-xl border border-slate-700 flex flex-col justify-between">
+        <div>
+          <span class="text-[10px] uppercase font-bold text-cyan-400 tracking-wider block mb-1">Facção & Guilda</span>
+          <h4 class="font-arcane font-bold text-base text-slate-100 mb-2">
+            ${escapeHtml(item.name)}
+          </h4>
+          <div class="text-[11px] text-slate-400 mb-2">Líder: <strong class="text-amber-300">${escapeHtml(item.leader)}</strong></div>
+          <p class="text-xs text-slate-300 leading-relaxed line-clamp-3 mb-4">
+            ${escapeHtml(item.desc)}
+          </p>
+        </div>
+
+        <div class="text-[11px] text-slate-400 pt-2 border-t border-slate-800">
+          Influência: <strong class="text-slate-200">${escapeHtml(item.influence)}</strong>
+        </div>
+      </div>
+    `;
+  }
+
+  bindEvents() {
+    // Category tabs
+    this.container.querySelectorAll('.comp-cat-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        this.activeCategory = btn.dataset.compCat;
+        sound.playClick();
+        this.render();
+        this.bindEvents();
+      });
+    });
+
+    // Search bar
+    const search = document.getElementById('compendium-search');
+    search?.addEventListener('input', (e) => {
+      this.searchQuery = e.target.value;
+      this.render();
+      this.bindEvents();
+      const el = document.getElementById('compendium-search');
+      if (el) {
+        el.focus();
+        el.selectionStart = el.selectionEnd = el.value.length;
+      }
+    });
+
+    // Summon Monster to Combat directly
+    this.container.querySelectorAll('button[data-summon-monster]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.summonMonster;
+        const monster = this.data.monsters.find(m => m.id === id);
+        if (monster) {
+          initiative.addFromCompendium(monster);
+        }
+      });
+    });
+
+    // View Monster Statblock Modal
+    this.container.querySelectorAll('button[data-view-monster]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.viewMonster;
+        const monster = this.data.monsters.find(m => m.id === id);
+        if (monster) this.openMonsterModal(monster);
+      });
+    });
+
+    // View Location
+    this.container.querySelectorAll('button[data-view-location]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.viewLocation;
+        const loc = this.data.locations.find(l => l.id === id);
+        if (loc) this.openLocationModal(loc);
+      });
+    });
+
+    // View Spell
+    this.container.querySelectorAll('button[data-view-spell]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.viewSpell;
+        const spell = this.data.spells.find(s => s.id === id);
+        if (spell) this.openSpellModal(spell);
+      });
+    });
+
+    // View Item
+    this.container.querySelectorAll('button[data-view-item]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.viewItem;
+        const item = this.data.items.find(i => i.id === id);
+        if (item) this.openItemModal(item);
+      });
+    });
+  }
+
+  openMonsterModal(m) {
+    const modal = document.getElementById('modal-compendium-detail');
+    const content = document.getElementById('modal-compendium-content');
+    if (!modal || !content) return;
+
+    sound.playClick();
+
+    const stats = m.stats || { str: 10, dex: 10, con: 10, int: 10, wis: 10, cha: 10 };
+    const getMod = (val) => {
+      const num = Math.floor((val - 10) / 2);
+      return num >= 0 ? `+${num}` : `${num}`;
+    };
+
+    content.innerHTML = `
+      <div class="flex items-center justify-between pb-3 border-b border-amber-500/40 mb-4">
+        <div>
+          <h3 class="font-arcane font-black text-xl text-amber-300">${escapeHtml(m.name)}</h3>
+          <div class="text-xs text-slate-400">${escapeHtml(m.size)} ${escapeHtml(m.type)}, ${escapeHtml(m.alignment)}</div>
+        </div>
+        <button id="btn-close-statblock" class="text-slate-400 hover:text-white text-2xl font-bold">&times;</button>
+      </div>
+
+      ${m.image ? `
+        <div class="mb-4 rounded-xl overflow-hidden border border-amber-500/30 max-h-56">
+          <img src="${m.image}" alt="${escapeHtml(m.name)}" class="w-full h-full object-cover" />
+        </div>
+      ` : ''}
+
+      <!-- Armor & Hit Points -->
+      <div class="grid grid-cols-3 gap-3 text-center mb-4 text-xs">
+        <div class="p-2 bg-slate-950 rounded-lg border border-slate-800">
+          <span class="text-slate-400 block text-[10px]">Classe de Armadura</span>
+          <span class="text-base font-bold text-amber-400">${m.ac}</span> (${escapeHtml(m.acType || '')})
+        </div>
+        <div class="p-2 bg-slate-950 rounded-lg border border-slate-800">
+          <span class="text-slate-400 block text-[10px]">Pontos de Vida</span>
+          <span class="text-base font-bold text-red-400">${m.hp}</span> (${escapeHtml(m.hpFormula || '')})
+        </div>
+        <div class="p-2 bg-slate-950 rounded-lg border border-slate-800">
+          <span class="text-slate-400 block text-[10px]">Deslocamento</span>
+          <span class="text-xs font-bold text-slate-200">${escapeHtml(m.speed)}</span>
+        </div>
+      </div>
+
+      <!-- Attributes Row -->
+      <div class="grid grid-cols-6 gap-2 text-center mb-4 text-xs font-mono">
+        ${['str', 'dex', 'con', 'int', 'wis', 'cha'].map(k => `
+          <div class="p-2 bg-slate-950 rounded border border-slate-800">
+            <span class="text-[10px] text-slate-500 uppercase block font-bold">${k}</span>
+            <span class="font-bold text-slate-200">${stats[k]}</span>
+            <span class="text-amber-400 block text-[10px]">(${getMod(stats[k])})</span>
+          </div>
+        `).join('')}
+      </div>
+
+      <!-- Saves & Senses -->
+      <div class="text-xs space-y-1 mb-4 text-slate-300">
+        ${m.saves ? `<div><strong>Testes de Resistência:</strong> ${escapeHtml(m.saves)}</div>` : ''}
+        ${m.skills ? `<div><strong>Perícias:</strong> ${escapeHtml(m.skills)}</div>` : ''}
+        ${m.senses ? `<div><strong>Sentidos:</strong> ${escapeHtml(m.senses)}</div>` : ''}
+        ${m.languages ? `<div><strong>Idiomas:</strong> ${escapeHtml(m.languages)}</div>` : ''}
+        <div><strong>Nível de Desafio:</strong> <span class="text-amber-400 font-bold">${m.cr}</span> (${m.xp} XP)</div>
+      </div>
+
+      <!-- Traits -->
+      ${(m.traits || []).length > 0 ? `
+        <div class="border-t border-slate-800 pt-3 mb-4 space-y-2">
+          <h4 class="font-arcane font-bold text-sm text-purple-300">Habilidades Especiais</h4>
+          ${m.traits.map(t => `
+            <div class="text-xs text-slate-300">
+              <strong class="text-amber-300">${escapeHtml(t.name)}.</strong> ${escapeHtml(t.desc)}
+            </div>
+          `).join('')}
+        </div>
+      ` : ''}
+
+      <!-- Actions -->
+      ${(m.actions || []).length > 0 ? `
+        <div class="border-t border-slate-800 pt-3 mb-4 space-y-2">
+          <h4 class="font-arcane font-bold text-sm text-amber-300">Ações</h4>
+          ${m.actions.map(a => `
+            <div class="text-xs text-slate-300 p-2 rounded bg-slate-950/60 border border-slate-800/80">
+              <strong class="text-amber-200">${escapeHtml(a.name)}.</strong> ${escapeHtml(a.desc)}
+            </div>
+          `).join('')}
+        </div>
+      ` : ''}
+
+      <!-- Modal Footer -->
+      <div class="flex justify-end gap-3 pt-3 border-t border-slate-800">
+        <button id="btn-modal-summon" class="px-4 py-2 bg-gradient-to-r from-red-800 to-red-600 hover:from-red-700 text-white font-bold text-xs uppercase tracking-wider rounded-lg shadow">
+          ⚔️ Enviar ao Encontro
+        </button>
+      </div>
+    `;
+
+    modal.classList.remove('hidden');
+
+    document.getElementById('btn-close-statblock')?.addEventListener('click', () => {
+      modal.classList.add('hidden');
+    });
+
+    document.getElementById('btn-modal-summon')?.addEventListener('click', () => {
+      initiative.addFromCompendium(m);
+      modal.classList.add('hidden');
+    });
+  }
+
+  openLocationModal(loc) {
+    const modal = document.getElementById('modal-compendium-detail');
+    const content = document.getElementById('modal-compendium-content');
+    if (!modal || !content) return;
+
+    sound.playClick();
+
+    content.innerHTML = `
+      <div class="flex items-center justify-between pb-3 border-b border-amber-500/40 mb-4">
+        <div>
+          <h3 class="font-arcane font-black text-xl text-amber-300">${escapeHtml(loc.name)}</h3>
+          <span class="text-xs text-purple-400 font-semibold">${escapeHtml(loc.type)} • Perigo: ${escapeHtml(loc.dangerLevel)}</span>
+        </div>
+        <button id="btn-close-loc" class="text-slate-400 hover:text-white text-2xl font-bold">&times;</button>
+      </div>
+
+      ${loc.image ? `
+        <div class="mb-4 rounded-xl overflow-hidden border border-amber-500/30 max-h-64">
+          <img src="${loc.image}" alt="${escapeHtml(loc.name)}" class="w-full h-full object-cover" />
+        </div>
+      ` : ''}
+
+      <div class="text-xs text-slate-300 space-y-3 leading-relaxed">
+        <p class="font-medium text-slate-200">${escapeHtml(loc.summary)}</p>
+        <p class="text-slate-400">${escapeHtml(loc.details || '')}</p>
+      </div>
+    `;
+
+    modal.classList.remove('hidden');
+    document.getElementById('btn-close-loc')?.addEventListener('click', () => modal.classList.add('hidden'));
+  }
+
+  openSpellModal(s) {
+    const modal = document.getElementById('modal-compendium-detail');
+    const content = document.getElementById('modal-compendium-content');
+    if (!modal || !content) return;
+
+    sound.playClick();
+
+    content.innerHTML = `
+      <div class="flex items-center justify-between pb-3 border-b border-purple-500/40 mb-4">
+        <div>
+          <h3 class="font-arcane font-black text-xl text-amber-300">${escapeHtml(s.name)}</h3>
+          <span class="text-xs text-purple-400 font-semibold">${s.level === 0 ? 'Truque' : `${s.level}º Círculo`} de ${escapeHtml(s.school)}</span>
+        </div>
+        <button id="btn-close-spell" class="text-slate-400 hover:text-white text-2xl font-bold">&times;</button>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs p-3 rounded-lg bg-slate-950 border border-slate-800 mb-4">
+        <div><span class="text-slate-500 block">Tempo:</span> <strong class="text-slate-200">${escapeHtml(s.castTime)}</strong></div>
+        <div><span class="text-slate-500 block">Alcance:</span> <strong class="text-slate-200">${escapeHtml(s.range)}</strong></div>
+        <div><span class="text-slate-500 block">Componentes:</span> <strong class="text-slate-200">${escapeHtml(s.components)}</strong></div>
+        <div><span class="text-slate-500 block">Duração:</span> <strong class="text-slate-200">${escapeHtml(s.duration)}</strong></div>
+      </div>
+
+      <div class="text-xs text-slate-300 leading-relaxed mb-4">
+        ${escapeHtml(s.desc)}
+      </div>
+
+      ${s.higherLevels ? `
+        <div class="text-xs p-3 rounded-lg bg-purple-950/40 border border-purple-800/50 text-purple-200">
+          <strong class="text-purple-300">Em Níveis Superiores:</strong> ${escapeHtml(s.higherLevels)}
+        </div>
+      ` : ''}
+    `;
+
+    modal.classList.remove('hidden');
+    document.getElementById('btn-close-spell')?.addEventListener('click', () => modal.classList.add('hidden'));
+  }
+
+  openItemModal(i) {
+    const modal = document.getElementById('modal-compendium-detail');
+    const content = document.getElementById('modal-compendium-content');
+    if (!modal || !content) return;
+
+    sound.playClick();
+
+    content.innerHTML = `
+      <div class="flex items-center justify-between pb-3 border-b border-amber-500/40 mb-4">
+        <div>
+          <h3 class="font-arcane font-black text-xl text-amber-300">${escapeHtml(i.name)}</h3>
+          <span class="text-xs text-amber-400 font-semibold">${escapeHtml(i.rarity)} • ${escapeHtml(i.type)}</span>
+        </div>
+        <button id="btn-close-item" class="text-slate-400 hover:text-white text-2xl font-bold">&times;</button>
+      </div>
+
+      <div class="flex items-center gap-4 text-xs p-3 rounded-lg bg-slate-950 border border-slate-800 mb-4">
+        <div>Valor Estimado: <strong class="text-amber-400">${escapeHtml(i.value || 'Inestimável')}</strong></div>
+        <div>Peso: <strong class="text-slate-200">${escapeHtml(i.weight || 'N/A')}</strong></div>
+      </div>
+
+      <div class="text-xs text-slate-300 leading-relaxed">
+        ${escapeHtml(i.desc)}
+      </div>
+    `;
+
+    modal.classList.remove('hidden');
+    document.getElementById('btn-close-item')?.addEventListener('click', () => modal.classList.add('hidden'));
+  }
+}
+
+export const compendium = new CompendiumModule();

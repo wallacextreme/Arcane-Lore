@@ -1,0 +1,193 @@
+{
+  "book": "Livro dos Monstros (Monster Manual)",
+  "edition": "D&D SRD 5.1 (Creative Commons CC-BY-4.0)",
+  "version": "1.0",
+  "attribution": "Monstros e blocos de status derivados do System Reference Document 5.1 sob Creative Commons Attribution 4.0 International.",
+  "monsters": [
+    {
+      "id": "tiamat_srd",
+      "name": "Tiamat, Rainha dos Dragões Cromáticos",
+      "type": "Monstruosidade (Titã)",
+      "size": "Colossal",
+      "alignment": "Caótico e Mau",
+      "cr": "30",
+      "xp": "155.000",
+      "ac": 25,
+      "acType": "Armadura Natural",
+      "hp": 615,
+      "hpFormula": "30d20 + 300",
+      "speed": "18m, voo 36m, natação 18m",
+      "stats": { "str": 30, "dex": 10, "con": 30, "int": 26, "wis": 26, "cha": 28 },
+      "saves": "Des +9, Con +19, Sab +17",
+      "skills": "Percepção +26, Arcanismo +17, Religião +17",
+      "senses": "Visão no Escuro 72m, Sentido Sísmico 36m, Percepção Passiva 36",
+      "languages": "Comum, Dracônico, Infernal",
+      "image": "assets/images/tiamat.png",
+      "description": "A deusa de cinco cabeças dos dragões cromáticos. Cada cabeça comanda um dos elementos da destruição cósmica.",
+      "damageImmunities": ["Fogo", "Relâmpago", "Ácido", "Frio", "Veneno"],
+      "damageResistances": [],
+      "damageVulnerabilities": [],
+      "traits": [
+        { "name": "Múltiplas Cabeças", "desc": "Tiamat não pode ser surpreendida e tem vantagem contra cegueira, surdez, atordoamento e inconsciência." },
+        { "name": "Resistência Lendária (5/dia)", "desc": "Se falhar em uma salvaguarda, pode optar por ter sucesso no lugar." }
+      ],
+      "actions": [
+        { "name": "Ataques Múltiplos", "desc": "Tiamat realiza cinco ataques de mordida e dois com suas garras." },
+        { "name": "Sopro Dracônico Quíntuplo (Recarga 5-6)", "desc": "Expele simultaneamente fogo, relâmpago, ácido, gelo e veneno em cones sobrepostos." }
+      ]
+    },
+    {
+      "id": "beholder_srd",
+      "name": "Beholder (Tirano dos Olhos)",
+      "type": "Aberração",
+      "size": "Grande",
+      "alignment": "Leal e Mau",
+      "cr": "13",
+      "xp": "10.000",
+      "ac": 18,
+      "acType": "Armadura Natural",
+      "hp": 180,
+      "hpFormula": "19d10 + 76",
+      "speed": "0m, voo 6m (flutuar)",
+      "stats": { "str": 10, "dex": 14, "con": 18, "int": 17, "wis": 15, "cha": 17 },
+      "saves": "Int +8, Sab +7, Car +8",
+      "skills": "Percepção +12",
+      "senses": "Visão no Escuro 36m, Percepção Passiva 22",
+      "languages": "Subcomum, Profundo",
+      "image": "assets/images/Beholder.jpg",
+      "description": "Esfera flutuante coroada por dez hastes oculares, regida por extrema paranoia e ambição tirânica.",
+      "damageImmunities": [],
+      "damageResistances": [],
+      "damageVulnerabilities": [],
+      "traits": [
+        { "name": "Cone Antimagia", "desc": "O olho central do beholder projeta um cone de 45 metros onde nenhuma magia funciona." }
+      ],
+      "actions": [
+        { "name": "Mordida", "desc": "Ataque com Arma: +5 para atingir, alcance 1,5m. Dano: 14 (4d6) perfurante." },
+        { "name": "Raios Oculares", "desc": "Dispara 3 raios aleatórios: Morte (10d10 necrótico), Desintegração (10d6+40), Paralisia ou Sono." }
+      ]
+    },
+    {
+      "id": "dragao_vermelho_adulto",
+      "name": "Dragão Vermelho Adulto",
+      "type": "Dragão (Fogo)",
+      "size": "Enorme",
+      "alignment": "Caótico e Mau",
+      "cr": "17",
+      "xp": "18.000",
+      "ac": 19,
+      "acType": "Armadura Natural",
+      "hp": 256,
+      "hpFormula": "19d12 + 133",
+      "speed": "12m, escalada 12m, voo 24m",
+      "stats": { "str": 27, "dex": 10, "con": 25, "int": 16, "wis": 13, "cha": 21 },
+      "saves": "Des +6, Con +13, Sab +7, Car +11",
+      "skills": "Percepção +13, Furtividade +6",
+      "senses": "Visão às Cegas 18m, Visão no Escuro 36m, Percepção Passiva 23",
+      "languages": "Comum, Dracônico",
+      "image": "assets/images/Dragao Neon.png",
+      "description": "Feras orgulhosas e gananciosas que descansam sobre montanhas de ouro derretido e joias.",
+      "damageImmunities": ["Fogo"],
+      "damageResistances": [],
+      "damageVulnerabilities": ["Frio"],
+      "traits": [
+        { "name": "Presença Aterradora", "desc": "Criaturas a até 36m devem passar em salvaguarda de Sabedoria CD 19 ou ficam amedrontadas por 1 minuto." }
+      ],
+      "actions": [
+        { "name": "Ataques Múltiplos", "desc": "O dragão usa sua Presença Aterradora e depois realiza um ataque de mordida e dois com as garras." },
+        { "name": "Sopro de Fogo (Recarga 5-6)", "desc": "Cone de 18m. Dano: 63 (18d6) de fogo em falha de salvaguarda de Destreza CD 21." }
+      ]
+    },
+    {
+      "id": "lich_srd",
+      "name": "Lich Ancestral",
+      "type": "Morto-Vivo",
+      "size": "Médio",
+      "alignment": "Qualquer Mau",
+      "cr": "21",
+      "xp": "33.000",
+      "ac": 17,
+      "acType": "Armadura Natural",
+      "hp": 135,
+      "hpFormula": "18d8 + 54",
+      "speed": "9m",
+      "stats": { "str": 11, "dex": 16, "con": 16, "int": 20, "wis": 14, "cha": 16 },
+      "saves": "Con +10, Int +12, Sab +9",
+      "skills": "Arcanismo +19, História +12, Percepção +9",
+      "senses": "Visão Verdadeira 36m, Percepção Passiva 19",
+      "languages": "Comum mais até cinco outros idiomas",
+      "image": "assets/images/Abyss.jpg",
+      "description": "Mago mestre que transcendeu a morte ao vincular sua alma a um filactério arcano impenetrável.",
+      "damageImmunities": ["Veneno", "Necrótico"],
+      "damageResistances": ["Frio", "Elétrico"],
+      "damageVulnerabilities": [],
+      "traits": [
+        { "name": "Rejuvenescimento", "desc": "Se destruído, o lich ganha um novo corpo em 1d10 dias a menos que seu filactério seja obliterado." }
+      ],
+      "actions": [
+        { "name": "Toque Paralisante", "desc": "Ataque Mágico: +12 para atingir, alcance 1,5m. Dano: 10 (3d6) de frio e o alvo deve passar em salvaguarda de Con CD 18 ou fica paralisado." },
+        { "name": "Conjuração Mágica", "desc": "Conjurador de 18º nível (CD 20, +12 para atingir). Conhece Palavra de Poder: Matar, Globo de Invulnerabilidade e Dedo da Morte." }
+      ]
+    },
+    {
+      "id": "goblin_srd",
+      "name": "Goblin Emboscador",
+      "type": "Humanoide (Goblinóide)",
+      "size": "Pequeno",
+      "alignment": "Neutro e Mau",
+      "cr": "1/4",
+      "xp": "50",
+      "ac": 15,
+      "acType": "Armadura de Couro, Escudo",
+      "hp": 7,
+      "hpFormula": "2d6",
+      "speed": "9m",
+      "stats": { "str": 8, "dex": 14, "con": 10, "int": 10, "wis": 8, "cha": 8 },
+      "skills": "Furtividade +6",
+      "senses": "Visão no Escuro 18m, Percepção Passiva 9",
+      "languages": "Comum, Goblin",
+      "image": "assets/images/cidade.png",
+      "description": "Pequenos saqueadores astutos que vivem em cavernas e armam emboscadas nas estradas comerciais.",
+      "damageImmunities": [],
+      "damageResistances": [],
+      "damageVulnerabilities": ["Fogo"],
+      "traits": [
+        { "name": "Fuga Ágil", "desc": "O goblin pode usar a ação de Desengajar ou Esconder-se como uma ação bônus em cada um de seus turnos." }
+      ],
+      "actions": [
+        { "name": "Cimitarra", "desc": "Ataque com Arma: +4 para atingir, alcance 1,5m. Dano: 5 (1d6 + 2) cortante." },
+        { "name": "Arco Curto", "desc": "Ataque com Arma à Distância: +4 para atingir, alcance 24/96m. Dano: 5 (1d6 + 2) perfurante." }
+      ]
+    },
+    {
+      "id": "orc_srd",
+      "name": "Guerreiro Orc",
+      "type": "Humanoide (Orc)",
+      "size": "Médio",
+      "alignment": "Caótico e Mau",
+      "cr": "1/2",
+      "xp": "100",
+      "ac": 13,
+      "acType": "Gibão de Peles",
+      "hp": 15,
+      "hpFormula": "2d8 + 6",
+      "speed": "9m",
+      "stats": { "str": 16, "dex": 12, "con": 16, "int": 7, "wis": 11, "cha": 10 },
+      "skills": "Intimidação +2",
+      "senses": "Visão no Escuro 18m, Percepção Passiva 10",
+      "languages": "Comum, Orc",
+      "image": "assets/images/taverna.png",
+      "description": "Guerreiros brutais que reverenciam a força física e a fúria em combate de curta distância.",
+      "damageImmunities": [],
+      "damageResistances": ["Cortante"],
+      "damageVulnerabilities": [],
+      "traits": [
+        { "name": "Agressivo", "desc": "Como ação bônus, o orc pode se mover até seu deslocamento em direção a uma criatura hostil que ele possa ver." }
+      ],
+      "actions": [
+        { "name": "Machado Grande", "desc": "Ataque com Arma: +5 para atingir, alcance 1,5m. Dano: 9 (1d12 + 3) cortante." },
+        { "name": "Azagaia", "desc": "Ataque com Arma: +5 para atingir, alcance 9/36m. Dano: 6 (1d6 + 3) perfurante." }
+      ]
+    }
+  ]
+}
