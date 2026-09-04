@@ -19,7 +19,16 @@ class BookTriadModule {
       dm: null
     };
     this.searchQuery = '';
+    this.selectedCategory = 'all';
     this.bookmarks = this._loadBookmarks();
+  }
+
+  formatMarkdown(text) {
+    if (!text) return '';
+    return escapeHtml(text)
+      .replace(/\*\*(.*?)\*\*/g, '<strong class="text-amber-300 font-semibold">$1</strong>')
+      .replace(/\*(.*?)\*/g, '<em class="text-purple-300">$1</em>')
+      .replace(/### (.*?)\n/g, '<h5 class="text-xs font-arcane font-bold text-amber-400 mt-2.5 mb-1.5 pb-1 border-b border-slate-800">$1</h5>');
   }
 
   _loadBookmarks() {
@@ -101,6 +110,19 @@ class BookTriadModule {
               <span>🏰</span> Livro do Mestre
             </button>
           </div>
+
+          <!-- Category Pills for Player Book -->
+          ${this.activeBook === 'player' ? `
+            <div class="flex flex-wrap gap-1.5 pt-3 border-t border-slate-800/80 mt-3">
+              ${['all', 'Classes', 'Raças', 'Equipamentos', 'Magias', 'Regras', 'Condições', 'Antecedentes'].map(cat => `
+                <button 
+                  data-player-cat="${cat}" 
+                  class="px-2.5 py-1 rounded-md text-[11px] font-bold transition-all ${this.selectedCategory === cat ? 'bg-amber-500/20 text-amber-300 border border-amber-500/50 shadow' : 'bg-slate-950 text-slate-400 hover:text-slate-200 border border-slate-800'}">
+                  ${cat === 'all' ? '🌟 Todas as Seções' : cat}
+                </button>
+              `).join('')}
+            </div>
+          ` : ''}
         </div>
 
         <!-- Book Reading Stage -->
@@ -131,7 +153,20 @@ class BookTriadModule {
     if (!data) return '<p class="text-slate-500">Nenhum dado carregado.</p>';
 
     if (this.activeBook === 'player') {
-      const sections = data.sections || [];
+      let sections = data.sections || [];
+      if (this.selectedCategory && this.selectedCategory !== 'all') {
+        sections = sections.filter(sec => (sec.category || '').toLowerCase() === this.selectedCategory.toLowerCase());
+      }
+      if (q) {
+        sections = sections.filter(sec => {
+          const matchSec = sec.title.toLowerCase().includes(q) || (sec.content || '').toLowerCase().includes(q) || (sec.category || '').toLowerCase().includes(q);
+          const matchSub = (sec.subsections || []).some(sub => sub.title.toLowerCase().includes(q) || sub.text.toLowerCase().includes(q));
+          return matchSec || matchSub;
+        });
+      }
+      if (sections.length === 0) {
+        return '<p class="text-slate-500 p-2 text-center text-xs">Nenhum capítulo encontrado com esse filtro.</p>';
+      }
       return sections.map(sec => `
         <a href="#sec_${sec.id}" class="block p-2 rounded-lg hover:bg-slate-800 text-slate-300 hover:text-amber-300 transition-colors">
           <div class="font-bold flex items-center gap-1.5">
@@ -180,7 +215,27 @@ class BookTriadModule {
 
     // 1. Livro do Jogador (Player's Handbook)
     if (this.activeBook === 'player') {
-      const sections = data.sections || [];
+      let sections = data.sections || [];
+      if (this.selectedCategory && this.selectedCategory !== 'all') {
+        sections = sections.filter(sec => (sec.category || '').toLowerCase() === this.selectedCategory.toLowerCase());
+      }
+      if (q) {
+        sections = sections.filter(sec => {
+          const matchSec = sec.title.toLowerCase().includes(q) || (sec.content || '').toLowerCase().includes(q) || (sec.category || '').toLowerCase().includes(q);
+          const matchSub = (sec.subsections || []).some(sub => sub.title.toLowerCase().includes(q) || sub.text.toLowerCase().includes(q));
+          return matchSec || matchSub;
+        });
+      }
+
+      if (sections.length === 0) {
+        return `
+          <div class="text-center py-20 text-slate-500 space-y-2">
+            <p class="text-base font-arcane text-amber-400">Nenhuma regra ou capítulo encontrado</p>
+            <p class="text-xs">Tente buscar por termos como "Fúria", "Elfo", "Bola de Fogo", "Espada Longa", "Exaustão" ou selecione outra categoria.</p>
+          </div>
+        `;
+      }
+
       return `
         <div class="space-y-8">
           <div class="pb-4 border-b border-amber-500/30">
@@ -204,19 +259,26 @@ class BookTriadModule {
               </div>
 
               <div class="text-xs text-slate-300 leading-relaxed whitespace-pre-line">
-                ${escapeHtml(sec.content || '')}
+                ${this.formatMarkdown(sec.content || '')}
               </div>
 
-              ${(sec.subsections || []).map(sub => `
-                <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800/80 space-y-2">
-                  <h4 class="font-arcane font-bold text-sm text-purple-300">
-                    ${escapeHtml(sub.title)}
-                  </h4>
-                  <div class="text-xs text-slate-300 leading-relaxed whitespace-pre-line">
-                    ${escapeHtml(sub.text)}
+              <div class="grid grid-cols-1 gap-3">
+                ${(sec.subsections || []).map(sub => `
+                  <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800/80 space-y-2">
+                    <div class="flex items-center justify-between">
+                      <h4 class="font-arcane font-bold text-sm text-amber-300">
+                        ${escapeHtml(sub.title)}
+                      </h4>
+                      <button data-copy-text="${escapeHtml(sub.title + ':\n' + sub.text)}" class="copy-rule-btn text-[10px] text-slate-500 hover:text-amber-300">
+                        Copiar trecho 📋
+                      </button>
+                    </div>
+                    <div class="text-xs text-slate-300 leading-relaxed whitespace-pre-line">
+                      ${this.formatMarkdown(sub.text)}
+                    </div>
                   </div>
-                </div>
-              `).join('')}
+                `).join('')}
+              </div>
             </div>
           `).join('')}
         </div>
@@ -378,6 +440,17 @@ class BookTriadModule {
     this.container.querySelectorAll('[data-select-book]').forEach(btn => {
       btn.addEventListener('click', () => {
         this.activeBook = btn.dataset.selectBook;
+        this.selectedCategory = 'all';
+        sound.playClick();
+        this.render();
+        this.bindEvents();
+      });
+    });
+
+    // Player category filters
+    this.container.querySelectorAll('[data-player-cat]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        this.selectedCategory = btn.dataset.playerCat;
         sound.playClick();
         this.render();
         this.bindEvents();
