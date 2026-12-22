@@ -1,0 +1,33 @@
+{
+  "name": "arcane-lore-codex-nexus",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Arcane Lore: Codex & Quest Nexus — Simulador Tático D&D 5e (SRD 5.1), Ficha Reativa, Compêndio, Gerador de Mapas e Dados 3D Three.js. 100% Offline & Local-First (Bun + Vite + TypeScript + Tailwind CSS v4).",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4173 --strictPort",
+    "test": "bun test tests/unit",
+    "test:e2e": "playwright test",
+    "qa:gold": "bun run typecheck && bun test tests/unit && vite build && playwright test"
+  },
+  "dependencies": {
+    "@fontsource-variable/jetbrains-mono": "^5.2.5",
+    "@fontsource-variable/plus-jakarta-sans": "^5.2.5",
+    "@fontsource/cinzel": "^5.2.5",
+    "lucide": "^0.511.0",
+    "three": "^0.176.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.52.0",
+    "@tailwindcss/vite": "^4.1.4",
+    "@types/bun": "^1.2.10",
+    "@types/three": "^0.176.0",
+    "tailwindcss": "^4.1.4",
+    "typescript": "^5.8.2",
+    "vite": "^6.2.6",
+    "vite-plugin-pwa": "^1.0.0"
+  }
+}

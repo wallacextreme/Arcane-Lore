@@ -1,11 +1,15 @@
-# Large PDF collection from external drive downloads
-acervo pdf/
-*.pdf
-
-# Python cache & artifacts
+node_modules/
+dist/
+dev-dist/
+playwright-report/
+test-results/
+.vite/
 __pycache__/
 *.pyc
-
-# OS metadata
+*.pyo
 .DS_Store
 Thumbs.db
+*.log
+acervo pdf/
+.env
+.env.local
