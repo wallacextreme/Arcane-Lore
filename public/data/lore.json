@@ -1,0 +1,2018 @@
+{
+  "version": "1.0.0",
+  "name": "Arcane Lore & Codex Nexus",
+  "description": "Base de dados arcana e compêndio tático para D&D 5e e campanhas de alta fantasia.",
+  "monsters": [
+    {
+      "id": "tiamat",
+      "name": "Tiamat, Rainha dos Dragões Cromáticos",
+      "type": "Monstruosidade (Titã)",
+      "size": "Colossal",
+      "alignment": "Caótico e Mau",
+      "cr": "30",
+      "xp": "155000",
+      "ac": 25,
+      "acType": "Armadura Natural",
+      "hp": 615,
+      "hpFormula": "30d20 + 300",
+      "speed": "18m, voo 36m, natação 18m",
+      "stats": {
+        "str": 30,
+        "dex": 10,
+        "con": 30,
+        "int": 26,
+        "wis": 26,
+        "cha": 28
+      },
+      "saves": "Des +9, Con +19, Sab +17",
+      "skills": "Percepção +26, Arcanismo +17, Religião +17",
+      "senses": "Visão no Escuro 72m, Sentido Sísmico 36m, Percepção Passiva 36",
+      "languages": "Comum, Dracônico, Infernal",
+      "image": "assets/images/tiamat.png",
+      "description": "A deusa de cinco cabeças dos dragões cromáticos, cada cabeça personificando um tipo de dragão: vermelho, azul, verde, preto e branco. Uma força apocalíptica confinada nos Nove Infernos de Baator.",
+      "traits": [
+        {
+          "name": "Múltiplas Cabeças",
+          "desc": "Tiamat não pode ser surpreendida e tem vantagem em testes de resistência contra ficar cega, surda, atordoada ou inconsciente."
+        },
+        {
+          "name": "Resistência Lendária (5/dia)",
+          "desc": "Se Tiamat falhar em um teste de resistência, ela pode optar por ter sucesso em vez disso."
+        },
+        {
+          "name": "Imunidade Mágica Limitada",
+          "desc": "A menos que ela queira ser afetada, Tiamat não pode ser afetada ou detectada por magias de 6º nível ou inferior."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Ataques Múltiplos",
+          "desc": "Tiamat desfere cinco ataques: um com cada uma de suas cinco cabeças (mordidas) ou com suas garras e cauda."
+        },
+        {
+          "name": "Sopro das Cinco Cabeças (Recarga 5-6)",
+          "desc": "Cada cabeça expele um sopro devastador simultaneamente: Fogo (vermelho, 90 de dano), Relâmpago (azul, 88 de dano), Veneno (verde, 77 de dano), Ácido (preto, 67 de dano) e Gelo (branco, 54 de dano)."
+        }
+      ]
+    },
+    {
+      "id": "beholder",
+      "name": "Beholder (Tirano dos Olhos)",
+      "type": "Aberração",
+      "size": "Grande",
+      "alignment": "Leal e Mau",
+      "cr": "13",
+      "xp": "10000",
+      "ac": 18,
+      "acType": "Armadura Natural",
+      "hp": 180,
+      "hpFormula": "19d10 + 76",
+      "speed": "0m, voo 6m (flutuar)",
+      "stats": {
+        "str": 10,
+        "dex": 14,
+        "con": 18,
+        "int": 17,
+        "wis": 15,
+        "cha": 17
+      },
+      "saves": "Int +8, Sab +7, Car +8",
+      "skills": "Percepção +12",
+      "senses": "Visão no Escuro 36m, Percepção Passiva 22",
+      "languages": "Subcomum, Profundo",
+      "image": "assets/images/monsters/beholder_srd.jpg",
+      "description": "Uma esfera flutuante de carne e presas, coroada por dez hastes oculares, dominada por uma paranoia infinita e um intelecto brilhante e tirânico.",
+      "traits": [
+        {
+          "name": "Cone Antimagia",
+          "desc": "O olho central do beholder projeta uma área de antimagia em um cone de 45 metros. No início de cada um dos seus turnos, o beholder decide para onde o cone fica voltado."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Mordida",
+          "desc": "Ataque com Arma Corpo-a-Corpo: +5 para atingir, alcance 1,5m, um alvo. Dano: 14 (4d6) de dano perfurante."
+        },
+        {
+          "name": "Raios Oculares (Aleatório)",
+          "desc": "O beholder dispara aleatoriamente 3 raios oculares em alvos visíveis: Raio de Charme, Raio Paralisante, Raio do Medo, Raio de Lentidão, Raio da Morte (10d10 necrótico), Raio Telecinético, Raio de Sono, Raio Petrificante ou Raio Desintegrador (10d6+40 de força)."
+        }
+      ]
+    },
+    {
+      "id": "dragao-neon",
+      "name": "Dragão Aetherial Neon",
+      "type": "Dragão (Primordial)",
+      "size": "Enorme",
+      "alignment": "Neutro",
+      "cr": "17",
+      "xp": "18000",
+      "ac": 19,
+      "acType": "Escamas Energéticas",
+      "hp": 256,
+      "hpFormula": "19d12 + 133",
+      "speed": "12m, voo 24m",
+      "stats": {
+        "str": 25,
+        "dex": 16,
+        "con": 25,
+        "int": 18,
+        "wis": 17,
+        "cha": 21
+      },
+      "saves": "Des +9, Con +13, Sab +9, Car +11",
+      "skills": "Percepção +15, Furtividade +9",
+      "senses": "Visão às Cegas 18m, Visão no Escuro 36m",
+      "languages": "Comum, Dracônico, Primordial",
+      "image": "assets/images/Dragao Neon.png",
+      "description": "Uma serpente alada imbuída de mana pura concentrada, brilhando com pulsos luminescentes de energia radiante e psíquica.",
+      "traits": [
+        {
+          "name": "Aura Luminescente",
+          "desc": "Criaturas a até 6m sofrem desvantagem em testes de ataque contra o dragão devido ao brilho ofuscante de suas escamas."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Ataques Múltiplos",
+          "desc": "O dragão desfere três ataques: um de mordida e dois com as garras."
+        },
+        {
+          "name": "Sopro de Pulso Quântico (Recarga 5-6)",
+          "desc": "Cone de 18m. As criaturas devem fazer um teste de resistência de Destreza CD 19, sofrendo 66 (12d10) de dano radiante/força em caso de falha."
+        }
+      ]
+    },
+    {
+      "id": "elfos-floresta",
+      "name": "Patrulheiro Elfo Silvestre",
+      "type": "Humanoide (Elfo)",
+      "size": "Médio",
+      "alignment": "Caótico e Bom",
+      "cr": "3",
+      "xp": "700",
+      "ac": 16,
+      "acType": "Armadura de Couro Batido",
+      "hp": 52,
+      "hpFormula": "8d8 + 16",
+      "speed": "10,5m",
+      "stats": {
+        "str": 12,
+        "dex": 18,
+        "con": 14,
+        "int": 12,
+        "wis": 16,
+        "cha": 11
+      },
+      "saves": "Des +6, Sab +5",
+      "skills": "Percepção +7, Furtividade +8, Sobrevivência +5",
+      "senses": "Visão no Escuro 18m, Percepção Passiva 17",
+      "languages": "Comum, Élfico, Silvestre",
+      "image": "assets/images/Elfos_da_floresta.png",
+      "description": "Guardiões ancestrais das florestas profundas, mestres do arco longo e conhecedores de cada sussurro do vento entre os galhos.",
+      "traits": [
+        {
+          "name": "Ancestralidade Feérica",
+          "desc": "O elfo tem vantagem em testes de resistência para não ser enfeitiçado e magias não podem colocá-lo para dormir."
+        },
+        {
+          "name": "Máscara da Natureza",
+          "desc": "Pode tentar se esconder mesmo se estiver apenas levemente obscurecido por folhagem, chuva forte ou nevoeiro."
+        }
+      ],
+      "actions": [
+        {
+          "name": "Arco Longo Élfico",
+          "desc": "Ataque com Arma à Distância: +7 para atingir, alcance 45/180m, um alvo. Dano: 9 (1d8 + 4) de dano perfurante mais 7 (2d6) de dano de veneno natural."
+        },
+        {
+          "name": "Espadas Curtas Gêmeas",
+          "desc": "Dois ataques de Espada Curta: +6 para atingir, alcance 1,5m. Dano: 7 (1d6 + 4) de dano cortante cada."
+        }
+      ]
+    }
+  ],
+  "locations": [
+    {
+      "id": "o-abismo",
+      "name": "O Abismo (Planos Inferiores)",
+      "type": "Plano de Existência",
+      "dangerLevel": "Extremo / Letal",
+      "image": "assets/images/Abyss.jpg",
+      "summary": "Um abismo infinito de pura maldade caótica, lar das hordas demoníacas e tempestades astrais que distorcem a alma.",
+      "details": "Composto por infinitas camadas, desde os ermos fumegantes de Pazunia até os oceanos de bile de Demogorgon. Viajantes que não protegem suas mentes sucumbem à loucura demoníaca em questão de horas."
+    },
+    {
+      "id": "castelo-pedra-alta",
+      "name": "Baluarte de Pedra Alta",
+      "type": "Fortaleza / Cidadela",
+      "dangerLevel": "Moderado",
+      "image": "assets/images/castelo.png",
+      "summary": "A impenetrável fortaleza da coroa que vigia a passagem das Montanhas da Espada.",
+      "details": "Erguida há quatro séculos com granito negro e runas anãs, abriga uma guarnição de paladinos da Ordem do Cálice Prateado e artilharia arcana de longo alcance."
+    },
+    {
+      "id": "cidade-val-arcano",
+      "name": "Metrópole de Val-Arcano",
+      "type": "Cidade Cidade-Estado",
+      "dangerLevel": "Baixo a Médio",
+      "image": "assets/images/cidade.png",
+      "summary": "O centro do comércio e da erudição mágica, governado pelo Conselho dos Sete Arquimagos.",
+      "details": "Com torres flutuantes conectadas por pontes de luz sólida, a cidade possui mercados onde pergaminhos, componentes raros e segredos são negociados abertamente."
+    },
+    {
+      "id": "taverna-javali",
+      "name": "Taverna do Javali Saltitante",
+      "type": "Ponto de Encontro / Taverna",
+      "dangerLevel": "Baixo",
+      "image": "assets/images/taverna.png",
+      "summary": "O covil mais animado e perigoso para aventureiros em busca de contratos, cerveja anã e boatos misteriosos.",
+      "details": "O taverneiro, um ex-gladiador orc de bom coração chamado Borok, mantém a ordem na base do machado de duas mãos pendurado atrás do balcão de carvalho."
+    },
+    {
+      "id": "estalagem-ultima-luz",
+      "name": "Estalagem Última Luz",
+      "type": "Refúgio Seguro",
+      "dangerLevel": "Seguro (Sob Barreira Mágica)",
+      "image": "assets/images/estalagem.jpg",
+      "summary": "Um refúgio solitário protegido por um círculo sagrado onde os caçadores descansam antes de adentrar as terras corrompidas.",
+      "details": "Conhecida por sua lareira sempre acesa e quartos quentes, a estalagem fornece descanso longo seguro e suprimentos essenciais para expedições ao ermo."
+    }
+  ],
+  "spells": [
+    {
+      "id": "shillelagh",
+      "name": "Bordão Místico (Shillelagh)",
+      "level": 0,
+      "school": "Transmutação",
+      "castTime": "1 ação bônus",
+      "range": "Toque",
+      "components": "V, S, M (trevo, folha de carvalho e um ramo)",
+      "duration": "1 minuto",
+      "desc": "A madeira de uma clava ou bordão que você esteja segurando é imbuída com o poder da natureza. Pela duração, você pode usar seu modificador de Sabedoria em vez de Força para as jogadas de ataque e dano corpo-a-corpo com aquela arma, e o dado de dano da arma torna-se um d8. A arma também se torna mágica.",
+      "classes": [
+        "Druida"
+      ]
+    },
+    {
+      "id": "chama-sagrada",
+      "name": "Chama Sagrada (Sacred Flame)",
+      "level": 0,
+      "school": "Evocação",
+      "castTime": "1 ação",
+      "range": "18 metros",
+      "components": "V, S",
+      "duration": "Instantânea",
+      "desc": "Radiação em forma de chama desce sobre uma criatura que você possa ver dentro do alcance. O alvo deve ser bem-sucedido em uma salvaguarda de Destreza ou sofrerá 1d8 de dano radiante. O alvo não ganha nenhum benefício de cobertura para esta salvaguarda.",
+      "higherLevels": "O dano aumenta em 1d8 no 5º nível (2d8), 11º nível (3d8) e 17º nível (4d8).",
+      "classes": [
+        "Clérigo"
+      ]
+    },
+    {
+      "id": "consertar",
+      "name": "Consertar (Mending)",
+      "level": 0,
+      "school": "Transmutação",
+      "castTime": "1 minuto",
+      "range": "Toque",
+      "components": "V, S, M (dois ímãs)",
+      "duration": "Instantânea",
+      "desc": "Esta magia repara uma única quebra ou rasgo em um objeto que você tocar, como um elo quebrado de corrente, duas metades de uma chave partida, um manto rasgado ou um odre furado. Desde que a ruptura não tenha mais de 30 centímetros em qualquer dimensão, você a repara sem deixar qualquer vestígio do dano anterior.",
+      "classes": [
+        "Bardo",
+        "Clérigo",
+        "Druida",
+        "Feiticeiro",
+        "Mago"
+      ]
+    },
+    {
+      "id": "danca-das-luzes",
+      "name": "Dança das Luzes (Dancing Lights)",
+      "level": 0,
+      "school": "Evocação",
+      "castTime": "1 ação",
+      "range": "36 metros",
+      "components": "V, S, M (um pedaço de fósforo ou madeira fosforescente)",
+      "duration": "Concentração, até 1 minuto",
+      "desc": "Você cria até quatro luzes do tamanho de tochas dentro do alcance, fazendo-as parecer tochas, lanternas ou orbes brilhantes que flutuam no ar. Cada luz emite luz fraca em um raio de 3 metros. Com uma ação bônus, você pode mover as luzes até 18 metros para um novo ponto dentro do alcance.",
+      "classes": [
+        "Bardo",
+        "Feiticeiro",
+        "Mago"
+      ]
+    },
+    {
+      "id": "druidismo",
+      "name": "Druidismo (Druidcraft)",
+      "level": 0,
+      "school": "Transmutação",
+      "castTime": "1 ação",
+      "range": "9 metros",
+      "components": "V, S",
+      "duration": "Instantânea",
+      "desc": "Sussurrando aos espíritos da natureza, você cria um efeito sensorial inofensivo que prevê o clima nas próximas 24 horas, faz florescer instantaneamente uma flor ou semente, cria uma brisa suave ou acende/apaga uma vela ou fogueira.",
+      "classes": [
+        "Druida"
+      ]
+    },
+    {
+      "id": "ilusaom-menor",
+      "name": "Ilusão Menor (Minor Illusion)",
+      "level": 0,
+      "school": "Ilusão",
+      "castTime": "1 ação",
+      "range": "9 metros",
+      "components": "S, M (um pedaço de lã)",
+      "duration": "1 minuto",
+      "desc": "Você cria um som ou uma imagem de um objeto dentro do alcance que permanece pela duração. A ilusão também se encerra se você dispensá-la como uma ação ou conjurar esta magia novamente. O som pode variar de um sussurro a um grito ou rugido de leão. Uma imagem criada deve caber em um cubo de 1,5 metro e não pode produzir som, luz, cheiro ou qualquer outro efeito sensorial.",
+      "classes": [
+        "Bardo",
+        "Bruxo",
+        "Feiticeiro",
+        "Mago"
+      ]
+    },
+    {
+      "id": "luz",
+      "name": "Luz (Light)",
+      "level": 0,
+      "school": "Evocação",
+      "castTime": "1 ação",
+      "range": "Toque",
+      "components": "V, M (um vaga-lume ou musgo fosforescente)",
+      "duration": "1 hora",
+      "desc": "Você toca um objeto que não tenha mais de 3 metros em qualquer dimensão. Até a magia acabar, o objeto emite luz plena em um raio de 6 metros e penumbra por mais 6 metros adicionais. A luz pode ser tingida da cor que você desejar. Cobrir completamente o objeto bloqueia a luz.",
+      "classes": [
+        "Bardo",
+        "Clérigo",
+        "Feiticeiro",
+        "Mago"
+      ]
+    },
+    {
+      "id": "mensagem",
+      "name": "Mensagem (Message)",
+      "level": 0,
+      "school": "Transmutação",
+      "castTime": "1 ação",
+      "range": "36 metros",
+      "components": "V, S, M (um pedaço curto de fio de cobre)",
+      "duration": "1 rodada",
+      "desc": "Você aponta seu dedo para uma criatura dentro do alcance e sussurra uma mensagem. O alvo (e apenas o alvo) ouve a mensagem e pode responder em um sussurro que apenas você pode ouvir. Você pode conjurar esta magia através de objetos sólidos se você conhecer a criatura e souber que ela está além da barreira.",
+      "classes": [
+        "Bardo",
+        "Feiticeiro",
+        "Mago"
+      ]
+    },
+    {
+      "id": "maos-magicas",
+      "name": "Mãos Mágicas (Mage Hand)",
+      "level": 0,
+      "school": "Conjuração",
+      "castTime": "1 ação",
+      "range": "9 metros",
+      "components": "V, S",
+      "duration": "1 minuto",
+      "desc": "Uma mão espectral e translúcida surge em um ponto que você escolher dentro do alcance. A mão permanece pela duração ou até você dispensá-la como uma ação. A mão pode manipular um objeto, abrir uma porta ou recipiente destrancado, guardar ou recuperar um item de um recipiente aberto, ou derramar o conteúdo de um frasco. A mão não pode atacar, ativar itens mágicos ou carregar mais de 5 kg.",
+      "classes": [
+        "Bardo",
+        "Bruxo",
+        "Feiticeiro",
+        "Mago"
+      ]
+    },
+    {
+      "id": "orientacao",
+      "name": "Orientação (Guidance)",
+      "level": 0,
+      "school": "Adivinhação",
+      "castTime": "1 ação",
+      "range": "Toque",
+      "components": "V, S",
+      "duration": "Concentração, até 1 minuto",
+      "desc": "Você toca uma criatura voluntária. Uma vez antes da magia acabar, o alvo pode rolar um d4 e adicionar o número rolado a um teste de habilidade à escolha dele. Ele pode rolar o dado antes ou depois de fazer o teste de habilidade. A magia então se encerra.",
+      "classes": [
+        "Clérigo",
+        "Druida"
+      ]
+    },
+    {
+      "id": "prestidigitacao",
+      "name": "Prestidigitação (Prestidigitation)",
+      "level": 0,
+      "school": "Transmutação",
+      "castTime": "1 ação",
+      "range": "3 metros",
+      "components": "V, S",
+      "duration": "Até 1 hora",
+      "desc": "Este truque é um truque mágico menor que conjuradores novatos usam para praticar. Você cria um efeito sensorial inofensivo instantâneo, acende ou apaga uma vela, limpa ou suja um objeto de até 0,3m³, esquenta, esfria ou altera o sabor de matéria inanimada por 1 hora, ou cria uma pequena ilusão na palma de sua mão.",
+      "classes": [
+        "Bardo",
+        "Bruxo",
+        "Feiticeiro",
+        "Mago"
+      ]
+    },
+    {
+      "id": "raio-de-fogo",
+      "name": "Raio de Fogo (Fire Bolt)",
+      "level": 0,
+      "school": "Evocação",
+      "castTime": "1 ação",
+      "range": "36 metros",
+      "components": "V, S",
+      "duration": "Instantânea",
+      "desc": "Você arremessa um raio de fogo em uma criatura ou objeto dentro do alcance. Faça um ataque mágico à distância contra o alvo. Se acertar, o alvo sofre 1d10 de dano de fogo. Um objeto inflamável atingido por esta magia entra em combustão se não estiver sendo vestido ou carregado.",
+      "higherLevels": "O dano desta magia aumenta em 1d10 quando você atinge o 5º nível (2d10), 11º nível (3d10) e 17º nível (4d10).",
+      "classes": [
+        "Feiticeiro",
+        "Mago"
+      ]
+    },
+    {
+      "id": "raio-de-gelo",
+      "name": "Raio de Gelo (Ray of Frost)",
+      "level": 0,
+      "school": "Evocação",
+      "castTime": "1 ação",
+      "range": "18 metros",
+      "components": "V, S",
+      "duration": "Instantânea",
+      "desc": "Um feixe gélido de luz azul-esbranquiçada dispara em direção a uma criatura dentro do alcance. Faça um ataque mágico à distância contra o alvo. Em um acerto, ele sofre 1d8 de dano de frio e seu deslocamento é reduzido em 3 metros até o início do seu próximo turno.",
+      "higherLevels": "O dano aumenta em 1d8 no 5º nível (2d8), 11º nível (3d8) e 17º nível (4d8).",
+      "classes": [
+        "Feiticeiro",
+        "Mago"
+      ]
+    },
+    {
+      "id": "rajada-mistica",
+      "name": "Rajada Mística (Eldritch Blast)",
+      "level": 0,
+      "school": "Evocação",
+      "castTime": "1 ação",
+      "range": "36 metros",
+      "components": "V, S",
+      "duration": "Instantânea",
+      "desc": "Um feixe de energia crepitante viaja em direção a uma criatura ao seu alcance. Faça um ataque mágico à distância contra o alvo. Se atingir, o alvo sofre 1d10 de dano de energia (força).",
+      "higherLevels": "A magia cria mais de um feixe quando você alcança níveis mais altos: dois feixes no 5º nível, três feixes no 11º nível e quatro feixes no 17º nível. Você pode direcionar os feixes para o mesmo alvo ou alvos diferentes. Faça uma jogada de ataque separada para cada feixe.",
+      "classes": [
+        "Bruxo"
+      ]
+    },
+    {
+      "id": "rajada-de-veneno",
+      "name": "Rajada de Veneno (Poison Spray)",
+      "level": 0,
+      "school": "Conjuração",
+      "castTime": "1 ação",
+      "range": "3 metros",
+      "components": "V, S",
+      "duration": "Instantânea",
+      "desc": "Você estende sua mão em direção a uma criatura que você possa ver dentro do alcance e projeta uma nuvem de gás tóxico da sua palma. A criatura deve ser bem-sucedida em uma salvaguarda de Constituição ou sofrerá 1d12 de dano de veneno.",
+      "higherLevels": "O dano desta magia aumenta em 1d12 no 5º nível (2d12), 11º nível (3d12) e 17º nível (4d12).",
+      "classes": [
+        "Bruxo",
+        "Druida",
+        "Feiticeiro",
+        "Mago"
+      ]
+    },
+    {
+      "id": "taumaturgia",
+      "name": "Taumaturgia (Thaumaturgy)",
+      "level": 0,
+      "school": "Transmutação",
+      "castTime": "1 ação",
+      "range": "9 metros",
+      "components": "V",
+      "duration": "Até 1 minuto",
+      "desc": "Você manifesta um pequeno prodígio de poder sobrenatural. Sua voz ressoa até três vezes mais alto que o normal por 1 minuto, você faz chamas tremeluzirem ou mudarem de cor, causa tremores inofensivos no chão por 1 minuto, cria um som instantâneo misterioso vindo de um ponto à escolha, ou faz uma porta destrancada se abrir ou fechar de repente.",
+      "classes": [
+        "Clérigo"
+      ]
+    },
+    {
+      "id": "toque-chocante",
+      "name": "Toque Chocante (Shocking Grasp)",
+      "level": 0,
+      "school": "Evocação",
+      "castTime": "1 ação",
+      "range": "Toque",
+      "components": "V, S",
+      "duration": "Instantânea",
+      "desc": "Eletricidade crepita de sua mão para aplicar um choque em uma criatura que você tentar tocar. Faça um ataque mágico corpo-a-corpo contra o alvo. Você tem vantagem na jogada de ataque se o alvo estiver vestindo armadura feita de metal. Se acertar, o alvo sofre 1d8 de dano elétrico e não pode realizar reações até o início do próximo turno dele.",
+      "higherLevels": "O dano da magia aumenta em 1d8 quando você alcança o 5º nível (2d8), 11º nível (3d8) e 17º nível (4d8).",
+      "classes": [
+        "Feiticeiro",
+        "Mago"
+      ]
+    },
+    {
+      "id": "toque-macabro",
+      "name": "Toque Macabro (Chill Touch)",
+      "level": 0,
+      "school": "Necromancia",
+      "castTime": "1 ação",
+      "range": "36 metros",
+      "components": "V, S",
+      "duration": "1 rodada",
+      "desc": "Você cria uma mão esquelética fantasmagórica no espaço de uma criatura dentro do alcance. Faça um ataque mágico à distância contra a criatura. Em um acerto, o alvo sofre 1d8 de dano necrótico e não pode recuperar pontos de vida até o início do seu próximo turno. Se você acertar um alvo morto-vivo, ele também tem desvantagem em jogadas de ataque contra você até o final do seu próximo turno.",
+      "higherLevels": "O dano aumenta em 1d8 no 5º nível (2d8), 11º nível (3d8) e 17º nível (4d8).",
+      "classes": [
+        "Bruxo",
+        "Feiticeiro",
+        "Mago"
+      ]
+    },
+    {
+      "id": "armadura-arcana",
+      "name": "Armadura Arcana (Mage Armor)",
+      "level": 1,
+      "school": "Abjuração",
+      "castTime": "1 ação",
+      "range": "Toque",
+      "components": "V, S, M (um pedaço de couro curado)",
+      "duration": "8 horas",
+      "desc": "Você toca uma criatura voluntária que não esteja vestindo armadura e uma força mágica protetora a envolve até a magia acabar. A CA base do alvo torna-se 13 + seu modificador de Destreza. A magia se encerra se o alvo vestir uma armadura ou se você a dispensar como uma ação.",
+      "classes": [
+        "Feiticeiro",
+        "Mago"
+      ]
+    },
+    {
+      "id": "bencao",
+      "name": "Bênção (Bless)",
+      "level": 1,
+      "school": "Encantamento",
+      "castTime": "1 ação",
+      "range": "9 metros",
+      "components": "V, S, M (uma gota de água benta)",
+      "duration": "Concentração, até 1 minuto",
+      "desc": "Você abençoa até três criaturas à sua escolha dentro do alcance. Sempre que um alvo fizer uma jogada de ataque ou teste de resistência antes da magia acabar, o alvo pode rolar um d4 e adicionar o número rolado ao resultado.",
+      "higherLevels": "Você pode alvejar uma criatura adicional para cada nível de espaço acima do 1º.",
+      "classes": [
+        "Clérigo",
+        "Paladino"
+      ]
+    },
+    {
+      "id": "curar-ferimentos",
+      "name": "Curar Ferimentos (Cure Wounds)",
+      "level": 1,
+      "school": "Evocação",
+      "castTime": "1 ação",
+      "range": "Toque",
+      "components": "V, S",
+      "duration": "Instantânea",
+      "desc": "Uma criatura que você tocar recupera um número de pontos de vida igual a 1d8 + seu modificador de habilidade de conjuração. Esta magia não tem efeito em mortos-vivos ou constructos.",
+      "higherLevels": "Quando você conjura esta magia usando um espaço de magia de 2º nível ou superior, a cura aumenta em 1d8 para cada nível do espaço acima do 1º.",
+      "classes": [
+        "Bardo",
+        "Clérigo",
+        "Druida",
+        "Paladino",
+        "Patrulheiro"
+      ]
+    },
+    {
+      "id": "destruicao-colera",
+      "name": "Destruição Cólera (Wrathful Smite)",
+      "level": 1,
+      "school": "Evocação",
+      "castTime": "1 ação bônus",
+      "range": "Pessoal",
+      "components": "V",
+      "duration": "Concentração, até 1 minuto",
+      "desc": "A próxima vez que você atingir com um ataque corpo-a-corpo com arma durante a duração desta magia, seu ataque causa 1d6 de dano psíquico extra. Além disso, se o alvo for uma criatura, ele deve fazer uma salvaguarda de Sabedoria ou ficará amedrontado por você até a magia se encerrar.",
+      "classes": [
+        "Paladino"
+      ]
+    },
+    {
+      "id": "detectar-magia",
+      "name": "Detectar Magia (Detect Magic) [Ritual]",
+      "level": 1,
+      "school": "Adivinhação",
+      "castTime": "1 ação",
+      "range": "Pessoal (esfera de 9 metros)",
+      "components": "V, S",
+      "duration": "Concentração, até 10 minutos",
+      "desc": "Pela duração, você sente a presença de magia a até 9 metros de você. Se você sentir magia dessa forma, pode usar sua ação para ver uma aura tênue ao redor de qualquer criatura ou objeto visível na área que carregue magia, e você descobre sua escola de magia, se houver.",
+      "classes": [
+        "Bardo",
+        "Clérigo",
+        "Druida",
+        "Paladino",
+        "Patrulheiro",
+        "Feiticeiro",
+        "Mago"
+      ]
+    },
+    {
+      "id": "disco-flutuante-de-tenser",
+      "name": "Disco Flutuante de Tenser (Tenser's Floating Disk) [Ritual]",
+      "level": 1,
+      "school": "Conjuração",
+      "castTime": "1 ação",
+      "range": "9 metros",
+      "components": "V, S, M (uma gota de mercúrio)",
+      "duration": "1 hora",
+      "desc": "Esta magia cria um plano circular, ligeiramente côncavo, de força mágica com 90 centímetros de diâmetro que flutua a 90 centímetros do chão em um espaço desocupado à sua escolha. O disco permanece pela duração e pode carregar até 250 kg. Se você se mover mais de 6 metros dele, o disco o segue a uma taxa constante.",
+      "classes": [
+        "Mago"
+      ]
+    },
+    {
+      "id": "enfeiticar-pessoa",
+      "name": "Enfeitiçar Pessoa (Charm Person)",
+      "level": 1,
+      "school": "Encantamento",
+      "castTime": "1 ação",
+      "range": "9 metros",
+      "components": "V, S",
+      "duration": "1 hora",
+      "desc": "Você tenta enfeitiçar um humanoide que possa ver dentro do alcance. Ele deve fazer uma salvaguarda de Sabedoria com vantagem se você ou seus companheiros estiverem lutando contra ele. Se falhar, fica enfeitiçado por você até a magia acabar ou até que você ou seus companheiros façam qualquer coisa prejudicial a ele.",
+      "classes": [
+        "Bardo",
+        "Bruxo",
+        "Druida",
+        "Feiticeiro",
+        "Mago"
+      ]
+    },
+    {
+      "id": "escudo-arcano",
+      "name": "Escudo Arcano (Shield)",
+      "level": 1,
+      "school": "Abjuração",
+      "castTime": "1 reação (ao ser atingido por um ataque ou alvo de Mísseis Mágicos)",
+      "range": "Pessoal",
+      "components": "V, S",
+      "duration": "1 rodada",
+      "desc": "Uma barreira invisível de força mágica surge para protegê-lo. Até o início do seu próximo turno, você ganha um bônus de +5 na Classe de Armadura, incluindo contra o ataque que engatilhou a reação, e você não sofre nenhum dano de Mísseis Mágicos.",
+      "classes": [
+        "Feiticeiro",
+        "Mago"
+      ]
+    },
+    {
+      "id": "fogo-das-fadas",
+      "name": "Fogo das Fadas (Faerie Fire)",
+      "level": 1,
+      "school": "Evocação",
+      "castTime": "1 ação",
+      "range": "18 metros",
+      "components": "V",
+      "duration": "Concentração, até 1 minuto",
+      "desc": "Cada objeto em um cubo de 6 metros dentro do alcance é contornado por uma luz azul, verde ou violeta (à sua escolha). Qualquer criatura na área quando a magia é conjurada é também contornada em luz se falhar em uma salvaguarda de Destreza. Qualquer jogada de ataque contra uma criatura ou objeto afetado tem vantagem se o atacante puder vê-lo, e a criatura afetada não pode se beneficiar de invisibilidade.",
+      "classes": [
+        "Bardo",
+        "Druida"
+      ]
+    },
+    {
+      "id": "gargalhada-histerica-de-tasha",
+      "name": "Gargalhada Histérica de Tasha (Tasha's Hideous Laughter)",
+      "level": 1,
+      "school": "Encantamento",
+      "castTime": "1 ação",
+      "range": "9 metros",
+      "components": "V, S, M (tortinhas minúsculas e uma pena)",
+      "duration": "Concentração, até 1 minuto",
+      "desc": "Uma criatura à sua escolha que você possa ver dentro do alcance percebe tudo como hilariamente engraçado e cai na gargalhada se falhar em uma salvaguarda de Sabedoria. O alvo fica caído e incapacitado enquanto rir. Uma criatura com Inteligência 4 ou menor não é afetada. No final de cada um dos seus turnos, e cada vez que sofrer dano, o alvo faz outra salvaguarda.",
+      "classes": [
+        "Bardo",
+        "Mago"
+      ]
+    },
+    {
+      "id": "infligir-ferimentos",
+      "name": "Infligir Ferimentos (Inflict Wounds)",
+      "level": 1,
+      "school": "Necromancia",
+      "castTime": "1 ação",
+      "range": "Toque",
+      "components": "V, S",
+      "duration": "Instantânea",
+      "desc": "Faça um ataque mágico corpo-a-corpo contra uma criatura ao seu alcance. Em um acerto, o alvo sofre 3d10 de dano necrótico!",
+      "higherLevels": "Quando você conjura esta magia usando um espaço de magia de 2º nível ou superior, o dano aumenta em 1d10 para cada nível do espaço acima do 1º.",
+      "classes": [
+        "Clérigo"
+      ]
+    },
+    {
+      "id": "marca-do-cacador",
+      "name": "Marca do Caçador (Hunter's Mark)",
+      "level": 1,
+      "school": "Adivinhação",
+      "castTime": "1 ação bônus",
+      "range": "27 metros",
+      "components": "V",
+      "duration": "Concentração, até 1 hora",
+      "desc": "Você escolhe uma criatura que possa ver dentro do alcance e a marca misticamente como sua presa. Até a magia acabar, você causa 1d6 de dano extra ao alvo sempre que o atingir com um ataque com arma, e você tem vantagem em qualquer teste de Sabedoria (Percepção ou Sobrevivência) que fizer para encontrá-lo.",
+      "classes": [
+        "Patrulheiro"
+      ]
+    },
+    {
+      "id": "misseis-magicos",
+      "name": "Mísseis Mágicos (Magic Missile)",
+      "level": 1,
+      "school": "Evocação",
+      "castTime": "1 ação",
+      "range": "36 metros",
+      "components": "V, S",
+      "duration": "Instantânea",
+      "desc": "Você cria três dardos brilhantes de energia mágica. Cada dardo atinge uma criatura à sua escolha que você possa ver dentro do alcance. Um dardo causa 1d4 + 1 de dano de energia ao seu alvo. Os dardos atingem todos simultaneamente e você pode direcioná-los para atingir uma criatura ou várias. ACERTO AUTOMÁTICO garantido sem teste de ataque nem salvaguarda.",
+      "higherLevels": "Quando você conjura esta magia usando um espaço de 2º nível ou superior, a magia cria um dardo adicional para cada nível de espaço acima do 1º.",
+      "classes": [
+        "Feiticeiro",
+        "Mago"
+      ]
+    },
+    {
+      "id": "onda-trovejante",
+      "name": "Onda Trovejante (Thunderwave)",
+      "level": 1,
+      "school": "Evocação",
+      "castTime": "1 ação",
+      "range": "Pessoal (cubo de 4,5 metros)",
+      "components": "V, S",
+      "duration": "Instantânea",
+      "desc": "Uma onda de força trovejante irrompe de você. Cada criatura em um cubo de 4,5 metros originado em você deve fazer uma salvaguarda de Constituição. Em uma falha, uma criatura sofre 2d8 de dano de trovão e é empurrada 3 metros para longe de você. Em um sucesso, sofre metade do dano e não é empurrada.",
+      "higherLevels": "O dano aumenta em 1d8 para cada nível de espaço acima do 1º.",
+      "classes": [
+        "Bardo",
+        "Druida",
+        "Feiticeiro",
+        "Mago"
+      ]
+    },
+    {
+      "id": "palavra-curativa",
+      "name": "Palavra Curativa (Healing Word)",
+      "level": 1,
+      "school": "Evocação",
+      "castTime": "1 ação bônus",
+      "range": "18 metros",
+      "components": "V",
+      "duration": "Instantânea",
+      "desc": "Conforme você profere uma palavra suave, uma criatura à sua escolha que você possa ver dentro do alcance recupera pontos de vida iguais a 1d4 + seu modificador de habilidade de conjuração. Esta magia não tem efeito em mortos-vivos ou constructos.",
+      "higherLevels": "A cura aumenta em 1d4 para cada nível de espaço acima do 1º.",
+      "classes": [
+        "Bardo",
+        "Clérigo",
+        "Druida"
+      ]
+    },
+    {
+      "id": "perdicao",
+      "name": "Perdição (Bane)",
+      "level": 1,
+      "school": "Encantamento",
+      "castTime": "1 ação",
+      "range": "9 metros",
+      "components": "V, S, M (uma gota de sangue)",
+      "duration": "Concentração, até 1 minuto",
+      "desc": "Até três criaturas à sua escolha que você possa ver dentro do alcance devem fazer salvaguardas de Carisma. Sempre que um alvo que falhou nesta salvaguarda fizer uma jogada de ataque ou teste de resistência antes da magia acabar, deve subtrair um d4 da jogada.",
+      "classes": [
+        "Bardo",
+        "Clérigo"
+      ]
+    },
+    {
+      "id": "queda-suave",
+      "name": "Queda Suave (Feather Fall)",
+      "level": 1,
+      "school": "Transmutação",
+      "castTime": "1 reação (quando você ou uma criatura em até 18m cair)",
+      "range": "18 metros",
+      "components": "V, M (uma pequena pena ou penugem)",
+      "duration": "1 minuto",
+      "desc": "Escolha até cinco criaturas caindo dentro do alcance. A taxa de descida de uma criatura em queda cai para 18 metros por rodada até a magia acabar. Se a criatura aterrissar antes da magia terminar, ela não sofre dano de queda e pode aterrissar de pé.",
+      "classes": [
+        "Bardo",
+        "Feiticeiro",
+        "Mago"
+      ]
+    },
+    {
+      "id": "sono",
+      "name": "Sono (Sleep)",
+      "level": 1,
+      "school": "Encantamento",
+      "castTime": "1 ação",
+      "range": "27 metros",
+      "components": "V, S, M (um punhado de areia fina, pétalas de rosa ou um grilo)",
+      "duration": "1 minuto",
+      "desc": "Esta magia envia criaturas em um transe mágico de sono. Role 5d8; o total é quantos pontos de vida de criaturas esta magia pode afetar. Criaturas em até 6 metros de um ponto à sua escolha são afetadas em ordem ascendente de seus pontos de vida atuais (ignorando criaturas inconscientes). Cada criatura afetada adormece até a magia acabar ou até que sofra dano ou alguém use uma ação para acordá-la.",
+      "higherLevels": "Quando conjurada usando um espaço de magia de 2º nível ou superior, role 2d8 adicionais para cada nível de espaço acima do 1º.",
+      "classes": [
+        "Bardo",
+        "Feiticeiro",
+        "Mago"
+      ]
+    },
+    {
+      "id": "area-escorregadia",
+      "name": "Área Escorregadia (Grease)",
+      "level": 1,
+      "school": "Conjuração",
+      "castTime": "1 ação",
+      "range": "18 metros",
+      "components": "V, S, M (um pedaço de pele de porco ou manteiga)",
+      "duration": "1 minuto",
+      "desc": "Gordura lisa cobre o chão em um quadrado de 3 metros centrado em um ponto dentro do alcance e o torna terreno difícil pela duração. Quando a gordura aparece, cada criatura de pé na área deve ser bem-sucedida em uma salvaguarda de Destreza ou cairá no chão caída.",
+      "classes": [
+        "Mago"
+      ]
+    },
+    {
+      "id": "arma-espiritual",
+      "name": "Arma Espiritual (Spiritual Weapon)",
+      "level": 2,
+      "school": "Evocação",
+      "castTime": "1 ação bônus",
+      "range": "18 metros",
+      "components": "V, S",
+      "duration": "1 minuto",
+      "desc": "Você cria uma arma espectral flutuante ao alcance que dura pela duração. Ao conjurar a magia e como uma ação bônus nos turnos subsequentes, você pode mover a arma até 6 metros e repetir o ataque contra uma criatura a até 1,5 metro dela. Em um acerto, o alvo sofre dano de energia igual a 1d8 + seu modificador de atributo de conjuração.",
+      "classes": [
+        "Clérigo"
+      ]
+    },
+    {
+      "id": "calor-no-metal",
+      "name": "Calor no Metal (Heat Metal)",
+      "level": 2,
+      "school": "Transmutação",
+      "castTime": "1 ação",
+      "range": "18 metros",
+      "components": "V, S, M (um pedaço de ferro e uma chama)",
+      "duration": "Concentração, até 1 minuto",
+      "desc": "Escolha um objeto de metal fabricado, como uma arma de metal ou uma armadura de placas, que você possa ver dentro do alcance. Você faz o objeto brilhar em brasa. Qualquer criatura em contato físico com o objeto sofre 2d8 de dano de fogo quando você conjura a magia. Até a magia acabar, você pode usar uma ação bônus em cada um dos seus turnos subsequentes para causar esse dano novamente. Se vestir a armadura, tem desvantagem em testes e ataques.",
+      "higherLevels": "O dano aumenta em 1d8 para cada nível de espaço acima do 2º.",
+      "classes": [
+        "Bardo",
+        "Druida"
+      ]
+    },
+    {
+      "id": "despedacar",
+      "name": "Despedaçar (Shatter)",
+      "level": 2,
+      "school": "Evocação",
+      "castTime": "1 ação",
+      "range": "18 metros",
+      "components": "V, S, M (uma lasca de mica)",
+      "duration": "Instantânea",
+      "desc": "Um ruído ensurdecedor irrompe em um ponto de sua escolha dentro do alcance. Cada criatura em uma esfera de 3 metros de raio deve fazer uma salvaguarda de Constituição, sofrendo 3d8 de dano de trovão em uma falha, ou metade em sucesso. Uma criatura feita de material inorgânico como pedra, cristal ou metal tem desvantagem nesta salvaguarda.",
+      "classes": [
+        "Bardo",
+        "Bruxo",
+        "Feiticeiro",
+        "Mago"
+      ]
+    },
+    {
+      "id": "escuridao",
+      "name": "Escuridão (Darkness)",
+      "level": 2,
+      "school": "Evocação",
+      "castTime": "1 ação",
+      "range": "18 metros",
+      "components": "V, M (pelo de morcego e um pedaço de piche)",
+      "duration": "Concentração, até 10 minutos",
+      "desc": "Escuridão mágica se espalha a partir de um ponto que você escolher dentro do alcance, preenchendo uma esfera de 4,5 metros de raio. Criaturas com visão no escuro não conseguem enxergar através desta escuridão, e luzes não mágicas não conseguem iluminá-la. Se qualquer parte da área desta magia sobrepuser uma luz de 2º nível ou menor, a magia que cria a luz é dissipada.",
+      "classes": [
+        "Bruxo",
+        "Feiticeiro",
+        "Mago"
+      ]
+    },
+    {
+      "id": "flecha-acida-de-melf",
+      "name": "Flecha Ácida de Melf (Melf's Acid Arrow)",
+      "level": 2,
+      "school": "Evocação",
+      "castTime": "1 ação",
+      "range": "27 metros",
+      "components": "V, S, M (folha de ruibarbo pulverizada e o estômago de uma víbora)",
+      "duration": "Instantânea",
+      "desc": "Uma flecha verde cintilante dispara em direção a um alvo dentro do alcance e explode em uma borrifada de ácido. Faça um ataque mágico à distância contra o alvo. Se acertar, o alvo sofre 4d4 de dano de ácido imediatamente e 2d4 de dano de ácido no final do próximo turno dele. Se errar, a flecha espirra no alvo, causando metade do dano inicial e nenhum dano no final do próximo turno.",
+      "higherLevels": "O dano (tanto inicial quanto subsequente) aumenta em 1d4 para cada nível de espaço acima do 2º.",
+      "classes": [
+        "Mago"
+      ]
+    },
+    {
+      "id": "imobilizar-pessoa",
+      "name": "Imobilizar Pessoa (Hold Person)",
+      "level": 2,
+      "school": "Encantamento",
+      "castTime": "1 ação",
+      "range": "18 metros",
+      "components": "V, S, M (um pequeno pedaço reto de ferro)",
+      "duration": "Concentração, até 1 minuto",
+      "desc": "Escolha um humanoide que você possa ver dentro do alcance. O alvo deve ser bem-sucedido em uma salvaguarda de Sabedoria ou ficará PARALISADO pela duração. No final de cada um dos turnos dele, o alvo pode fazer outra salvaguarda de Sabedoria. Em um sucesso, a magia se encerra nele.",
+      "higherLevels": "Você pode alvejar um humanoide adicional para cada nível de espaço acima do 2º.",
+      "classes": [
+        "Bardo",
+        "Clérigo",
+        "Druida",
+        "Feiticeiro",
+        "Bruxo",
+        "Mago"
+      ]
+    },
+    {
+      "id": "invisibilidade",
+      "name": "Invisibilidade (Invisibility)",
+      "level": 2,
+      "school": "Ilusão",
+      "castTime": "1 ação",
+      "range": "Toque",
+      "components": "V, S, M (um cílio envolto em goma-arábica)",
+      "duration": "Concentração, até 1 hora",
+      "desc": "Uma criatura que você tocar torna-se invisível até a magia acabar. Qualquer coisa que o alvo esteja vestindo ou carregando fica invisível contanto que esteja na posse dele. A magia se encerra para um alvo que atacar ou conjurar uma magia.",
+      "higherLevels": "Você pode alvejar uma criatura adicional para cada nível do espaço acima do 2º.",
+      "classes": [
+        "Bardo",
+        "Bruxo",
+        "Feiticeiro",
+        "Mago"
+      ]
+    },
+    {
+      "id": "levitacao",
+      "name": "Levitação (Levitate)",
+      "level": 2,
+      "school": "Transmutação",
+      "castTime": "1 ação",
+      "range": "18 metros",
+      "components": "V, S, M (uma pequena presilha de metal ou um fio de ouro dobrado)",
+      "duration": "Concentração, até 10 minutos",
+      "desc": "Uma criatura ou objeto de sua escolha que você possa ver dentro do alcance sobe verticalmente até 6 metros e permanece suspenso lá pela duração. O alvo pode pesar até 250 kg. Uma criatura relutante que seja bem-sucedida em uma salvaguarda de Constituição não é afetada. Você pode mudar a altitude do alvo em até 6 metros no seu turno.",
+      "classes": [
+        "Feiticeiro",
+        "Mago"
+      ]
+    },
+    {
+      "id": "passo-nebuloso",
+      "name": "Passo Nebuloso (Misty Step)",
+      "level": 2,
+      "school": "Conjuração",
+      "castTime": "1 ação bônus",
+      "range": "Pessoal",
+      "components": "V",
+      "duration": "Instantânea",
+      "desc": "Brevemente envolvido por névoa prateada, você se teleporta magicamente até 9 metros para um espaço desocupado que você possa ver.",
+      "classes": [
+        "Bruxo",
+        "Feiticeiro",
+        "Mago"
+      ]
+    },
+    {
+      "id": "raio-ardente",
+      "name": "Raio Ardente (Scorching Ray)",
+      "level": 2,
+      "school": "Evocação",
+      "castTime": "1 ação",
+      "range": "36 metros",
+      "components": "V, S",
+      "duration": "Instantânea",
+      "desc": "Você cria três raios de fogo e os arremessa em alvos dentro do alcance. Você pode arremessá-los em um alvo ou vários. Faça um ataque mágico à distância para cada raio. Em um acerto, o alvo sofre 2d6 de dano de fogo.",
+      "higherLevels": "Você cria um raio adicional para cada nível do espaço acima do 2º.",
+      "classes": [
+        "Feiticeiro",
+        "Mago"
+      ]
+    },
+    {
+      "id": "reflexos",
+      "name": "Reflexos (Mirror Image)",
+      "level": 2,
+      "school": "Ilusão",
+      "castTime": "1 ação",
+      "range": "Pessoal",
+      "components": "V, S",
+      "duration": "1 minuto",
+      "desc": "Três duplicatas ilusórias de você surgem em seu espaço. Sempre que uma criatura alvejar você com um ataque durante a duração, você rola um d20 para determinar se o ataque em vez disso alvejou uma de suas duplicatas ilusórias (CA das duplicatas é 10 + Mod Des). As duplicatas são destruídas se forem atingidas.",
+      "classes": [
+        "Bruxo",
+        "Feiticeiro",
+        "Mago"
+      ]
+    },
+    {
+      "id": "silencio",
+      "name": "Silêncio (Silence) [Ritual]",
+      "level": 2,
+      "school": "Ilusão",
+      "castTime": "1 ação",
+      "range": "36 metros",
+      "components": "V, S",
+      "duration": "Concentração, até 10 minutos",
+      "desc": "Pela duração, nenhum som pode ser criado dentro ou passar através de uma esfera de 6 metros de raio centrada em um ponto que você escolher dentro do alcance. Qualquer criatura ou objeto inteiramente dentro da esfera é imune a dano trovejante, e criaturas são ensurdecidas. Conjurar uma magia que inclua um componente verbal é impossível dentro da área.",
+      "classes": [
+        "Bardo",
+        "Clérigo",
+        "Patrulheiro"
+      ]
+    },
+    {
+      "id": "sugestao",
+      "name": "Sugestão (Suggestion)",
+      "level": 2,
+      "school": "Encantamento",
+      "castTime": "1 ação",
+      "range": "9 metros",
+      "components": "V, M (uma língua de cobra e um favo de mel)",
+      "duration": "Concentração, até 8 horas",
+      "desc": "Você sugere um curso de atividade (limitado a uma sentença ou duas) e influencia magicamente uma criatura que possa ver dentro do alcance e que possa ouvi-lo e compreendê-lo. Ela deve fazer uma salvaguarda de Sabedoria ou obedecerá à instrução com o melhor de suas capacidades pela duração.",
+      "classes": [
+        "Bardo",
+        "Bruxo",
+        "Feiticeiro",
+        "Mago"
+      ]
+    },
+    {
+      "id": "teia",
+      "name": "Teia (Web)",
+      "level": 2,
+      "school": "Conjuração",
+      "castTime": "1 ação",
+      "range": "18 metros",
+      "components": "V, S, M (um pedaço de teia de aranha)",
+      "duration": "Concentração, até 1 hora",
+      "desc": "Você conjura uma massa de teias grossas e pegajosas em um ponto à sua escolha. As teias preenchem um cubo de 6 metros. O terreno é difícil e obscurece levemente a visão. Criaturas que comecem o turno nelas ou entrem na área devem passar em uma salvaguarda de Destreza ou ficam Presas (Restrained). As teias são inflamáveis.",
+      "classes": [
+        "Feiticeiro",
+        "Mago"
+      ]
+    },
+    {
+      "id": "ver-o-invisivel",
+      "name": "Ver o Invisível (See Invisibility)",
+      "level": 2,
+      "school": "Adivinhação",
+      "castTime": "1 ação",
+      "range": "Pessoal",
+      "components": "V, S, M (um pouco de talco e pó de prata pulverizado)",
+      "duration": "1 hora",
+      "desc": "Pela duração, você vê criaturas e objetos invisíveis como se fossem visíveis, e você pode ver no Plano Etéreo. Criaturas e objetos etéreos parecem fantasmagóricos e translúcidos para você.",
+      "classes": [
+        "Bardo",
+        "Feiticeiro",
+        "Mago"
+      ]
+    },
+    {
+      "id": "bola-de-fogo",
+      "name": "Bola de Fogo (Fireball)",
+      "level": 3,
+      "school": "Evocação",
+      "castTime": "1 ação",
+      "range": "45 metros",
+      "components": "V, S, M (uma bola de guano de morcego e enxofre)",
+      "duration": "Instantânea",
+      "desc": "Um raio fulgurante irrompe do seu dedo até um ponto escolhido e explode com um estrondo ensurdecedor. Cada criatura em uma esfera de 6 metros de raio deve fazer uma salvaguarda de Destreza. Uma criatura sofre 8d6 de dano de fogo em uma falha, ou metade desse dano em um sucesso. O fogo se espalha pelos cantos e incendeia objetos inflamáveis que não estejam sendo vestidos ou carregados.",
+      "higherLevels": "O dano aumenta em 1d6 para cada nível de espaço acima do 3º.",
+      "classes": [
+        "Feiticeiro",
+        "Mago"
+      ]
+    },
+    {
+      "id": "contra-magica",
+      "name": "Contra-Mágica (Counterspell)",
+      "level": 3,
+      "school": "Abjuração",
+      "castTime": "1 reação (ao ver uma criatura a até 18 metros conjurando uma magia)",
+      "range": "18 metros",
+      "components": "S",
+      "duration": "Instantânea",
+      "desc": "Você tenta interromper uma criatura no processo de conjurar uma magia. Se a criatura estiver conjurando uma magia de 3º nível ou menor, a magia dela falha e não tem efeito. Se estiver conjurando uma magia de 4º nível ou maior, faça um teste de habilidade usando seu atributo de conjuração (CD = 10 + o nível da magia). Em um sucesso, a magia da criatura falha sem efeito.",
+      "higherLevels": "Quando você conjura esta magia usando um espaço de 4º nível ou superior, a magia é interrompida automaticamente se seu nível for menor ou igual ao nível do espaço usado.",
+      "classes": [
+        "Feiticeiro",
+        "Bruxo",
+        "Mago"
+      ]
+    },
+    {
+      "id": "convocar-relampagos",
+      "name": "Convocar Relâmpagos (Call Lightning)",
+      "level": 3,
+      "school": "Conjuração",
+      "castTime": "1 ação",
+      "range": "36 metros",
+      "components": "V, S",
+      "duration": "Concentração, até 10 minutos",
+      "desc": "Uma nuvem de tempestade cilíndrica de 18 metros de raio e 3 metros de espessura aparece acima de você. Quando você conjura a magia e como uma ação em cada turno subsequente, você pode fazer um relâmpago cair da nuvem em qualquer ponto abaixo dela. Criaturas a até 1,5 metro daquele ponto devem fazer salvaguarda de Destreza, sofrendo 3d10 de dano elétrico em falha, ou metade em sucesso.",
+      "higherLevels": "O dano aumenta em 1d10 para cada espaço de magia acima do 3º.",
+      "classes": [
+        "Druida"
+      ]
+    },
+    {
+      "id": "dissipar-magia",
+      "name": "Dissipar Magia (Dispel Magic)",
+      "level": 3,
+      "school": "Abjuração",
+      "castTime": "1 ação",
+      "range": "36 metros",
+      "components": "V, S",
+      "duration": "Instantânea",
+      "desc": "Escolha uma criatura, objeto ou efeito mágico dentro do alcance. Qualquer magia de 3º nível ou menor no alvo se encerra. Para cada magia de 4º nível ou maior no alvo, faça um teste de habilidade usando sua habilidade de conjuração (CD = 10 + o nível da magia). Em um sucesso, a magia se encerra.",
+      "classes": [
+        "Bardo",
+        "Clérigo",
+        "Druida",
+        "Paladino",
+        "Feiticeiro",
+        "Bruxo",
+        "Mago"
+      ]
+    },
+    {
+      "id": "espiritos-guardioes",
+      "name": "Espíritos Guardiões (Spirit Guardians)",
+      "level": 3,
+      "school": "Conjuração",
+      "castTime": "1 ação",
+      "range": "Pessoal (raio de 4,5 metros)",
+      "components": "V, S, M (um símbolo sagrado)",
+      "duration": "Concentração, até 10 minutos",
+      "desc": "Você invoca espíritos para protegê-lo. Eles esvoaçam ao seu redor até uma distância de 4,5 metros pela duração. Quando você conjura esta magia, você pode designar qualquer número de criaturas como imunes. O deslocamento de criaturas afetadas é reduzido pela metade na área, e quando entram na área pela primeira vez em um turno ou começam o turno lá, sofrem 3d8 de dano radiante (se você for bom ou neutro) ou necrótico (se for mau), ou metade com salvaguarda de Sabedoria bem-sucedida.",
+      "higherLevels": "O dano aumenta em 1d8 para cada nível de espaço acima do 3º.",
+      "classes": [
+        "Clérigo"
+      ]
+    },
+    {
+      "id": "fome-de-hadar",
+      "name": "Fome de Hadar (Hunger of Hadar)",
+      "level": 3,
+      "school": "Conjuração",
+      "castTime": "1 ação",
+      "range": "45 metros",
+      "components": "V, S, M (um tentáculo de polvo em conserva)",
+      "duration": "Concentração, até 1 minuto",
+      "desc": "Você abre uma fenda para a escuridão entre as estrelas. Uma esfera de escuridão impenetrável de 6 metros de raio aparece. A área é terreno difícil e emite sussurros bizarros. Criaturas que comecem seu turno lá sofrem 2d6 de dano de frio. Criaturas que terminem o turno lá devem passar em salvaguarda de Destreza ou sofrer 2d6 de dano de energia de tentáculos sobrenaturais.",
+      "classes": [
+        "Bruxo"
+      ]
+    },
+    {
+      "id": "lentidao",
+      "name": "Lentidão (Slow)",
+      "level": 3,
+      "school": "Transmutação",
+      "castTime": "1 ação",
+      "range": "36 metros",
+      "components": "V, S, M (uma gota de melaço)",
+      "duration": "Concentração, até 1 minuto",
+      "desc": "Você altera o tempo ao redor de até seis criaturas à sua escolha em um cubo de 12 metros. Alvos que falharem em uma salvaguarda de Sabedoria têm seu deslocamento reduzido pela metade, sofrem uma penalidade de -2 na CA e salvaguardas de Destreza, e não podem usar reações. Em seus turnos, podem usar uma ação ou uma ação bônus, não ambas, e não podem fazer mais de um ataque.",
+      "classes": [
+        "Feiticeiro",
+        "Mago"
+      ]
+    },
+    {
+      "id": "medo",
+      "name": "Medo (Fear)",
+      "level": 3,
+      "school": "Ilusão",
+      "castTime": "1 ação",
+      "range": "Pessoal (cone de 9 metros)",
+      "components": "V, S, M (uma pena branca ou o coração de uma galinha)",
+      "duration": "Concentração, até 1 minuto",
+      "desc": "Você projeta uma imagem fantasmagórica dos piores medos de uma criatura. Cada criatura em um cone de 9 metros deve ser bem-sucedida em uma salvaguarda de Sabedoria ou largará tudo o que estiver segurando e ficará Amedrontada pela duração. Enquanto amedrontada, a criatura deve realizar a ação de Disparada em cada um de seus turnos para fugir de você pela rota mais segura.",
+      "classes": [
+        "Bardo",
+        "Bruxo",
+        "Feiticeiro",
+        "Mago"
+      ]
+    },
+    {
+      "id": "padrao-hipnotico",
+      "name": "Padrão Hipnótico (Hypnotic Pattern)",
+      "level": 3,
+      "school": "Ilusão",
+      "castTime": "1 ação",
+      "range": "36 metros",
+      "components": "S, M (uma vareta de incenso brilhante)",
+      "duration": "Concentração, até 1 minuto",
+      "desc": "Você cria um padrão cintilante de cores que se entrelaçam no ar dentro de um cubo de 9 metros. Cada criatura na área que ver o padrão deve fazer uma salvaguarda de Sabedoria. Em uma falha, a criatura fica enfeitiçada pela duração e incapacitada com deslocamento 0.",
+      "classes": [
+        "Bardo",
+        "Feiticeiro",
+        "Bruxo",
+        "Mago"
+      ]
+    },
+    {
+      "id": "relampago",
+      "name": "Relâmpago (Lightning Bolt)",
+      "level": 3,
+      "school": "Evocação",
+      "castTime": "1 ação",
+      "range": "Pessoal (linha de 30 metros por 1,5 metro)",
+      "components": "V, S, M (um pedaço de pelo e uma haste de âmbar)",
+      "duration": "Instantânea",
+      "desc": "Um raio de eletricidade crepitante de 30 metros de comprimento e 1,5 metro de largura irrompe de você em uma direção que você escolher. Cada criatura na linha deve fazer uma salvaguarda de Destreza, sofrendo 8d6 de dano elétrico em uma falha, ou metade desse dano em um sucesso.",
+      "higherLevels": "O dano aumenta em 1d6 para cada nível acima do 3º.",
+      "classes": [
+        "Feiticeiro",
+        "Mago"
+      ]
+    },
+    {
+      "id": "reviver",
+      "name": "Reviver (Revivify)",
+      "level": 3,
+      "school": "Necromancia",
+      "castTime": "1 ação",
+      "range": "Toque",
+      "components": "V, S, M (diamantes no valor de 300 po consumidos pela magia)",
+      "duration": "Instantânea",
+      "desc": "Você toca uma criatura que tenha morrido dentro do último minuto. Essa criatura retorna à vida com 1 ponto de vida. Esta magia não pode restaurar à vida uma criatura que tenha morrido de velhice, nem pode restaurar partes do corpo faltantes.",
+      "classes": [
+        "Clérigo",
+        "Paladino"
+      ]
+    },
+    {
+      "id": "velocidade",
+      "name": "Velocidade (Haste)",
+      "level": 3,
+      "school": "Transmutação",
+      "castTime": "1 ação",
+      "range": "9 metros",
+      "components": "V, S, M (uma raiz de alcaçuz)",
+      "duration": "Concentração, até 1 minuto",
+      "desc": "Escolha uma criatura voluntária dentro do alcance. Até a magia acabar, o deslocamento do alvo é dobrado, ele ganha um bônus de +2 na CA, tem vantagem em salvaguardas de Destreza e ganha uma ação adicional em cada um de seus turnos (pode ser usada apenas para Atacar [um ataque], Disparar, Desengajar, Esconder ou Usar Objeto). Quando a magia se encerra, o alvo fica imóvel em letargia por 1 rodada.",
+      "classes": [
+        "Feiticeiro",
+        "Mago"
+      ]
+    },
+    {
+      "id": "voo",
+      "name": "Voo (Fly)",
+      "level": 3,
+      "school": "Transmutação",
+      "castTime": "1 ação",
+      "range": "Toque",
+      "components": "V, S, M (uma pena da asa de qualquer pássaro)",
+      "duration": "Concentração, até 10 minutos",
+      "desc": "Você toca uma criatura voluntária. O alvo ganha um deslocamento de voo de 18 metros pela duração. Quando a magia se encerra, o alvo cai se ainda estiver no ar a menos que consiga deter a queda.",
+      "classes": [
+        "Feiticeiro",
+        "Bruxo",
+        "Mago"
+      ]
+    },
+    {
+      "id": "banimento",
+      "name": "Banimento (Banishment)",
+      "level": 4,
+      "school": "Abjuração",
+      "castTime": "1 ação",
+      "range": "18 metros",
+      "components": "V, S, M (um item desagradável para o alvo)",
+      "duration": "Concentração, até 1 minuto",
+      "desc": "Você tenta enviar uma criatura que possa ver dentro do alcance para outro plano de existência. O alvo deve ser bem-sucedido em uma salvaguarda de Carisma ou será banido. Se o alvo for nativo do plano onde você está, ele é enviado a um semiplano inofensivo; se for nativo de outro plano (como um demônio ou diabo), ele retorna ao seu plano natal e não volta se a concentração durar 1 minuto inteiro.",
+      "classes": [
+        "Clérigo",
+        "Paladino",
+        "Feiticeiro",
+        "Bruxo",
+        "Mago"
+      ]
+    },
+    {
+      "id": "escudo-de-fogo",
+      "name": "Escudo de Fogo (Fire Shield)",
+      "level": 4,
+      "school": "Evocação",
+      "castTime": "1 ação",
+      "range": "Pessoal",
+      "components": "V, S, M (um pouco de fósforo ou um vaga-lume)",
+      "duration": "10 minutos",
+      "desc": "Chamas finas e brilhantes envolvem seu corpo pela duração. Você pode escolher um escudo quente (resistência a dano de frio) ou um escudo frio (resistência a dano de fogo). Além disso, sempre que uma criatura a até 1,5 metro de você o atingir com um ataque corpo a corpo, o escudo irrompe em retaliação, causando 2d8 de dano de fogo ou frio ao atacante.",
+      "classes": [
+        "Mago"
+      ]
+    },
+    {
+      "id": "invisibilidade-maior",
+      "name": "Invisibilidade Maior (Greater Invisibility)",
+      "level": 4,
+      "school": "Ilusão",
+      "castTime": "1 ação",
+      "range": "Toque",
+      "components": "V, S",
+      "duration": "Concentração, até 1 minuto",
+      "desc": "Você ou uma criatura que você tocar torna-se invisível até a magia acabar. O alvo PERMANECE INVISÍVEL mesmo se atacar ou conjurar magias!",
+      "classes": [
+        "Bardo",
+        "Feiticeiro",
+        "Mago"
+      ]
+    },
+    {
+      "id": "muralha-de-fogo",
+      "name": "Muralha de Fogo (Wall of Fire)",
+      "level": 4,
+      "school": "Evocação",
+      "castTime": "1 ação",
+      "range": "36 metros",
+      "components": "V, S, M (um pedaço de fósforo)",
+      "duration": "Concentração, até 1 minuto",
+      "desc": "Você cria uma parede de fogo em uma superfície sólida dentro do alcance: até 18 metros de comprimento, 6 metros de altura e 30 cm de espessura. Criaturas na área ao surgir fazem salvaguarda de Destreza sofrendo 5d8 de dano de fogo (metade em sucesso). Um lado da parede emite calor causticante que causa 5d8 de fogo a quem se aproximar a até 3 metros.",
+      "classes": [
+        "Druida",
+        "Feiticeiro",
+        "Mago"
+      ]
+    },
+    {
+      "id": "olho-arcano",
+      "name": "Olho Arcano (Arcane Eye)",
+      "level": 4,
+      "school": "Adivinhação",
+      "castTime": "1 ação",
+      "range": "9 metros",
+      "components": "V, S, M (um pouco de pelo de morcego)",
+      "duration": "Concentração, até 1 hora",
+      "desc": "Você cria um olho invisível e mágico dentro do alcance que flutua no ar pela duração. Você recebe mentalmente informações visuais do olho, que tem visão normal e visão no escuro até 9 metros. Com uma ação, você pode mover o olho até 9 metros em qualquer direção sem barreiras sólidas.",
+      "classes": [
+        "Mago"
+      ]
+    },
+    {
+      "id": "polimorfia",
+      "name": "Polimorfia (Polymorph)",
+      "level": 4,
+      "school": "Transmutação",
+      "castTime": "1 ação",
+      "range": "18 metros",
+      "components": "V, S, M (uma lagarta em casulo)",
+      "duration": "Concentração, até 1 hora",
+      "desc": "Esta magia transforma uma criatura que você possa ver dentro do alcance em uma nova forma de besta (salvaguarda de Sabedoria anula se for hostil). A nova forma pode ser qualquer besta cujo Nível de Desafio seja menor ou igual ao nível do alvo. O alvo assume os pontos de vida e atributos da besta escolhida até ser reduzido a 0 PV.",
+      "classes": [
+        "Bardo",
+        "Druida",
+        "Feiticeiro",
+        "Mago"
+      ]
+    },
+    {
+      "id": "porta-dimensional",
+      "name": "Porta Dimensional (Dimension Door)",
+      "level": 4,
+      "school": "Conjuração",
+      "castTime": "1 ação",
+      "range": "150 metros",
+      "components": "V",
+      "duration": "Instantânea",
+      "desc": "Você se teleporta da sua localização atual para qualquer outro ponto dentro de 150 metros. Você chega exatamente no local pretendido, mesmo que não possa vê-lo. Você pode levar consigo objetos e até uma criatura voluntária do seu tamanho ou menor.",
+      "classes": [
+        "Bardo",
+        "Bruxo",
+        "Feiticeiro",
+        "Mago"
+      ]
+    },
+    {
+      "id": "tentaculos-negros-de-evard",
+      "name": "Tentáculos Negros de Evard (Evard's Black Tentacles)",
+      "level": 4,
+      "school": "Conjuração",
+      "castTime": "1 ação",
+      "range": "27 metros",
+      "components": "V, S, M (um pedaço de tentáculo de lula gigante)",
+      "duration": "Concentração, até 1 minuto",
+      "desc": "Tentáculos negros e emborrachados brotam do chão em um quadrado de 6 metros dentro do alcance. Terreno difícil. Quando uma criatura entra na área afetada pela primeira vez em um turno ou começa seu turno lá, ela deve ser bem-sucedida em uma salvaguarda de Destreza ou sofrerá 3d6 de dano de concussão e ficará impedida (restrained). Criatura impedida sofre 3d6 no início de cada turno.",
+      "classes": [
+        "Mago"
+      ]
+    },
+    {
+      "id": "coluna-de-chamas",
+      "name": "Coluna de Chamas (Flame Strike)",
+      "level": 5,
+      "school": "Evocação",
+      "castTime": "1 ação",
+      "range": "18 metros",
+      "components": "V, S, M (um pouco de enxofre)",
+      "duration": "Instantânea",
+      "desc": "Uma coluna vertical de fogo divino ruge descendo dos céus em um ponto que você escolher. Cada criatura em um cilindro de 3 metros de raio e 12 metros de altura centrado no ponto deve fazer uma salvaguarda de Destreza. Uma criatura sofre 4d6 de dano de fogo e 4d6 de dano radiante em falha, ou metade em sucesso.",
+      "higherLevels": "O dano de fogo ou o dano radiante (à sua escolha) aumenta em 1d6 para cada espaço acima do 5º nível.",
+      "classes": [
+        "Clérigo"
+      ]
+    },
+    {
+      "id": "cone-de-frio",
+      "name": "Cone de Frio (Cone of Cold)",
+      "level": 5,
+      "school": "Evocação",
+      "castTime": "1 ação",
+      "range": "Pessoal (cone de 18 metros)",
+      "components": "V, S, M (um pequeno cone de cristal)",
+      "duration": "Instantânea",
+      "desc": "Uma explosão de ar gélido irrompe de suas mãos. Cada criatura em um cone de 18 metros deve fazer uma salvaguarda de Constituição. Uma criatura sofre 8d8 de dano de frio em uma falha, ou metade desse dano em um sucesso. Uma criatura morta por esta magia torna-se uma estátua congelada.",
+      "higherLevels": "O dano aumenta em 1d8 para cada nível de espaço acima do 5º.",
+      "classes": [
+        "Feiticeiro",
+        "Mago"
+      ]
+    },
+    {
+      "id": "dominar-pessoa",
+      "name": "Dominar Pessoa (Dominate Person)",
+      "level": 5,
+      "school": "Encantamento",
+      "castTime": "1 ação",
+      "range": "18 metros",
+      "components": "V, S",
+      "duration": "Concentração, até 1 minuto",
+      "desc": "Você tenta seduzir e controlar uma criatura humanoide que você possa ver dentro do alcance. Ela deve ser bem-sucedida em uma salvaguarda de Sabedoria ou ficará Enfeitiçada por você pela duração. Enquanto enfeitiçada, você tem um elo telepático com ela e pode emitir comandos para os quais ela deve dedicar seu turno para cumprir.",
+      "higherLevels": "Se conjurada com espaço de 6º nível, a duração se torna 10 minutos; 7º nível, 1 hora; 8º nível ou superior, 8 horas.",
+      "classes": [
+        "Bardo",
+        "Feiticeiro",
+        "Mago"
+      ]
+    },
+    {
+      "id": "imobilizar-monstro",
+      "name": "Imobilizar Monstro (Hold Monster)",
+      "level": 5,
+      "school": "Encantamento",
+      "castTime": "1 ação",
+      "range": "27 metros",
+      "components": "V, S, M (uma pequena peça reta de ferro)",
+      "duration": "Concentração, até 1 minuto",
+      "desc": "Escolha uma criatura que você possa ver dentro do alcance. O alvo deve ser bem-sucedido em uma salvaguarda de Sabedoria ou ficará Paralisado pela duração. Esta magia não tem efeito sobre mortos-vivos. No final de cada um dos seus turnos, o alvo pode fazer outra salvaguarda de Sabedoria. Em um sucesso, a magia termina no alvo.",
+      "higherLevels": "Você pode alvejar uma criatura adicional para cada espaço de magia acima do 5º nível.",
+      "classes": [
+        "Bardo",
+        "Bruxo",
+        "Feiticeiro",
+        "Mago"
+      ]
+    },
+    {
+      "id": "muralha-de-forca",
+      "name": "Muralha de Força (Wall of Force)",
+      "level": 5,
+      "school": "Evocação",
+      "castTime": "1 ação",
+      "range": "36 metros",
+      "components": "V, S, M (uma pitada de pó transparente)",
+      "duration": "Concentração, até 10 minutos",
+      "desc": "Uma barreira invisível de força pura surge em um ponto que você escolher dentro do alcance. A muralha pode ser uma cúpula, hemisfério ou superfície plana composta por dez painéis de 3x3 metros. Ela é absolutamente imune a todo tipo de dano e não pode ser dissipada por Dissipar Magia. Nada pode atravessar a barreira fisicamente.",
+      "classes": [
+        "Mago"
+      ]
+    },
+    {
+      "id": "ressuscitar-os-mortos",
+      "name": "Ressuscitar os Mortos (Raise Dead)",
+      "level": 5,
+      "school": "Necromancia",
+      "castTime": "1 hora",
+      "range": "Toque",
+      "components": "V, S, M (um diamante no valor de 500 po consumido pela magia)",
+      "duration": "Instantânea",
+      "desc": "Você traz uma criatura morta de volta à vida, desde que ela não esteja morta há mais de 10 dias. Se a alma da criatura estiver livre e disposta, ela retorna à vida com 1 ponto de vida. Esta magia também neutraliza quaisquer venenos e cura doenças normais que afligiam a criatura na hora de sua morte.",
+      "classes": [
+        "Bardo",
+        "Clérigo",
+        "Paladino"
+      ]
+    },
+    {
+      "id": "restauracao-maior",
+      "name": "Restauração Maior (Greater Restoration)",
+      "level": 5,
+      "school": "Abjuração",
+      "castTime": "1 ação",
+      "range": "Toque",
+      "components": "V, S, M (pó de diamante no valor de 100 po consumido)",
+      "duration": "Instantânea",
+      "desc": "Você infunde uma criatura que você tocar com energia positiva para desfazer um efeito debilitante. Você pode reduzir a exaustão do alvo em um nível ou encerrar um dos seguintes efeitos: efeito que encantou ou petrificou o alvo, uma maldição, qualquer redução em um valor de habilidade, ou um efeito que reduza seus pontos de vida máximos.",
+      "classes": [
+        "Bardo",
+        "Clérigo",
+        "Druida"
+      ]
+    },
+    {
+      "id": "telecinesia",
+      "name": "Telecinésia (Telekinesis)",
+      "level": 5,
+      "school": "Transmutação",
+      "castTime": "1 ação",
+      "range": "18 metros",
+      "components": "V, S",
+      "duration": "Concentração, até 10 minutos",
+      "desc": "Você ganha a habilidade de mover ou manipular criaturas ou objetos por pura força de vontade. Você pode tentar mover uma criatura pesando até 500 kg (teste contestado de habilidade de conjuração contra Força do alvo) movendo-a até 9 metros por rodada, ou arremessar objetos pesados com tremenda precisão.",
+      "classes": [
+        "Feiticeiro",
+        "Mago"
+      ]
+    },
+    {
+      "id": "banquete-de-herois",
+      "name": "Banquete de Heróis (Heroes' Feast)",
+      "level": 6,
+      "school": "Conjuração",
+      "castTime": "10 minutos",
+      "range": "9 metros",
+      "components": "V, S, M (uma tigela com incrustações de gemas no valor de 1.000 po consumida)",
+      "duration": "Instantânea",
+      "desc": "Você materializa um magnificente banquete que leva 1 hora para ser consumido e desaparece no final desse tempo. O banquete pode alimentar até doze criaturas. As criaturas que participam são curadas de todas as doenças e venenos, tornam-se imunes a veneno e medo por 24 horas, e seu PV máximo aumenta em 2d10 por 24 horas.",
+      "classes": [
+        "Clérigo",
+        "Druida"
+      ]
+    },
+    {
+      "id": "corrente-de-relampagos",
+      "name": "Corrente de Relâmpagos (Chain Lightning)",
+      "level": 6,
+      "school": "Evocação",
+      "castTime": "1 ação",
+      "range": "45 metros",
+      "components": "V, S, M (um pedaço de pelo e pino de metal)",
+      "duration": "Instantânea",
+      "desc": "Você cria um raio de eletricidade que atinge um alvo primário à escolha e então salta para até três outros alvos a até 9 metros do primeiro. Cada alvo deve fazer uma salvaguarda de Destreza sofrendo 10d8 de dano elétrico em uma falha, ou metade em sucesso.",
+      "classes": [
+        "Feiticeiro",
+        "Mago"
+      ]
+    },
+    {
+      "id": "desintegrar",
+      "name": "Desintegrar (Disintegrate)",
+      "level": 6,
+      "school": "Transmutação",
+      "castTime": "1 ação",
+      "range": "18 metros",
+      "components": "V, S, M (um ímã e uma pitada de poeira)",
+      "duration": "Instantânea",
+      "desc": "Um raio verde fino dispara da ponta do seu dedo até um alvo que você possa ver dentro do alcance. O alvo deve fazer uma salvaguarda de Destreza. Em uma falha, o alvo sofre 10d6 + 40 de dano de energia (força). Se este dano reduzir o alvo a 0 pontos de vida, ele é pulverizado e reduzido a uma pilha de pó fino cinzento. Alvos desintegrados só podem retornar à vida por meio de Ressurreição Verdadeira ou Desejo.",
+      "higherLevels": "O dano aumenta em 3d6 para cada nível de espaço acima do 6º.",
+      "classes": [
+        "Feiticeiro",
+        "Mago"
+      ]
+    },
+    {
+      "id": "globo-de-invulnerabilidade",
+      "name": "Globo de Invulnerabilidade",
+      "level": 6,
+      "school": "Abjuração",
+      "castTime": "1 ação",
+      "range": "Pessoal (esfera de 3 metros)",
+      "components": "V, S, M (uma conta de vidro)",
+      "duration": "Concentração, até 1 minuto",
+      "desc": "Uma barreira esférica brilhante e imóvel de 3 metros de raio surge ao seu redor. Qualquer magia de 5º nível ou menor conjurada de fora da barreira não pode afetar criaturas ou objetos dentro dela, mesmo se a magia for conjurada usando um espaço de magia de nível mais alto.",
+      "classes": [
+        "Feiticeiro",
+        "Mago"
+      ]
+    },
+    {
+      "id": "raio-solar",
+      "name": "Raio Solar (Sunbeam)",
+      "level": 6,
+      "school": "Evocação",
+      "castTime": "1 ação",
+      "range": "Pessoal (linha de 18 metros)",
+      "components": "V, S, M (uma lente de aumento)",
+      "duration": "Concentração, até 1 minuto",
+      "desc": "Um feixe de luz solar brilhante irrompe da sua mão em uma linha de 18 metros de comprimento e 1,5 metro de largura. Cada criatura na linha deve fazer salvaguarda de Constituição. Em falha, sofre 6d8 de dano radiante e fica cega até seu próximo turno. Em sucesso, metade do dano e não fica cega. Mortos-vivos e limos têm desvantagem. Você pode criar uma nova linha a cada turno com sua ação.",
+      "classes": [
+        "Druida",
+        "Feiticeiro",
+        "Mago"
+      ]
+    },
+    {
+      "id": "visao-da-verdade",
+      "name": "Visão da Verdade (True Seeing)",
+      "level": 6,
+      "school": "Adivinhação",
+      "castTime": "1 ação",
+      "range": "Toque",
+      "components": "V, S, M (unguento para os olhos feito de cogumelos e açafrão no valor de 25 po)",
+      "duration": "1 hora",
+      "desc": "Esta magia dá à criatura disposta que você tocar a habilidade de ver as coisas como elas realmente são. Pela duração, a criatura tem Visão da Verdade até 36 metros, percebe portas secretas ocultas por magia e pode ver no Plano Etéreo.",
+      "classes": [
+        "Bardo",
+        "Bruxo",
+        "Clérigo",
+        "Feiticeiro",
+        "Mago"
+      ]
+    },
+    {
+      "id": "dedo-da-morte",
+      "name": "Dedo da Morte (Finger of Death)",
+      "level": 7,
+      "school": "Necromancia",
+      "castTime": "1 ação",
+      "range": "18 metros",
+      "components": "V, S",
+      "duration": "Instantânea",
+      "desc": "Você aponta seu dedo para uma criatura que você possa ver dentro do alcance e envia energia negativa que causa dor atroz. O alvo deve fazer uma salvaguarda de Constituição. Ele sofre 7d8 + 30 de dano necrótico em uma falha, ou metade em sucesso. Se o alvo for um humanoide morto por esta magia, ele ergue-se no início do seu próximo turno como um zumbi permanentemente sob seu comando!",
+      "classes": [
+        "Feiticeiro",
+        "Bruxo",
+        "Mago"
+      ]
+    },
+    {
+      "id": "mansao-magnifica-de-mordenkainen",
+      "name": "Mansão Magnífica de Mordenkainen (Mordenkainen's Magnificent Mansion)",
+      "level": 7,
+      "school": "Conjuração",
+      "castTime": "1 minuto",
+      "range": "90 metros",
+      "components": "V, S, M (um portal em miniatura feito de marfim, um pedaço de mármore e uma colher de prata)",
+      "duration": "24 horas",
+      "desc": "Você conjura uma porta dimensional que leva a um semiplano extradimensional contendo uma luxuosa mansão com até 50 cômodos mobiliados e climatizados, servida por 100 servos quase-reais transparentes. A mansão oferece um banquete de 9 pratos que pode alimentar até 100 pessoas confortavelmente.",
+      "classes": [
+        "Bardo",
+        "Mago"
+      ]
+    },
+    {
+      "id": "prisao-de-forca",
+      "name": "Prisão de Força (Forcecage)",
+      "level": 7,
+      "school": "Evocação",
+      "castTime": "1 ação",
+      "range": "30 metros",
+      "components": "V, S, M (pó de rubi de 1.500 po)",
+      "duration": "1 hora (SEM CONCENTRAÇÃO!)",
+      "desc": "Uma prisão imóvel e invisível em forma de jaula ou caixa sólida de força mágica surge ao redor de uma área que você escolher. A prisão não pode ser dissipada por Dissipar Magia e nenhuma criatura dentro pode escapar fisicamente ou por teleporte sem passar em salvaguarda de Carisma.",
+      "classes": [
+        "Bardo",
+        "Bruxo",
+        "Mago"
+      ]
+    },
+    {
+      "id": "reversao-da-gravidade",
+      "name": "Reversão da Gravidade (Reverse Gravity)",
+      "level": 7,
+      "school": "Transmutação",
+      "castTime": "1 ação",
+      "range": "30 metros",
+      "components": "V, S, M (um ímã e raspas de ferro)",
+      "duration": "Concentração, até 1 minuto",
+      "desc": "Esta magia reverte a gravidade em um cilindro de 15 metros de raio e 30 metros de altura centrado em um ponto dentro do alcance. Todas as criaturas e objetos que não estiverem de alguma forma ancorados ao chão caem para cima até o topo da área. Se atingirem um teto ou obstáculo, sofrem dano de queda.",
+      "classes": [
+        "Druida",
+        "Feiticeiro",
+        "Mago"
+      ]
+    },
+    {
+      "id": "teletransporte",
+      "name": "Teletransporte (Teleport)",
+      "level": 7,
+      "school": "Conjuração",
+      "castTime": "1 ação",
+      "range": "3 metros",
+      "components": "V",
+      "duration": "Instantânea",
+      "desc": "Esta magia transporta instantaneamente você e até oito criaturas voluntárias à sua escolha (ou um único objeto) para um destino que você selecionar no mesmo plano de existência. Sua familiaridade com o destino determina o sucesso do salto através do multiverso.",
+      "classes": [
+        "Bardo",
+        "Feiticeiro",
+        "Mago"
+      ]
+    },
+    {
+      "id": "tempestade-de-fogo",
+      "name": "Tempestade de Fogo (Fire Storm)",
+      "level": 7,
+      "school": "Evocação",
+      "castTime": "1 ação",
+      "range": "45 metros",
+      "components": "V, S",
+      "duration": "Instantânea",
+      "desc": "Uma tempestade feita de folhas ardentes de fogo surge no local que você escolher. A área da tempestade consiste em até dez cubos de 3 metros, que você pode organizar como desejar contanto que cada cubo seja adjacente a pelo menos um outro. Cada criatura na área deve fazer salvaguarda de Destreza, sofrendo 7d10 de dano de fogo em falha, ou metade em sucesso.",
+      "classes": [
+        "Clérigo",
+        "Druida",
+        "Feiticeiro"
+      ]
+    },
+    {
+      "id": "aura-sagrada",
+      "name": "Aura Sagrada (Holy Aura)",
+      "level": 8,
+      "school": "Abjuração",
+      "castTime": "1 ação",
+      "range": "Pessoal",
+      "components": "V, S, M (um relicário minúsculo no valor de pelo menos 1.000 po)",
+      "duration": "Concentração, até 1 minuto",
+      "desc": "Luz divina emana de você e se junta em um raio de 9 metros ao seu redor. Criaturas à sua escolha na área emitem luz fraca em um raio de 1,5 metro e têm vantagem em todas as salvaguardas, e outras criaturas têm desvantagem em jogadas de ataque contra elas pela duração. Se um morto-vivo ou corruptor atingir uma criatura protegida, ele deve fazer salvaguarda de Constituição ou ficará cego!",
+      "classes": [
+        "Clérigo"
+      ]
+    },
+    {
+      "id": "campo-antimagia",
+      "name": "Campo Antimagia (Antimagic Field)",
+      "level": 8,
+      "school": "Abjuração",
+      "castTime": "1 ação",
+      "range": "Pessoal (esfera de 3 metros de raio)",
+      "components": "V, S, M (um punhado de pó de ferro ou raspas de ferro)",
+      "duration": "Concentração, até 1 hora",
+      "desc": "Uma esfera invisível de 3 metros de raio de antimagia envolve você. Esta área é divorciada da energia mágica que permeia o multiverso. Dentro da esfera, magias não podem ser conjuradas, criaturas invocadas desaparecem temporariamente e até itens mágicos perdem suas propriedades extraordinárias enquanto permanecerem na esfera.",
+      "classes": [
+        "Clérigo",
+        "Mago"
+      ]
+    },
+    {
+      "id": "dominar-monstro",
+      "name": "Dominar Monstro (Dominate Monster)",
+      "level": 8,
+      "school": "Encantamento",
+      "castTime": "1 ação",
+      "range": "18 metros",
+      "components": "V, S",
+      "duration": "Concentração, até 1 hora",
+      "desc": "Você tenta seduzir e controlar qualquer criatura que você possa ver dentro do alcance. Ela deve ser bem-sucedida em uma salvaguarda de Sabedoria ou ficará Enfeitiçada por você pela duração. Se você ou criaturas amigáveis estiverem lutando contra ela, ela tem vantagem na salvaguarda. Você comanda a criatura telepaticamente.",
+      "classes": [
+        "Bardo",
+        "Bruxo",
+        "Feiticeiro",
+        "Mago"
+      ]
+    },
+    {
+      "id": "explosao-solar",
+      "name": "Explosão Solar (Sunburst)",
+      "level": 8,
+      "school": "Evocação",
+      "castTime": "1 ação",
+      "range": "45 metros",
+      "components": "V, S, M (fogo e um pedaço de pedra-do-sol)",
+      "duration": "Instantânea",
+      "desc": "Luz solar brilhante brilha em um raio de 18 metros centrado em um ponto que você escolher dentro do alcance. Cada criatura na área deve fazer uma salvaguarda de Constituição. Em falha, uma criatura sofre 12d6 de dano radiante e fica cega por 1 minuto. Mortos-vivos e limos têm desvantagem.",
+      "classes": [
+        "Clérigo",
+        "Druida",
+        "Feiticeiro",
+        "Mago"
+      ]
+    },
+    {
+      "id": "labirinto",
+      "name": "Labirinto (Maze)",
+      "level": 8,
+      "school": "Conjuração",
+      "castTime": "1 ação",
+      "range": "18 metros",
+      "components": "V, S",
+      "duration": "Concentração, até 10 minutos",
+      "desc": "Você bane uma criatura que você possa ver dentro do alcance para um semiplano labiríntico extradimensional infinito. O alvo fica preso lá pela duração SEM TESTE DE SALVAGUARDA INICIAL. O alvo pode usar sua ação a cada turno para tentar escapar fazendo um teste de Inteligência CD 20.",
+      "classes": [
+        "Mago"
+      ]
+    },
+    {
+      "id": "terremoto",
+      "name": "Terremoto (Earthquake)",
+      "level": 8,
+      "school": "Evocação",
+      "castTime": "1 ação",
+      "range": "150 metros",
+      "components": "V, S, M (uma pitada de terra e uma rocha)",
+      "duration": "Concentração, até 1 minuto",
+      "desc": "Você cria uma convulsão sísmica em um círculo de 30 metros de raio no chão. O tremor rasga fendas no solo, derruba estruturas causando 50 de dano de concussão aos edifícios e exige salvaguardas de Destreza para não cair em fendas de até 30 metros de profundidade.",
+      "classes": [
+        "Clérigo",
+        "Druida",
+        "Feiticeiro"
+      ]
+    },
+    {
+      "id": "desejo",
+      "name": "Desejo (Wish)",
+      "level": 9,
+      "school": "Conjuração",
+      "castTime": "1 ação",
+      "range": "Pessoal",
+      "components": "V",
+      "duration": "Instantânea",
+      "desc": "Desejo é a magia mais poderosa que uma criatura mortal pode conjurar. Simplesmente ao falar em voz alta, você pode alterar os próprios alicerces da realidade. O uso básico desta magia é duplicar qualquer outra magia de 8º nível ou inferior sem necessidade de cumprir nenhum requisito de componentes. Alternativamente, você pode desejar criar um item não-mágico de até 25.000 po, conceder imunidade temporária a magias a até dez criaturas, ou curar instantaneamente todos os pontos de vida do grupo.",
+      "classes": [
+        "Feiticeiro",
+        "Mago"
+      ]
+    },
+    {
+      "id": "metamorfose-verdadeira",
+      "name": "Metamorfose Verdadeira (True Polymorph)",
+      "level": 9,
+      "school": "Transmutação",
+      "castTime": "1 ação",
+      "range": "9 metros",
+      "components": "V, S, M (uma gota de mercúrio, um pouco de goma-arábica e um fiapo de fumaça)",
+      "duration": "Concentração, até 1 hora (se mantida a concentração por 1 hora completa, o efeito se torna permanente)",
+      "desc": "Escolha uma criatura ou um objeto não mágico que você possa ver dentro do alcance. Você transforma a criatura em uma criatura diferente, a criatura em um objeto, ou o objeto em uma criatura. Se mantiver a concentração durante toda a duração de 1 hora, a transformação se torna permanente até ser dissipada!",
+      "classes": [
+        "Bardo",
+        "Bruxo",
+        "Mago"
+      ]
+    },
+    {
+      "id": "palavra-de-poder-matar",
+      "name": "Palavra de Poder: Matar (Power Word Kill)",
+      "level": 9,
+      "school": "Encantamento",
+      "castTime": "1 ação",
+      "range": "18 metros",
+      "components": "V",
+      "duration": "Instantânea",
+      "desc": "Você profere uma única palavra de poder que compele uma criatura que você possa ver dentro do alcance a morrer instantaneamente. Se a criatura que você escolheu tiver 100 pontos de vida ou menos, ela morre no ato sem qualquer teste de salvaguarda. Caso contrário, a magia não tem efeito.",
+      "classes": [
+        "Bardo",
+        "Bruxo",
+        "Feiticeiro",
+        "Mago"
+      ]
+    },
+    {
+      "id": "parar-o-tempo",
+      "name": "Parar o Tempo (Time Stop)",
+      "level": 9,
+      "school": "Transmutação",
+      "castTime": "1 ação",
+      "range": "Pessoal",
+      "components": "V",
+      "duration": "Instantânea",
+      "desc": "Você congela brevemente o fluxo do tempo para todos menos para você. Nenhum tempo passa para outras criaturas enquanto você realiza 1d4 + 1 turnos seguidos, durante os quais você pode se mover e usar ações normalmente. A magia se encerra se você afetar uma criatura hostil.",
+      "classes": [
+        "Feiticeiro",
+        "Mago"
+      ]
+    },
+    {
+      "id": "portal-cosmico",
+      "name": "Portal Cósmico (Gate)",
+      "level": 9,
+      "school": "Conjuração",
+      "castTime": "1 ação",
+      "range": "18 metros",
+      "components": "V, S, M (um diamante no valor de 5.000 po)",
+      "duration": "Concentração, até 1 minuto",
+      "desc": "Você abre um portal circular de 1,5 a 6 metros de diâmetro que conecta seu local a um plano de existência específico à sua escolha. Viajantes podem atravessá-lo livremente. Você também pode pronunciar o nome verdadeiro de um ser específico (como um Arquidiabo ou Solar celestial) e o portal o puxa imediatamente para a sua presença!",
+      "classes": [
+        "Clérigo",
+        "Feiticeiro",
+        "Mago"
+      ]
+    },
+    {
+      "id": "queda-de-meteoros",
+      "name": "Queda de Meteoros (Meteor Swarm)",
+      "level": 9,
+      "school": "Evocação",
+      "castTime": "1 ação",
+      "range": "1,5 quilômetros",
+      "components": "V, S",
+      "duration": "Instantânea",
+      "desc": "Orbes incandescentes de fogo caem do céu em quatro pontos diferentes que você escolher dentro do alcance. Cada criatura em uma esfera de 12 metros de raio centrada em cada ponto deve fazer uma salvaguarda de Destreza. Uma criatura sofre 20d6 de dano de fogo e 20d6 de dano de concussão (40d6 no total!) em uma falha, ou metade desse dano em um sucesso.",
+      "classes": [
+        "Feiticeiro",
+        "Mago"
+      ]
+    },
+    {
+      "id": "ressurreicao-verdadeira",
+      "name": "Ressurreição Verdadeira (True Resurrection)",
+      "level": 9,
+      "school": "Necromancia",
+      "castTime": "1 hora",
+      "range": "Toque",
+      "components": "V, S, M (diamantes no valor de 25.000 po consumidos pela magia)",
+      "duration": "Instantânea",
+      "desc": "Você toca uma criatura que tenha morrido há não mais de 200 anos e que não tenha morrido de velhice. A criatura é restaurada à vida com todos os seus pontos de vida máximos. Esta magia fecha todos os ferimentos, cura qualquer veneno e doença, e restaura quaisquer órgãos ou membros faltantes. Se o corpo original não existir mais, a magia cria um corpo novinho em folha para a alma habitar!",
+      "classes": [
+        "Clérigo",
+        "Druida"
+      ]
+    },
+    {
+      "id": "sexto-sentido",
+      "name": "Sexto Sentido (Foresight)",
+      "level": 9,
+      "school": "Adivinhação",
+      "castTime": "1 minuto",
+      "range": "Toque",
+      "components": "V, S, M (uma pena de beija-flor)",
+      "duration": "8 horas",
+      "desc": "Você toca uma criatura voluntária e concede a ela a habilidade limitada de ver o futuro imediato. Pela duração, o alvo não pode ser surpreendido e tem vantagem em todas as jogadas de ataque, testes de habilidade e salvaguardas. Adicionalmente, outras criaturas têm desvantagem em jogadas de ataque contra o alvo pela duração.",
+      "classes": [
+        "Bardo",
+        "Druida",
+        "Bruxo",
+        "Mago"
+      ]
+    },
+    {
+      "id": "tempestade-da-vinganca",
+      "name": "Tempestade da Vingança (Storm of Vengeance)",
+      "level": 9,
+      "school": "Conjuração",
+      "castTime": "1 ação",
+      "range": "Visão",
+      "components": "V, S",
+      "duration": "Concentração, até 1 minuto",
+      "desc": "Uma nuvem de tempestade gigantesca de 108 metros de raio se forma no céu. Cada rodada em que você mantiver a concentração desencadeia um cataclismo sobrenatural diferente: Rodada 1 trovoadas e ensurdecimento; Rodada 2 chuva ácida (1d6 dano ácido); Rodada 3 seis raios de relâmpago de 10d6 de dano elétrico; Rodada 4 granizo mortal (2d6 concussão + 2d6 frio); Rodadas 5-10 vendavais e frio congelante!",
+      "classes": [
+        "Druida"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "lamina-vorpal",
+      "name": "Espada da Vorpalidade",
+      "type": "Arma (Espada Longa Lendária)",
+      "rarity": "Lendária (Sintonização)",
+      "desc": "Você ganha um bônus de +3 nas jogadas de ataque e dano feitas com esta arma mágica. Além disso, a arma ignora resistência a dano cortante. Quando você ataca uma criatura com esta arma e tira um 20 natural na jogada de ataque, você decepa uma das cabeças da criatura.",
+      "value": "50.000 PO",
+      "weight": "1,5 kg"
+    },
+    {
+      "id": "dado-do-destino",
+      "name": "Dado Cósmico do Destino",
+      "type": "Artefato Rúnico",
+      "rarity": "Artefato Único",
+      "desc": "Um poliedro de cristal aetherial entalhado pelos próprios Deuses da Sorte. Ao rolar este artefato durante um descanso longo, o conjurador pode armazenar um resultado crítico para usar em qualquer teste nas próximas 24 horas.",
+      "value": "Inestimável",
+      "weight": "0,1 kg"
+    },
+    {
+      "id": "manto-deslocador",
+      "name": "Manto do Deslocador",
+      "type": "Item Maravilhoso",
+      "rarity": "Raro (Sintonização)",
+      "desc": "Enquanto você veste este manto, ele projeta uma ilusão que faz você parecer estar a alguns passos de sua localização real, fazendo com que ataques contra você tenham desvantagem.",
+      "value": "4.000 PO",
+      "weight": "1 kg"
+    },
+    {
+      "id": "pocao-cura-maior",
+      "name": "Poção de Cura Maior",
+      "type": "Poção Consumível",
+      "rarity": "Incomum",
+      "desc": "Você recupera 4d4 + 4 pontos de vida ao beber este líquido vermelho brilhante que reluz com partículas de pó de rubi.",
+      "value": "150 PO",
+      "weight": "0,2 kg"
+    }
+  ],
+  "factions": [
+    {
+      "id": "culto-dragao",
+      "name": "O Culto do Dragão",
+      "leader": "Severin Silvertongue",
+      "allegiance": "Tiamat",
+      "desc": "Uma seita fanática dedicada a libertar a Rainha dos Dragões de seu cárcere nos Nove Infernos e instaurar um reinado tirânico sobre Faerûn.",
+      "influence": "Alta (Territórios da Costa da Espada)"
+    },
+    {
+      "id": "harpers",
+      "name": "Os Harpas (Harpers)",
+      "leader": "Conselho de Mestres Ocultos",
+      "allegiance": "Equilíbrio & Liberdade",
+      "desc": "Uma rede secreta de bardos, magos e aventureiros que atuam nas sombras para frustrar tiranos, conter o acúmulo de poder despótico e proteger os desamparados.",
+      "influence": "Continental"
+    }
+  ]
+}
