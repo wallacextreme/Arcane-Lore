@@ -1,0 +1,4 @@
+﻿User-agent: *
+Allow: /
+
+Sitemap: https://wallacextreme.github.io/Arcane-Lore/sitemap.xml

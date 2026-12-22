@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Arcane Lore — Simulador Tático, Ficha D&amp;D 5e &amp; Compêndio SRD 5.1</title>
+
+  <!-- Primary SEO -->
+  <meta name="description" content="Simulador tático e ficha D&amp;D 5e local-first e 100% offline. Motor de combate contra CA, dados 3D Three.js, 134 monstros canônicos, 108 magias SRD 5.1 e gerador de mapas." />
+  <meta name="keywords" content="D&amp;D 5e, Dungeons and Dragons, ficha D&amp;D, simulador tático RPG, motor de combate 5e, bestiário SRD 5.1, magias D&amp;D, gerador de mapas RPG, dados 3D, offline, local-first, Arcane Lore" />
+  <meta name="author" content="Wallace de Paulo Soares" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="theme-color" content="#06070a" />
+  <link rel="canonical" href="https://wallacextreme.github.io/Arcane-Lore/" />
+  <link rel="alternate" hreflang="pt-BR" href="https://wallacextreme.github.io/Arcane-Lore/" />
+  <link rel="icon" type="image/png" href="pwa-192x192.png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+
+  <!-- Open Graph / WhatsApp / Social -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="Arcane Lore" />
+  <meta property="og:url" content="https://wallacextreme.github.io/Arcane-Lore/" />
+  <meta property="og:title" content="Arcane Lore — Simulador Tático, Ficha D&amp;D 5e &amp; Dados 3D" />
+  <meta property="og:description" content="Motor de combate em tempo real, fichas dinâmicas, gerador de mapas e compêndio SRD 5.1 com 134 monstros e 108 magias. 100% offline e gratuito." />
+  <meta property="og:image" content="https://wallacextreme.github.io/Arcane-Lore/og-banner.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Arcane Lore — Simulador Tático D&amp;D 5e e Compêndio SRD 5.1" />
+
+  <!-- Twitter Cards -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://wallacextreme.github.io/Arcane-Lore/" />
+  <meta name="twitter:title" content="Arcane Lore — Simulador Tático &amp; Ficha D&amp;D 5e" />
+  <meta name="twitter:description" content="Plataforma tática 100% offline para mestres e jogadores de D&amp;D 5e com dados 3D, fichas reativas e SRD 5.1 completo." />
+  <meta name="twitter:image" content="https://wallacextreme.github.io/Arcane-Lore/og-banner.jpg" />
+  <meta name="twitter:creator" content="@wallacextreme" />
+
+  <!-- Schema.org JSON-LD @graph -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://wallacextreme.github.io/Arcane-Lore/#website",
+        "url": "https://wallacextreme.github.io/Arcane-Lore/",
+        "name": "Arcane Lore: Codex & Quest Nexus",
+        "inLanguage": "pt-BR",
+        "description": "Plataforma tática offline e local-first para D&D 5e (SRD 5.1).",
+        "potentialAction": {
+          "@type": "SearchAction",
+          "target": {
+            "@type": "EntryPoint",
+            "urlTemplate": "https://wallacextreme.github.io/Arcane-Lore/app.html?q={search_term_string}"
+          },
+          "query-input": "required name=search_term_string"
+        }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://wallacextreme.github.io/Arcane-Lore/#software",
+        "name": "Arcane Lore: Codex & Quest Nexus",
+        "alternateName": "Arcane Lore RPG",
+        "url": "https://wallacextreme.github.io/Arcane-Lore/",
+        "applicationCategory": "GameApplication",
+        "operatingSystem": "Web, PWA, Android, iOS, Windows, macOS, Linux",
+        "inLanguage": "pt-BR",
+        "isAccessibleForFree": true,
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "description": "Suíte tática local-first e 100% offline para D&D 5e (SRD 5.1). Inclui ficha de personagem reativa, gerador de fichas, gerador de mapas, simulador de combate contra CA, dados 3D Three.js, compêndio com 108 magias e 134 monstros.",
+        "featureList": [
+          "Ficha D&D 5e reativa com recálculo automático de CA",
+          "Motor de combate contra CA com críticos, dano composto e Death Saves",
+          "Compêndio SRD 5.1 com 134 monstros ilustrados e 108 magias",
+          "Torre de dados poliédricos 3D com Three.js",
+          "Gerador de mapas de masmorra touch-friendly com exportação PNG",
+          "Arquitetura PWA 100% offline e local-first"
+        ],
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "BRL"
+        },
+        "author": {
+          "@type": "Person",
+          "@id": "https://wallacextreme.github.io/Arcane-Lore/#author",
+          "name": "Wallace de Paulo Soares",
+          "url": "https://github.com/wallacextreme",
+          "sameAs": [
+            "https://github.com/wallacextreme",
+            "https://linkedin.com/in/wallace-soares"
+          ]
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://wallacextreme.github.io/Arcane-Lore/#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Início",
+            "item": "https://wallacextreme.github.io/Arcane-Lore/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://wallacextreme.github.io/Arcane-Lore/#faq-schema",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Como funciona o cadastro e onde ficam salvos os meus dados?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "O Arcane Lore utiliza o modelo Local-First. Sua conta (com hash SHA-256), personagens e anotações são salvos diretamente no navegador do seu dispositivo, sem envio para servidores externos ou risco de vazamento em nuvem."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Como funciona o motor de combate tático?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "O motor automatiza rolagens de ataque d20 contra a Classe de Armadura (CA) do defensor, dobra dados em Acertos Críticos (20 natural), subtrai PVs temporários antes do dano real, aplica resistências e gerencia Salvaguardas Contra a Morte quando uma criatura cai a 0 PV."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "O Arcane Lore funciona 100% offline?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sim. A aplicação inclui PWA com Service Worker Workbox e cache inteligente de fontes, dados SRD e ilustrações. Após o primeiro acesso, o simulador funciona sem internet em celulares, tablets e computadores."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "É gratuito? Existe alguma assinatura oculta?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A plataforma é 100% gratuita, sem assinaturas, paywalls ou anúncios. Todas as ferramentas SRD 5.1, gerador de fichas, gerador de mapas e dados 3D estão liberadas sem limitação."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <script type="module" crossorigin src="./bundle/main-D5QHcZqX.js"></script>
+  <link rel="modulepreload" crossorigin href="./bundle/lucide-vendor-DsCPjKzq.js">
+  <link rel="modulepreload" crossorigin href="./bundle/crypto-BLFgnO9Q.js">
+  <link rel="stylesheet" crossorigin href="./bundle/crypto-CrixfjE_.css">
+<link rel="manifest" href="./manifest.webmanifest"><script id="vite-plugin-pwa:register-sw" src="./registerSW.js"></script></head>
+<body class="bg-obsidian-950 text-slate-100 antialiased selection:bg-amber-500 selection:text-obsidian-950">
+  <!-- Skip Link (WCAG 2.1 AA) -->
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[120] focus:rounded-lg focus:bg-amber-500 focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-obsidian-950">
+    Pular para o conteúdo principal
+  </a>
+
+  <!-- Redirect Alert Banner -->
+  <div id="top-auth-banner" role="status" class="hidden fixed top-0 inset-x-0 z-[105] border-b border-amber-500/30 bg-obsidian-900/95 px-4 py-2.5 text-center text-xs sm:text-sm font-semibold text-amber-300 backdrop-blur-md">
+    Para acessar o Simulador Tático, crie sua conta local gratuita ou faça login abaixo.
+  </div>
+
+  <!-- Navbar -->
+  <header id="navbar" class="fixed top-0 inset-x-0 z-[100] border-b border-transparent bg-obsidian-950/70 backdrop-blur-lg transition-colors duration-300">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex h-16 items-center justify-between gap-3">
+        <a href="#hero" class="flex items-center gap-2.5 shrink-0 min-h-11">
+          <span class="flex h-9 w-9 items-center justify-center rounded-xl border border-amber-400/50 bg-amber-500 text-obsidian-950">
+            <i data-lucide="swords" class="h-5 w-5" aria-hidden="true"></i>
+          </span>
+          <span class="font-arcane text-base sm:text-lg font-black tracking-wider text-amber-400">
+            ARCANE LORE
+          </span>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden lg:flex items-center gap-1" aria-label="Navegação principal">
+          <a href="#combate" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-300 transition-colors hover:bg-amber-500/10 hover:text-amber-300">Motor de Combate</a>
+          <a href="#recursos" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-300 transition-colors hover:bg-amber-500/10 hover:text-amber-300">Recursos</a>
+          <a href="#bestiario" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-300 transition-colors hover:bg-amber-500/10 hover:text-amber-300">Bestiário</a>
+          <a href="#faq" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-300 transition-colors hover:bg-amber-500/10 hover:text-amber-300">FAQ</a>
+        </nav>
+
+        <!-- Desktop Auth -->
+        <div id="nav-auth-container" class="hidden lg:flex items-center gap-2"></div>
+
+        <!-- Mobile Menu Toggle -->
+        <button
+          type="button"
+          id="nav-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-nav-drawer"
+          aria-label="Abrir menu de navegação"
+          class="inline-flex lg:hidden min-h-11 min-w-11 items-center justify-center rounded-xl border border-slate-700 bg-obsidian-900/90 text-slate-200 transition-colors hover:border-amber-500/50 hover:text-amber-300"
+        >
+          <i data-lucide="menu" class="h-5 w-5" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-nav-drawer" class="hidden lg:hidden border-t border-amber-500/20 bg-obsidian-950/98 px-4 pb-5 pt-3 backdrop-blur-xl">
+      <nav class="flex flex-col gap-1" aria-label="Menu móvel">
+        <a href="#combate" class="flex min-h-11 items-center rounded-xl px-3 text-sm font-semibold text-slate-200 hover:bg-obsidian-800 hover:text-amber-300">Motor de Combate</a>
+        <a href="#recursos" class="flex min-h-11 items-center rounded-xl px-3 text-sm font-semibold text-slate-200 hover:bg-obsidian-800 hover:text-amber-300">Recursos &amp; Ferramentas</a>
+        <a href="#bestiario" class="flex min-h-11 items-center rounded-xl px-3 text-sm font-semibold text-slate-200 hover:bg-obsidian-800 hover:text-amber-300">Bestiário Ilustrado</a>
+        <a href="#faq" class="flex min-h-11 items-center rounded-xl px-3 text-sm font-semibold text-slate-200 hover:bg-obsidian-800 hover:text-amber-300">Perguntas Frequentes</a>
+      </nav>
+      <div id="mobile-nav-auth" class="mt-4 flex flex-col gap-2.5 border-t border-slate-800 pt-4"></div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section id="hero" class="relative overflow-hidden pt-24 pb-14 sm:pt-28 sm:pb-20 lg:min-h-[92vh] lg:flex lg:items-center">
+      <div class="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+          <!-- Copy Column -->
+          <div class="lg:col-span-6 text-center lg:text-left">
+            <h1 class="font-arcane text-3xl sm:text-4xl lg:text-5xl xl:text-[3.4rem] font-black leading-[1.08] tracking-tight text-slate-50">
+              Simulador Tático e Ficha <span class="text-amber-400">D&amp;D 5e</span> para Mesa e Offline.
+            </h1>
+
+            <p class="mx-auto lg:mx-0 mt-5 max-w-[60ch] text-base sm:text-lg leading-relaxed text-slate-300">
+              Role iniciativa, automatize ataques contra CA, desenhe masmorras e consulte o compêndio SRD 5.1 com latência zero — direto no celular ou computador, sem assinaturas e sem depender de internet.
+            </p>
+
+            <div class="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-3">
+              <a
+                href="#cadastro"
+                id="hero-primary-cta"
+                class="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-amber-500 px-6 text-sm sm:text-base font-extrabold text-obsidian-950 shadow-lg shadow-amber-500/15 transition-colors hover:bg-amber-400"
+              >
+                <i data-lucide="dices" class="h-5 w-5" aria-hidden="true"></i>
+                <span>Iniciar Criador de Fichas</span>
+              </a>
+              <a
+                href="#combate"
+                class="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-slate-700 bg-obsidian-800/80 px-6 text-sm sm:text-base font-semibold text-slate-200 transition-colors hover:border-purple-400/60 hover:text-purple-200"
+              >
+                <i data-lucide="shield" class="h-5 w-5" aria-hidden="true"></i>
+                <span>Ver Motor de Combate</span>
+              </a>
+            </div>
+
+            <dl class="mt-10 grid grid-cols-3 gap-4 border-t border-slate-800/80 pt-6 max-w-md mx-auto lg:mx-0">
+              <div>
+                <dt class="text-[11px] font-medium uppercase tracking-wider text-slate-400">Monstros</dt>
+                <dd class="font-arcane text-2xl sm:text-3xl font-black text-amber-400 tabular-nums">134</dd>
+              </div>
+              <div>
+                <dt class="text-[11px] font-medium uppercase tracking-wider text-slate-400">Magias</dt>
+                <dd class="font-arcane text-2xl sm:text-3xl font-black text-purple-300 tabular-nums">108</dd>
+              </div>
+              <div>
+                <dt class="text-[11px] font-medium uppercase tracking-wider text-slate-400">Offline</dt>
+                <dd class="font-arcane text-2xl sm:text-3xl font-black text-emerald-400 tabular-nums">100%</dd>
+              </div>
+            </dl>
+          </div>
+
+          <!-- Visual Stage: Optimized Artwork + Lazy Three.js D20 Artifact -->
+          <div class="lg:col-span-6">
+            <div class="relative mx-auto max-w-xl overflow-hidden rounded-2xl border border-amber-500/25 bg-obsidian-900 shadow-2xl shadow-black/70">
+              <img
+                src="assets/images/hero_combat.jpg"
+                alt="Mesa tática D&amp;D 5e do Arcane Lore com rastreador de iniciativa e combate em tempo real"
+                width="1280"
+                height="714"
+                fetchpriority="high"
+                decoding="async"
+                class="aspect-[16/9] w-full object-cover opacity-85"
+              />
+              <div class="pointer-events-none absolute inset-0 bg-gradient-to-tr from-obsidian-950/75 via-obsidian-950/20 to-purple-950/35"></div>
+
+              <!-- Interactive Three.js Obsidian/Gold D20 Overlay -->
+              <div
+                id="hero-3d-canvas-wrap"
+                aria-hidden="true"
+                class="pointer-events-none absolute -bottom-6 -right-4 h-44 w-44 sm:h-56 sm:w-56 lg:h-64 lg:w-64"
+              ></div>
+
+              <!-- Grounded Status Chips -->
+              <div class="relative flex flex-wrap items-center justify-between gap-2 border-t border-slate-800 bg-obsidian-900/95 px-4 py-3 text-xs font-semibold">
+                <span class="inline-flex items-center gap-1.5 text-emerald-300">
+                  <i data-lucide="wifi-off" class="h-3.5 w-3.5" aria-hidden="true"></i>
+                  PWA Offline-First
+                </span>
+                <span class="inline-flex items-center gap-1.5 text-purple-300">
+                  <i data-lucide="scroll-text" class="h-3.5 w-3.5" aria-hidden="true"></i>
+                  SRD 5.1 (CC-BY-4.0)
+                </span>
+                <span class="inline-flex items-center gap-1.5 text-amber-300">
+                  <i data-lucide="dices" class="h-3.5 w-3.5" aria-hidden="true"></i>
+                  Dados 3D Three.js
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Local-First Registration & Login Portal -->
+    <section id="cadastro" class="border-y border-slate-800/80 bg-obsidian-900/70 py-14 sm:py-20">
+      <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+        <div class="rune-divider mb-8">Alistamento no Reino</div>
+
+        <div class="mb-8 text-center">
+          <h2 class="font-arcane text-2xl sm:text-3xl lg:text-4xl font-black text-slate-50">
+            Cadastre sua Conta &amp; <span class="text-amber-400">Desbloqueie o Simulador</span>
+          </h2>
+          <p class="mx-auto mt-3 max-w-[60ch] text-sm sm:text-base text-slate-300">
+            Crie seu perfil local em segundos com senha protegida via SHA-256 para salvar fichas, encontros e mapas direto no seu dispositivo.
+          </p>
+        </div>
+
+        <div class="arcane-panel-gold rounded-2xl p-5 sm:p-8">
+          <div id="portal-tabs" role="tablist" aria-label="Modo de acesso" class="mb-6 flex gap-2 rounded-xl border border-slate-800 bg-obsidian-950/90 p-1.5">
+            <button type="button" role="tab" aria-selected="true" id="tab-btn-register" class="auth-tab-btn active flex min-h-11 flex-1 items-center justify-center gap-2 rounded-lg border border-transparent px-3 font-arcane text-xs sm:text-sm font-bold text-slate-300 transition-colors">
+              <i data-lucide="swords" class="h-4 w-4" aria-hidden="true"></i>
+              <span>Criar Conta</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" id="tab-btn-login" class="auth-tab-btn flex min-h-11 flex-1 items-center justify-center gap-2 rounded-lg border border-transparent px-3 font-arcane text-xs sm:text-sm font-bold text-slate-300 transition-colors">
+              <i data-lucide="user" class="h-4 w-4" aria-hidden="true"></i>
+              <span>Já Tenho Conta</span>
+            </button>
+          </div>
+
+          <div id="portal-alert" class="hidden" role="status" aria-live="polite"></div>
+
+          <!-- Register Form -->
+          <form id="form-register" class="space-y-5">
+            <div>
+              <label for="reg-name" class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-300">Nome do Aventureiro</label>
+              <input
+                type="text"
+                id="reg-name"
+                required
+                autocomplete="name"
+                placeholder="Ex.: Sir Valeros, Morgana, Eladryn..."
+                class="min-h-11 w-full rounded-xl border border-slate-700 bg-obsidian-950 px-4 text-sm text-slate-100 placeholder:text-slate-500 focus:border-amber-400 focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <span class="mb-2 block text-xs font-bold uppercase tracking-wider text-slate-300">Escolha sua Classe Canônica D&amp;D 5e</span>
+              <input type="hidden" id="reg-selected-class" value="Guerreiro" />
+              <div id="class-selector" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-2" role="group" aria-label="Classes D&amp;D 5e">
+                <button type="button" class="class-card-opt flex flex-col items-center justify-center gap-1.5 rounded-xl border border-slate-800 bg-obsidian-950/70 px-2 py-2.5 text-xs font-bold text-slate-200 hover:border-amber-500/40" data-class="Bárbaro" aria-pressed="false">
+                  <i data-lucide="axe" class="h-4 w-4 text-amber-400" aria-hidden="true"></i><span>Bárbaro</span>
+                </button>
+                <button type="button" class="class-card-opt flex flex-col items-center justify-center gap-1.5 rounded-xl border border-slate-800 bg-obsidian-950/70 px-2 py-2.5 text-xs font-bold text-slate-200 hover:border-amber-500/40" data-class="Bardo" aria-pressed="false">
+                  <i data-lucide="music" class="h-4 w-4 text-purple-400" aria-hidden="true"></i><span>Bardo</span>
+                </button>
+                <button type="button" class="class-card-opt flex flex-col items-center justify-center gap-1.5 rounded-xl border border-slate-800 bg-obsidian-950/70 px-2 py-2.5 text-xs font-bold text-slate-200 hover:border-amber-500/40" data-class="Clérigo" aria-pressed="false">
+                  <i data-lucide="cross" class="h-4 w-4 text-amber-300" aria-hidden="true"></i><span>Clérigo</span>
+                </button>
+                <button type="button" class="class-card-opt flex flex-col items-center justify-center gap-1.5 rounded-xl border border-slate-800 bg-obsidian-950/70 px-2 py-2.5 text-xs font-bold text-slate-200 hover:border-amber-500/40" data-class="Druida" aria-pressed="false">
+                  <i data-lucide="leaf" class="h-4 w-4 text-emerald-400" aria-hidden="true"></i><span>Druida</span>
+                </button>
+                <button type="button" class="class-card-opt selected flex flex-col items-center justify-center gap-1.5 rounded-xl border border-slate-800 bg-obsidian-950/70 px-2 py-2.5 text-xs font-bold text-slate-200 hover:border-amber-500/40" data-class="Guerreiro" aria-pressed="true">
+                  <i data-lucide="swords" class="h-4 w-4 text-amber-400" aria-hidden="true"></i><span>Guerreiro</span>
+                </button>
+                <button type="button" class="class-card-opt flex flex-col items-center justify-center gap-1.5 rounded-xl border border-slate-800 bg-obsidian-950/70 px-2 py-2.5 text-xs font-bold text-slate-200 hover:border-amber-500/40" data-class="Monge" aria-pressed="false">
+                  <i data-lucide="flame" class="h-4 w-4 text-amber-400" aria-hidden="true"></i><span>Monge</span>
+                </button>
+                <button type="button" class="class-card-opt flex flex-col items-center justify-center gap-1.5 rounded-xl border border-slate-800 bg-obsidian-950/70 px-2 py-2.5 text-xs font-bold text-slate-200 hover:border-amber-500/40" data-class="Paladino" aria-pressed="false">
+                  <i data-lucide="shield" class="h-4 w-4 text-amber-300" aria-hidden="true"></i><span>Paladino</span>
+                </button>
+                <button type="button" class="class-card-opt flex flex-col items-center justify-center gap-1.5 rounded-xl border border-slate-800 bg-obsidian-950/70 px-2 py-2.5 text-xs font-bold text-slate-200 hover:border-amber-500/40" data-class="Patrulheiro" aria-pressed="false">
+                  <i data-lucide="crosshair" class="h-4 w-4 text-emerald-400" aria-hidden="true"></i><span>Patrulheiro</span>
+                </button>
+                <button type="button" class="class-card-opt flex flex-col items-center justify-center gap-1.5 rounded-xl border border-slate-800 bg-obsidian-950/70 px-2 py-2.5 text-xs font-bold text-slate-200 hover:border-amber-500/40" data-class="Ladino" aria-pressed="false">
+                  <i data-lucide="compass" class="h-4 w-4 text-slate-300" aria-hidden="true"></i><span>Ladino</span>
+                </button>
+                <button type="button" class="class-card-opt flex flex-col items-center justify-center gap-1.5 rounded-xl border border-slate-800 bg-obsidian-950/70 px-2 py-2.5 text-xs font-bold text-slate-200 hover:border-amber-500/40" data-class="Feiticeiro" aria-pressed="false">
+                  <i data-lucide="zap" class="h-4 w-4 text-purple-400" aria-hidden="true"></i><span>Feiticeiro</span>
+                </button>
+                <button type="button" class="class-card-opt flex flex-col items-center justify-center gap-1.5 rounded-xl border border-slate-800 bg-obsidian-950/70 px-2 py-2.5 text-xs font-bold text-slate-200 hover:border-amber-500/40" data-class="Bruxo" aria-pressed="false">
+                  <i data-lucide="eye" class="h-4 w-4 text-purple-400" aria-hidden="true"></i><span>Bruxo</span>
+                </button>
+                <button type="button" class="class-card-opt flex flex-col items-center justify-center gap-1.5 rounded-xl border border-slate-800 bg-obsidian-950/70 px-2 py-2.5 text-xs font-bold text-slate-200 hover:border-amber-500/40" data-class="Mago" aria-pressed="false">
+                  <i data-lucide="book-open" class="h-4 w-4 text-cyan-400" aria-hidden="true"></i><span>Mago</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="reg-email" class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-300">Email do Aventureiro</label>
+                <input
+                  type="email"
+                  id="reg-email"
+                  required
+                  autocomplete="email"
+                  placeholder="voce@reino.com"
+                  class="min-h-11 w-full rounded-xl border border-slate-700 bg-obsidian-950 px-4 text-sm text-slate-100 placeholder:text-slate-500 focus:border-amber-400 focus:outline-none"
+                />
+              </div>
+              <div>
+                <label for="reg-password" class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-300">Senha Local</label>
+                <input
+                  type="password"
+                  id="reg-password"
+                  required
+                  minlength="4"
+                  autocomplete="new-password"
+                  placeholder="Mínimo 4 caracteres"
+                  class="min-h-11 w-full rounded-xl border border-slate-700 bg-obsidian-950 px-4 text-sm text-slate-100 placeholder:text-slate-500 focus:border-amber-400 focus:outline-none"
+                />
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              id="btn-submit-register"
+              class="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-amber-500 px-6 text-sm sm:text-base font-extrabold text-obsidian-950 transition-colors hover:bg-amber-400"
+            >
+              <i data-lucide="swords" class="h-5 w-5" aria-hidden="true"></i>
+              <span>Selar Pacto &amp; Entrar no Simulador</span>
+            </button>
+          </form>
+
+          <!-- Login Form -->
+          <form id="form-login" class="hidden space-y-4">
+            <div>
+              <label for="login-email" class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-300">Email Registrado</label>
+              <input
+                type="email"
+                id="login-email"
+                required
+                autocomplete="email"
+                placeholder="voce@reino.com"
+                class="min-h-11 w-full rounded-xl border border-slate-700 bg-obsidian-950 px-4 text-sm text-slate-100 placeholder:text-slate-500 focus:border-amber-400 focus:outline-none"
+              />
+            </div>
+            <div>
+              <label for="login-password" class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-300">Senha Local</label>
+              <input
+                type="password"
+                id="login-password"
+                required
+                autocomplete="current-password"
+                placeholder="Digite sua senha"
+                class="min-h-11 w-full rounded-xl border border-slate-700 bg-obsidian-950 px-4 text-sm text-slate-100 placeholder:text-slate-500 focus:border-amber-400 focus:outline-none"
+              />
+            </div>
+            <button
+              type="submit"
+              id="btn-submit-login"
+              class="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-amber-500 px-6 text-sm sm:text-base font-extrabold text-obsidian-950 transition-colors hover:bg-amber-400"
+            >
+              <i data-lucide="arrow-right" class="h-5 w-5" aria-hidden="true"></i>
+              <span>Retomar Jornada no Simulador</span>
+            </button>
+          </form>
+
+          <!-- Active Session Dossier -->
+          <div id="portal-dossier" class="hidden py-4 text-center">
+            <div class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl border border-amber-400/50 bg-obsidian-950" id="dossier-icon"></div>
+            <h3 id="dossier-name" class="font-arcane text-2xl font-black text-amber-300">Valeros Nyx</h3>
+            <p id="dossier-subtitle" class="mt-1 text-sm text-slate-300">Sessão Local Ativa</p>
+            <div class="mt-6 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
+              <a href="app.html" class="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-amber-500 px-6 text-sm font-extrabold text-obsidian-950 hover:bg-amber-400">
+                <i data-lucide="dices" class="h-5 w-5" aria-hidden="true"></i>
+                <span>Entrar no Simulador Tático</span>
+              </a>
+              <button type="button" data-action="logout" class="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-red-500/40 bg-red-950/40 px-5 text-sm font-semibold text-red-200 hover:bg-red-900/50">
+                <i data-lucide="log-out" class="h-4 w-4" aria-hidden="true"></i>
+                <span>Encerrar Sessão</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Combat Engine Section -->
+    <section id="combate" class="py-14 sm:py-20">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="rune-divider mb-8">Forja do Combate</div>
+        <div class="max-w-2xl">
+          <h2 class="font-arcane text-2xl sm:text-3xl lg:text-4xl font-black text-slate-50">
+            Batalhas com <span class="text-amber-400">Precisão Canônica</span> em Tempo Real
+          </h2>
+          <p class="mt-3 text-sm sm:text-base leading-relaxed text-slate-300">
+            Automatize rolagens contra CA, críticos naturais, absorção de PV temporários, resistências elementais e Salvaguardas Contra a Morte sem tirar os olhos da mesa.
+          </p>
+        </div>
+
+        <div class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-5">
+          <article class="arcane-card arcane-panel rounded-2xl p-6">
+            <span class="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl border border-amber-500/30 bg-amber-500/10 text-amber-400">
+              <i data-lucide="zap" class="h-5 w-5" aria-hidden="true"></i>
+            </span>
+            <h3 class="font-arcane text-lg font-bold text-slate-100">Rastreador de Iniciativa</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-300">Ordene heróis e criaturas automaticamente por iniciativa, avance rodadas com um toque e acompanhe condições ativas.</p>
+          </article>
+
+          <article class="arcane-card arcane-panel rounded-2xl p-6">
+            <span class="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl border border-purple-500/30 bg-purple-500/10 text-purple-300">
+              <i data-lucide="crosshair" class="h-5 w-5" aria-hidden="true"></i>
+            </span>
+            <h3 class="font-arcane text-lg font-bold text-slate-100">Rolagem Contra CA</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-300">Cálculo instantâneo de ataque d20 contra Classe de Armadura, dano composto multi-elemental e acerto crítico automático.</p>
+          </article>
+
+          <article class="arcane-card arcane-panel rounded-2xl p-6">
+            <span class="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl border border-emerald-500/30 bg-emerald-500/10 text-emerald-300">
+              <i data-lucide="lock" class="h-5 w-5" aria-hidden="true"></i>
+            </span>
+            <h3 class="font-arcane text-lg font-bold text-slate-100">Soberania Local-First</h3>
+            <p class="mt-2 text-sm leading-relaxed text-slate-300">Seus personagens, campanhas e backups JSON ficam sob seu controle total no navegador, com zero assinaturas ou telemetria.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Tools / Features -->
+    <section id="recursos" class="py-14 sm:py-20 bg-obsidian-900/45 border-y border-slate-800/70">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="rune-divider mb-8">Arsenal do Aventureiro</div>
+        <div class="mx-auto max-w-2xl text-center">
+          <h2 class="font-arcane text-2xl sm:text-3xl lg:text-4xl font-black text-slate-50">
+            Tudo que um <span class="text-amber-400">Mestre</span> e seus <span class="text-purple-300">Jogadores</span> Precisam
+          </h2>
+          <p class="mt-3 text-sm sm:text-base text-slate-300">
+            Ferramentas desenhadas para funcionar rápido no celular durante a sessão e com precisão total no desktop.
+          </p>
+        </div>
+
+        <div class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-5" id="fichas">
+          <article class="arcane-card arcane-panel-gold rounded-2xl p-6">
+            <div class="flex items-start gap-4">
+              <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-amber-500/30 bg-amber-500/10 text-amber-400">
+                <i data-lucide="scroll-text" class="h-5 w-5" aria-hidden="true"></i>
+              </span>
+              <div>
+                <h3 class="font-arcane text-lg font-bold text-slate-100">Ficha &amp; Gerador Passo a Passo</h3>
+                <p class="mt-2 text-sm leading-relaxed text-slate-300">Criação por Point-Buy ou 4d6, 12 classes SRD 5.1, inventário reativo e recálculo instantâneo de CA, modificadores e espaços de magia.</p>
+                <a href="app.html#tab=chargen" class="auth-gate-link mt-4 inline-flex min-h-11 items-center gap-2 rounded-lg border border-amber-500/30 bg-amber-500/10 px-4 text-xs font-bold text-amber-300 hover:bg-amber-500/20">
+                  <span>Abrir Gerador de Fichas</span>
+                  <i data-lucide="arrow-right" class="h-3.5 w-3.5" aria-hidden="true"></i>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article id="compendio" class="arcane-card arcane-panel rounded-2xl p-6">
+            <div class="flex items-start gap-4">
+              <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-purple-500/30 bg-purple-500/10 text-purple-300">
+                <i data-lucide="book-open" class="h-5 w-5" aria-hidden="true"></i>
+              </span>
+              <div>
+                <h3 class="font-arcane text-lg font-bold text-slate-100">Compêndio &amp; Tríade SRD 5.1</h3>
+                <p class="mt-2 text-sm leading-relaxed text-slate-300">Pesquisa instantânea entre 134 monstros ilustrados, 108 magias filtráveis por círculo/escola, além do Guia do Mestre e Livro do Jogador.</p>
+                <div class="mt-4 flex flex-wrap gap-2">
+                  <a href="app.html#sec_grimorio_magias_srd" class="auth-gate-link inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-purple-500/30 bg-purple-500/10 px-3.5 text-xs font-bold text-purple-200 hover:bg-purple-500/20">
+                    <span>Grimório de Magias</span>
+                  </a>
+                  <a href="app.html#sec_bestiario_monstros_srd" class="auth-gate-link inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-slate-700 bg-obsidian-950 px-3.5 text-xs font-bold text-slate-200 hover:border-amber-500/40">
+                    <span>Bestiário</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="arcane-card arcane-panel rounded-2xl p-6">
+            <div class="flex items-start gap-4">
+              <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-cyan-500/30 bg-cyan-500/10 text-cyan-300">
+                <i data-lucide="dices" class="h-5 w-5" aria-hidden="true"></i>
+              </span>
+              <div>
+                <h3 class="font-arcane text-lg font-bold text-slate-100">Torre de Dados 3D &amp; Combate</h3>
+                <p class="mt-2 text-sm leading-relaxed text-slate-300">Poliedros reais (d4 a d100) em WebGL Three.js com vantagem/desvantagem, histórico completo e integração direta ao rastreador de batalha.</p>
+                <a href="app.html#tab=dice" class="auth-gate-link mt-4 inline-flex min-h-11 items-center gap-2 rounded-lg border border-cyan-500/30 bg-cyan-500/10 px-4 text-xs font-bold text-cyan-200 hover:bg-cyan-500/20">
+                  <span>Abrir Torre 3D</span>
+                  <i data-lucide="arrow-right" class="h-3.5 w-3.5" aria-hidden="true"></i>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="arcane-card arcane-panel rounded-2xl p-6">
+            <div class="flex items-start gap-4">
+              <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-emerald-500/30 bg-emerald-500/10 text-emerald-300">
+                <i data-lucide="map" class="h-5 w-5" aria-hidden="true"></i>
+              </span>
+              <div>
+                <h3 class="font-arcane text-lg font-bold text-slate-100">Gerador de Mapas Touch-Ready</h3>
+                <p class="mt-2 text-sm leading-relaxed text-slate-300">Desenhe salas com o dedo ou mouse via Pointer Events, auto-gere paredes, portas e marcadores, e exporte em PNG pronto para impressão.</p>
+                <a href="app.html#tab=mapgen" class="auth-gate-link mt-4 inline-flex min-h-11 items-center gap-2 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-4 text-xs font-bold text-emerald-200 hover:bg-emerald-500/20">
+                  <span>Forjar Mapas</span>
+                  <i data-lucide="arrow-right" class="h-3.5 w-3.5" aria-hidden="true"></i>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Illustrated Bestiary Showcase (Mobile-First 2 -> 3 -> 5 cols) -->
+    <section id="bestiario" class="py-14 sm:py-20">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="mb-8 text-center">
+          <h2 class="font-arcane text-2xl sm:text-3xl lg:text-4xl font-black text-slate-50">
+            <span class="text-amber-400">134 Monstros</span> com Ilustrações Canônicas
+          </h2>
+          <p class="mx-auto mt-2 max-w-[55ch] text-sm text-slate-300">
+            Blocos de estatísticas prontos para invocação em um clique diretamente na fila de iniciativa.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
+          <article class="arcane-card arcane-panel rounded-2xl overflow-hidden">
+            <img src="assets/images/monsters/tarrasque_srd.jpg" alt="Ilustração do Tarrasque ND 30" width="320" height="240" loading="lazy" class="aspect-[4/3] w-full bg-obsidian-800 object-contain p-2" />
+            <div class="p-3 text-center">
+              <h3 class="font-arcane text-xs sm:text-sm font-bold text-amber-300">Tarrasque</h3>
+              <p class="mt-0.5 font-mono text-[11px] text-slate-400 tabular-nums">ND 30</p>
+            </div>
+          </article>
+
+          <article class="arcane-card arcane-panel rounded-2xl overflow-hidden">
+            <img src="assets/images/monsters/dragao_vermelho_anciao.jpg" alt="Ilustração do Dragão Vermelho Ancião ND 24" width="320" height="240" loading="lazy" class="aspect-[4/3] w-full bg-obsidian-800 object-contain p-2" />
+            <div class="p-3 text-center">
+              <h3 class="font-arcane text-xs sm:text-sm font-bold text-red-400">Dragão Vermelho</h3>
+              <p class="mt-0.5 font-mono text-[11px] text-slate-400 tabular-nums">ND 24</p>
+            </div>
+          </article>
+
+          <article class="arcane-card arcane-panel rounded-2xl overflow-hidden">
+            <img src="assets/images/monsters/beholder_srd.jpg" alt="Ilustração do Observador (Beholder) ND 13" width="320" height="240" loading="lazy" class="aspect-[4/3] w-full bg-obsidian-800 object-contain p-2" />
+            <div class="p-3 text-center">
+              <h3 class="font-arcane text-xs sm:text-sm font-bold text-purple-300">Observador</h3>
+              <p class="mt-0.5 font-mono text-[11px] text-slate-400 tabular-nums">ND 13</p>
+            </div>
+          </article>
+
+          <article class="arcane-card arcane-panel rounded-2xl overflow-hidden">
+            <img src="assets/images/monsters/lich_srd.jpg" alt="Ilustração do Lich ND 21" width="320" height="240" loading="lazy" class="aspect-[4/3] w-full bg-obsidian-800 object-contain p-2" />
+            <div class="p-3 text-center">
+              <h3 class="font-arcane text-xs sm:text-sm font-bold text-emerald-300">Lich</h3>
+              <p class="mt-0.5 font-mono text-[11px] text-slate-400 tabular-nums">ND 21</p>
+            </div>
+          </article>
+
+          <article class="arcane-card arcane-panel rounded-2xl overflow-hidden col-span-2 sm:col-span-1">
+            <img src="assets/images/monsters/mind_flayer_srd.jpg" alt="Ilustração do Devorador de Mentes ND 7" width="320" height="240" loading="lazy" class="aspect-[4/3] w-full bg-obsidian-800 object-contain p-2" />
+            <div class="p-3 text-center">
+              <h3 class="font-arcane text-xs sm:text-sm font-bold text-cyan-300">Devorador de Mentes</h3>
+              <p class="mt-0.5 font-mono text-[11px] text-slate-400 tabular-nums">ND 7</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="mt-8 text-center">
+          <a href="app.html#sec_bestiario_monstros_srd" class="auth-gate-link inline-flex min-h-11 items-center gap-2 rounded-xl border border-slate-700 bg-obsidian-900 px-5 text-sm font-semibold text-slate-200 hover:border-amber-500/50 hover:text-amber-300">
+            <i data-lucide="book-open" class="h-4 w-4" aria-hidden="true"></i>
+            <span>Explorar Bestiário Completo (134 Criaturas)</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section (Synced 1:1 with JSON-LD FAQPage) -->
+    <section id="faq" class="border-t border-slate-800/70 bg-obsidian-900/45 py-14 sm:py-20">
+      <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+        <div class="rune-divider mb-8">Perguntas Frequentes</div>
+        <h2 class="mb-8 text-center font-arcane text-2xl sm:text-3xl font-black text-slate-50">
+          Dúvidas sobre o <span class="text-amber-400">Arcane Lore</span>
+        </h2>
+
+        <div class="space-y-3">
+          <details class="faq-item arcane-panel rounded-2xl overflow-hidden">
+            <summary class="flex min-h-12 cursor-pointer items-center justify-between gap-4 px-5 py-4 text-sm sm:text-base font-semibold text-slate-100 hover:bg-amber-500/5">
+              <span>Como funciona o cadastro e onde ficam salvos os meus dados?</span>
+              <i data-lucide="plus" class="faq-plus h-4 w-4 shrink-0 text-amber-400 transition-transform" aria-hidden="true"></i>
+            </summary>
+            <div class="px-5 pb-5 text-sm leading-relaxed text-slate-300">
+              O Arcane Lore utiliza o modelo Local-First. Sua conta (com hash SHA-256), personagens e anotações são salvos diretamente no navegador do seu dispositivo, sem envio para servidores externos ou risco de vazamento em nuvem.
+            </div>
+          </details>
+
+          <details class="faq-item arcane-panel rounded-2xl overflow-hidden">
+            <summary class="flex min-h-12 cursor-pointer items-center justify-between gap-4 px-5 py-4 text-sm sm:text-base font-semibold text-slate-100 hover:bg-amber-500/5">
+              <span>Como funciona o motor de combate tático?</span>
+              <i data-lucide="plus" class="faq-plus h-4 w-4 shrink-0 text-amber-400 transition-transform" aria-hidden="true"></i>
+            </summary>
+            <div class="px-5 pb-5 text-sm leading-relaxed text-slate-300">
+              O motor automatiza rolagens de ataque d20 contra a Classe de Armadura (CA) do defensor, dobra dados em Acertos Críticos (20 natural), subtrai PVs temporários antes do dano real, aplica resistências e gerencia Salvaguardas Contra a Morte quando uma criatura cai a 0 PV.
+            </div>
+          </details>
+
+          <details class="faq-item arcane-panel rounded-2xl overflow-hidden">
+            <summary class="flex min-h-12 cursor-pointer items-center justify-between gap-4 px-5 py-4 text-sm sm:text-base font-semibold text-slate-100 hover:bg-amber-500/5">
+              <span>O Arcane Lore funciona 100% offline?</span>
+              <i data-lucide="plus" class="faq-plus h-4 w-4 shrink-0 text-amber-400 transition-transform" aria-hidden="true"></i>
+            </summary>
+            <div class="px-5 pb-5 text-sm leading-relaxed text-slate-300">
+              Sim. A aplicação inclui PWA com Service Worker Workbox e cache inteligente de fontes, dados SRD e ilustrações. Após o primeiro acesso, o simulador funciona sem internet em celulares, tablets e computadores.
+            </div>
+          </details>
+
+          <details class="faq-item arcane-panel rounded-2xl overflow-hidden">
+            <summary class="flex min-h-12 cursor-pointer items-center justify-between gap-4 px-5 py-4 text-sm sm:text-base font-semibold text-slate-100 hover:bg-amber-500/5">
+              <span>É gratuito? Existe alguma assinatura oculta?</span>
+              <i data-lucide="plus" class="faq-plus h-4 w-4 shrink-0 text-amber-400 transition-transform" aria-hidden="true"></i>
+            </summary>
+            <div class="px-5 pb-5 text-sm leading-relaxed text-slate-300">
+              A plataforma é 100% gratuita, sem assinaturas, paywalls ou anúncios. Todas as ferramentas SRD 5.1, gerador de fichas, gerador de mapas e dados 3D estão liberadas sem limitação.
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Institutional Footer -->
+  <footer class="border-t border-amber-500/20 bg-obsidian-950 py-12">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 gap-8 md:grid-cols-12">
+        <div class="md:col-span-4 space-y-3">
+          <div class="flex items-center gap-2.5">
+            <span class="flex h-8 w-8 items-center justify-center rounded-lg border border-amber-400/50 bg-amber-500 text-obsidian-950">
+              <i data-lucide="swords" class="h-4 w-4" aria-hidden="true"></i>
+            </span>
+            <span class="font-arcane text-lg font-black tracking-wider text-amber-400">ARCANE LORE</span>
+          </div>
+          <p class="max-w-[36ch] text-xs sm:text-sm leading-relaxed text-slate-400">
+            Aplicação tática modular e 100% offline para mestres e jogadores de D&amp;D 5e. Criada por <strong class="text-slate-200">Wallace de Paulo Soares</strong>.
+          </p>
+          <div class="flex flex-wrap gap-3 pt-1 text-xs font-semibold text-slate-300">
+            <button type="button" data-open-legal="termos" class="hover:text-amber-300">Termos</button>
+            <button type="button" data-open-legal="privacidade" class="hover:text-amber-300">Privacidade &amp; LGPD</button>
+            <button type="button" data-open-legal="licenca" class="hover:text-amber-300">SRD 5.1 CC-BY-4.0</button>
+          </div>
+        </div>
+
+        <div class="md:col-span-4 space-y-2.5">
+          <h3 class="font-arcane text-sm font-bold text-slate-100">Contatos &amp; Redes Oficiais</h3>
+          <a href="https://wa.me/5522992004410" target="_blank" rel="noopener noreferrer" class="flex min-h-11 items-center gap-3 rounded-xl border border-slate-800 bg-obsidian-900 px-3.5 py-2 text-xs text-slate-200 hover:border-emerald-500/50 hover:text-emerald-300">
+            <i data-lucide="message-circle" class="h-4 w-4 text-emerald-400 shrink-0" aria-hidden="true"></i>
+            <span class="font-mono">(22) 99200-4410</span>
+          </a>
+          <a href="https://github.com/wallacextreme" target="_blank" rel="noopener noreferrer" class="flex min-h-11 items-center gap-3 rounded-xl border border-slate-800 bg-obsidian-900 px-3.5 py-2 text-xs text-slate-200 hover:border-purple-500/50 hover:text-purple-300">
+            <i data-lucide="external-link" class="h-4 w-4 text-purple-400 shrink-0" aria-hidden="true"></i>
+            <span class="font-mono">github.com/wallacextreme</span>
+          </a>
+          <a href="https://linkedin.com/in/wallace-soares" target="_blank" rel="noopener noreferrer" class="flex min-h-11 items-center gap-3 rounded-xl border border-slate-800 bg-obsidian-900 px-3.5 py-2 text-xs text-slate-200 hover:border-cyan-500/50 hover:text-cyan-300">
+            <i data-lucide="external-link" class="h-4 w-4 text-cyan-400 shrink-0" aria-hidden="true"></i>
+            <span class="font-mono">linkedin.com/in/wallace-soares</span>
+          </a>
+        </div>
+
+        <div class="md:col-span-4 space-y-3">
+          <h3 class="font-arcane text-sm font-bold text-amber-400">Apoie o Desenvolvimento (PIX)</h3>
+          <div class="rounded-2xl border border-amber-500/25 bg-obsidian-900 p-4 space-y-2.5">
+            <div class="flex items-center justify-between text-xs">
+              <span class="text-slate-400">Tipo: <strong class="text-slate-200">CPF</strong></span>
+              <span class="font-semibold text-emerald-400">Apoio Voluntário</span>
+            </div>
+            <div class="rounded-lg border border-slate-800 bg-obsidian-950 px-3 py-2 text-center font-mono text-sm font-bold tracking-wider text-amber-300 select-all">
+              05700690764
+            </div>
+            <button type="button" id="btn-copy-pix" class="flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-amber-500 px-4 text-xs font-extrabold uppercase tracking-wider text-obsidian-950 hover:bg-amber-400">
+              <i data-lucide="copy" class="h-4 w-4" aria-hidden="true"></i>
+              <span id="btn-copy-pix-text">Copiar Chave PIX</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-10 border-t border-slate-800 pt-6 text-center sm:flex sm:items-center sm:justify-between sm:text-left text-xs text-slate-400 gap-4">
+        <p>© 2026 Arcane Lore: Codex &amp; Quest Nexus. Wallace de Paulo Soares.</p>
+        <p class="mt-2 sm:mt-0">D&amp;D 5.1 SRD sob licença <strong class="text-slate-300">Creative Commons CC-BY-4.0</strong>.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Auth Modal -->
+  <div id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title" class="modal-backdrop fixed inset-0 z-[110] hidden items-center justify-center p-4">
+    <div class="arcane-panel-gold relative w-full max-w-md max-h-[90vh] overflow-y-auto rounded-2xl p-6">
+      <button type="button" id="btn-close-auth-modal" aria-label="Fechar janela de acesso" class="absolute right-4 top-4 inline-flex min-h-10 min-w-10 items-center justify-center rounded-lg border border-slate-700 bg-obsidian-950 text-slate-300 hover:border-amber-500/50 hover:text-white">
+        <i data-lucide="x" class="h-4 w-4" aria-hidden="true"></i>
+      </button>
+
+      <h2 id="auth-modal-title" class="font-arcane text-xl font-black text-amber-300 pr-10">Portal de Acesso Arcano</h2>
+      <p class="mt-1 text-xs text-slate-300">Cadastre-se ou entre localmente para abrir o simulador.</p>
+
+      <div role="tablist" class="my-5 flex gap-2 rounded-xl border border-slate-800 bg-obsidian-950 p-1">
+        <button type="button" role="tab" aria-selected="true" id="modal-tab-reg" class="auth-tab-btn active min-h-10 flex-1 rounded-lg border border-transparent text-xs font-bold text-slate-300">Cadastrar</button>
+        <button type="button" role="tab" aria-selected="false" id="modal-tab-log" class="auth-tab-btn min-h-10 flex-1 rounded-lg border border-transparent text-xs font-bold text-slate-300">Entrar</button>
+      </div>
+
+      <div id="modal-alert" class="hidden" role="status" aria-live="polite"></div>
+
+      <form id="modal-form-register" class="space-y-3.5">
+        <div>
+          <label for="modal-reg-name" class="mb-1 block text-xs font-semibold text-slate-300">Nome do Aventureiro</label>
+          <input type="text" id="modal-reg-name" required placeholder="Ex.: Sir Valeros" class="min-h-11 w-full rounded-xl border border-slate-700 bg-obsidian-950 px-3.5 text-sm text-slate-100" />
+        </div>
+        <div>
+          <label for="modal-reg-class" class="mb-1 block text-xs font-semibold text-slate-300">Classe Inicial</label>
+          <select id="modal-reg-class" class="min-h-11 w-full rounded-xl border border-slate-700 bg-obsidian-950 px-3.5 text-sm text-slate-100">
+            <option value="Guerreiro">Guerreiro</option>
+            <option value="Mago">Mago</option>
+            <option value="Ladino">Ladino</option>
+            <option value="Clérigo">Clérigo</option>
+            <option value="Bárbaro">Bárbaro</option>
+            <option value="Bardo">Bardo</option>
+            <option value="Paladino">Paladino</option>
+            <option value="Druida">Druida</option>
+            <option value="Patrulheiro">Patrulheiro</option>
+            <option value="Bruxo">Bruxo</option>
+            <option value="Feiticeiro">Feiticeiro</option>
+            <option value="Monge">Monge</option>
+          </select>
+        </div>
+        <div>
+          <label for="modal-reg-email" class="mb-1 block text-xs font-semibold text-slate-300">Email</label>
+          <input type="email" id="modal-reg-email" required placeholder="voce@reino.com" class="min-h-11 w-full rounded-xl border border-slate-700 bg-obsidian-950 px-3.5 text-sm text-slate-100" />
+        </div>
+        <div>
+          <label for="modal-reg-password" class="mb-1 block text-xs font-semibold text-slate-300">Senha Local</label>
+          <input type="password" id="modal-reg-password" required minlength="4" placeholder="Mínimo 4 caracteres" class="min-h-11 w-full rounded-xl border border-slate-700 bg-obsidian-950 px-3.5 text-sm text-slate-100" />
+        </div>
+        <button type="submit" class="min-h-11 w-full rounded-xl bg-amber-500 text-sm font-extrabold text-obsidian-950 hover:bg-amber-400">
+          Criar Conta &amp; Abrir Simulador
+        </button>
+      </form>
+
+      <form id="modal-form-login" class="hidden space-y-3.5">
+        <div>
+          <label for="modal-log-email" class="mb-1 block text-xs font-semibold text-slate-300">Email</label>
+          <input type="email" id="modal-log-email" required placeholder="voce@reino.com" class="min-h-11 w-full rounded-xl border border-slate-700 bg-obsidian-950 px-3.5 text-sm text-slate-100" />
+        </div>
+        <div>
+          <label for="modal-log-password" class="mb-1 block text-xs font-semibold text-slate-300">Senha</label>
+          <input type="password" id="modal-log-password" required placeholder="Sua senha" class="min-h-11 w-full rounded-xl border border-slate-700 bg-obsidian-950 px-3.5 text-sm text-slate-100" />
+        </div>
+        <button type="submit" class="min-h-11 w-full rounded-xl bg-amber-500 text-sm font-extrabold text-obsidian-950 hover:bg-amber-400">
+          Entrar no Simulador
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Legal / LGPD / SRD 5.1 Modal -->
+  <div id="legal-modal" role="dialog" aria-modal="true" aria-labelledby="legal-modal-title" class="modal-backdrop fixed inset-0 z-[110] hidden items-center justify-center p-4">
+    <div class="arcane-panel relative w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-2xl p-6">
+      <button type="button" id="btn-close-legal-modal" aria-label="Fechar aviso legal" class="absolute right-4 top-4 inline-flex min-h-10 min-w-10 items-center justify-center rounded-lg border border-slate-700 bg-obsidian-950 text-slate-300 hover:border-amber-500/50 hover:text-white">
+        <i data-lucide="x" class="h-4 w-4" aria-hidden="true"></i>
+      </button>
+      <h2 id="legal-modal-title" class="font-arcane text-lg font-black text-amber-300 pr-10">Termos, Privacidade &amp; Licença SRD</h2>
+      <div role="tablist" class="my-4 flex gap-1.5 rounded-xl border border-slate-800 bg-obsidian-950 p-1 text-xs font-bold">
+        <button type="button" role="tab" data-legal-tab="termos" aria-selected="true" class="auth-tab-btn active min-h-10 flex-1 rounded-lg border border-transparent text-slate-300">Termos</button>
+        <button type="button" role="tab" data-legal-tab="privacidade" aria-selected="false" class="auth-tab-btn min-h-10 flex-1 rounded-lg border border-transparent text-slate-300">LGPD</button>
+        <button type="button" role="tab" data-legal-tab="licenca" aria-selected="false" class="auth-tab-btn min-h-10 flex-1 rounded-lg border border-transparent text-slate-300">CC-BY-4.0</button>
+      </div>
+      <div data-legal-panel="termos" class="space-y-2 text-sm leading-relaxed text-slate-300">
+        <p>O Arcane Lore é oferecido gratuitamente como utilitário tático para RPG de mesa. Não há cobranças, assinaturas ou garantias implícitas de disponibilidade de terceiros.</p>
+      </div>
+      <div data-legal-panel="privacidade" class="hidden space-y-2 text-sm leading-relaxed text-slate-300">
+        <p>Arquitetura 100% Local-First (LGPD): não coletamos dados pessoais, não usamos cookies de rastreamento e não enviamos fichas ou senhas para servidores externos. Tudo permanece no seu navegador com hash SHA-256.</p>
+      </div>
+      <div data-legal-panel="licenca" class="hidden space-y-2 text-sm leading-relaxed text-slate-300">
+        <p>Este trabalho inclui material retirado do System Reference Document 5.1 (“SRD 5.1”) da Wizards of the Coast LLC, disponível sob a licença Creative Commons Attribution 4.0 International (CC-BY-4.0).</p>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

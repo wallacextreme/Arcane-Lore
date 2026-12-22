@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Simulador Tático D&amp;D 5e — Arcane Lore: Codex &amp; Quest Nexus</title>
+
+  <!-- Primary SEO -->
+  <meta name="description" content="Aplicação tática, local-first e 100% offline para D&amp;D 5e (SRD 5.1). Ficha interativa com CA em tempo real, motor de combate, dados 3D Three.js, compêndio com 108 magias e 134 monstros." />
+  <meta name="author" content="Wallace de Paulo Soares" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#06070a" />
+  <link rel="canonical" href="https://wallacextreme.github.io/Arcane-Lore/app.html" />
+  <link rel="icon" type="image/png" href="pwa-192x192.png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="Arcane Lore" />
+  <meta property="og:url" content="https://wallacextreme.github.io/Arcane-Lore/app.html" />
+  <meta property="og:title" content="Arcane Lore — Simulador Tático &amp; Codex D&amp;D 5e" />
+  <meta property="og:description" content="Ficha reativa, motor de combate contra CA, gerador de mapas, dados 3D Three.js e SRD 5.1 completo 100% offline." />
+  <meta property="og:image" content="https://wallacextreme.github.io/Arcane-Lore/og-banner.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://wallacextreme.github.io/Arcane-Lore/app.html" />
+  <meta name="twitter:title" content="Arcane Lore — Simulador Tático D&amp;D 5e" />
+  <meta name="twitter:description" content="Plataforma tática local-first para jogadores e mestres de RPG." />
+  <meta name="twitter:image" content="https://wallacextreme.github.io/Arcane-Lore/og-banner.jpg" />
+
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://wallacextreme.github.io/Arcane-Lore/app.html#webpage",
+        "url": "https://wallacextreme.github.io/Arcane-Lore/app.html",
+        "name": "Simulador Tático D&D 5e — Arcane Lore: Codex & Quest Nexus",
+        "inLanguage": "pt-BR",
+        "isPartOf": { "@id": "https://wallacextreme.github.io/Arcane-Lore/#website" },
+        "about": { "@id": "https://wallacextreme.github.io/Arcane-Lore/#software" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://wallacextreme.github.io/Arcane-Lore/app.html#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Início",
+            "item": "https://wallacextreme.github.io/Arcane-Lore/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Simulador Tático",
+            "item": "https://wallacextreme.github.io/Arcane-Lore/app.html"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+
+  <!-- Portal Gatekeeper: redireciona para o cadastro se não houver sessão ativa -->
+  <script>
+    (function() {
+      try {
+        var session = localStorage.getItem('ARCANE_ACTIVE_USER_V1');
+        if (!session) {
+          window.location.replace('index.html?auth=required#cadastro');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <script type="module" crossorigin src="./bundle/app-Dlo3F0Nj.js"></script>
+  <link rel="modulepreload" crossorigin href="./bundle/lucide-vendor-DsCPjKzq.js">
+  <link rel="modulepreload" crossorigin href="./bundle/crypto-BLFgnO9Q.js">
+  <link rel="stylesheet" crossorigin href="./bundle/crypto-CrixfjE_.css">
+<link rel="manifest" href="./manifest.webmanifest"><script id="vite-plugin-pwa:register-sw" src="./registerSW.js"></script></head>
+<body class="bg-obsidian-950 text-slate-100 min-h-screen flex flex-col selection:bg-amber-500 selection:text-obsidian-950">
+
+  <!-- ======================================================================
+       TACTICAL TOP HUD & NAVIGATION BAR
+       ====================================================================== -->
+  <header class="sticky top-0 z-40 bg-obsidian-900/95 backdrop-blur-md border-b border-amber-500/20 shadow-xl">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 gap-2 sm:gap-4">
+
+        <!-- Brand -->
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-amber-500 text-obsidian-950 flex items-center justify-center shrink-0 border border-amber-300/60">
+            <i data-lucide="swords" class="w-5 h-5" aria-hidden="true"></i>
+          </div>
+          <div class="truncate">
+            <h1 class="text-sm sm:text-lg font-black font-arcane tracking-wider text-amber-400 truncate">
+              ARCANE LORE
+            </h1>
+            <p class="hidden sm:block text-[10px] text-slate-400 font-medium tracking-widest uppercase -mt-0.5">
+              Codex &amp; Quest Nexus
+            </p>
+          </div>
+        </div>
+
+        <!-- Global Search / Command Palette (Desktop) -->
+        <div class="hidden md:flex flex-1 max-w-md mx-4">
+          <button
+            type="button"
+            id="btn-open-palette"
+            class="w-full min-h-11 flex items-center justify-between px-3.5 rounded-lg bg-obsidian-950 border border-slate-700/80 hover:border-amber-500/50 text-slate-300 hover:text-white text-xs transition-colors"
+          >
+            <span class="flex items-center gap-2">
+              <i data-lucide="search" class="w-4 h-4 text-amber-400" aria-hidden="true"></i>
+              <span>Buscar magias, monstros, missões...</span>
+            </span>
+            <kbd class="px-1.5 py-0.5 text-[10px] font-mono bg-slate-800 rounded border border-slate-700 text-slate-300">Ctrl + K</kbd>
+          </button>
+        </div>
+
+        <!-- System Controls -->
+        <div class="flex items-center gap-1.5 sm:gap-2">
+          <!-- Mobile Search Button -->
+          <button
+            type="button"
+            id="btn-open-palette-mobile"
+            aria-label="Buscar magias, monstros e comandos"
+            class="md:hidden min-h-11 min-w-11 inline-flex items-center justify-center rounded-lg bg-obsidian-950 border border-slate-700 text-amber-400 hover:border-amber-500/60"
+          >
+            <i data-lucide="search" class="w-4 h-4" aria-hidden="true"></i>
+          </button>
+
+          <!-- Offline Status Badge -->
+          <div id="offline-status-badge" class="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-[11px] font-semibold bg-emerald-950/60 text-emerald-300 border border-emerald-500/40">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span class="hidden lg:inline">Local-First</span>
+          </div>
+
+          <!-- Audio Toggle -->
+          <button
+            type="button"
+            id="btn-toggle-sound"
+            aria-label="Ativar ou silenciar efeitos sonoros"
+            class="min-h-11 min-w-11 px-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-semibold text-slate-200 transition-colors flex items-center justify-center gap-1.5"
+          >
+            <i data-lucide="volume-2" class="w-4 h-4" aria-hidden="true"></i>
+          </button>
+
+          <!-- Backup -->
+          <button
+            type="button"
+            id="btn-open-backup"
+            aria-label="Gerenciar dados e backup JSON"
+            class="min-h-11 min-w-11 px-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-semibold text-slate-200 transition-colors flex items-center justify-center gap-1.5"
+          >
+            <i data-lucide="hard-drive-download" class="w-4 h-4" aria-hidden="true"></i>
+            <span class="hidden lg:inline">Backup</span>
+          </button>
+
+          <!-- Back to Landing -->
+          <a
+            href="index.html"
+            aria-label="Voltar para a página inicial"
+            class="hidden sm:flex min-h-11 items-center gap-1.5 px-3 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 hover:border-amber-500/40 text-slate-200 hover:text-amber-300 text-xs font-semibold transition-colors"
+          >
+            <i data-lucide="home" class="w-4 h-4" aria-hidden="true"></i>
+            <span class="hidden lg:inline">Início</span>
+          </a>
+
+          <!-- Profile -->
+          <button
+            type="button"
+            id="btn-user-profile"
+            aria-label="Perfil do aventureiro e acesso"
+            class="min-h-11 flex items-center gap-1.5 px-2.5 sm:px-3 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 text-xs font-semibold transition-colors"
+          >
+            <i data-lucide="user" class="w-4 h-4" aria-hidden="true"></i>
+            <span class="hidden sm:inline">Perfil</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Desktop Module Tabs -->
+      <nav role="tablist" class="hidden md:flex items-center space-x-1 overflow-x-auto pb-1 text-xs lg:text-sm font-arcane scrollbar-none" aria-label="Abas de Módulos">
+        <button type="button" role="tab" aria-selected="true" data-tab="character" class="nav-tab-btn nav-tab-active px-3 py-2.5 font-bold border-b-2 whitespace-nowrap transition-colors flex items-center gap-1.5">
+          <i data-lucide="shield" class="w-4 h-4" aria-hidden="true"></i> Ficha 5e
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-tab="chargen" class="nav-tab-btn px-3 py-2.5 font-bold border-b-2 border-transparent text-slate-300 hover:text-white whitespace-nowrap transition-colors flex items-center gap-1.5">
+          <i data-lucide="sparkles" class="w-4 h-4" aria-hidden="true"></i> Gerador de Fichas
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-tab="mapgen" class="nav-tab-btn px-3 py-2.5 font-bold border-b-2 border-transparent text-slate-300 hover:text-white whitespace-nowrap transition-colors flex items-center gap-1.5">
+          <i data-lucide="map" class="w-4 h-4" aria-hidden="true"></i> Gerador de Mapas
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-tab="compendium" class="nav-tab-btn px-3 py-2.5 font-bold border-b-2 border-transparent text-slate-300 hover:text-white whitespace-nowrap transition-colors flex items-center gap-1.5">
+          <i data-lucide="scroll-text" class="w-4 h-4" aria-hidden="true"></i> Compêndio
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-tab="books" class="nav-tab-btn px-3 py-2.5 font-bold border-b-2 border-transparent text-slate-300 hover:text-white whitespace-nowrap transition-colors flex items-center gap-1.5">
+          <i data-lucide="book-open" class="w-4 h-4" aria-hidden="true"></i> Tríade SRD
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-tab="vault" class="nav-tab-btn px-3 py-2.5 font-bold border-b-2 border-transparent text-slate-300 hover:text-white whitespace-nowrap transition-colors flex items-center gap-1.5">
+          <i data-lucide="gem" class="w-4 h-4" aria-hidden="true"></i> Vault
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-tab="quests" class="nav-tab-btn px-3 py-2.5 font-bold border-b-2 border-transparent text-slate-300 hover:text-white whitespace-nowrap transition-colors flex items-center gap-1.5">
+          <i data-lucide="compass" class="w-4 h-4" aria-hidden="true"></i> Missões
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-tab="combat" class="nav-tab-btn px-3 py-2.5 font-bold border-b-2 border-transparent text-slate-300 hover:text-white whitespace-nowrap transition-colors flex items-center gap-1.5">
+          <i data-lucide="swords" class="w-4 h-4" aria-hidden="true"></i> Combate
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-tab="rules-guide" class="nav-tab-btn px-3 py-2.5 font-bold border-b-2 border-transparent text-slate-300 hover:text-white whitespace-nowrap transition-colors flex items-center gap-1.5">
+          <i data-lucide="book-open" class="w-4 h-4" aria-hidden="true"></i> Regras
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-tab="battle-tutorial" class="nav-tab-btn px-3 py-2.5 font-bold border-b-2 border-transparent text-slate-300 hover:text-white whitespace-nowrap transition-colors flex items-center gap-1.5">
+          <i data-lucide="crosshair" class="w-4 h-4" aria-hidden="true"></i> Manual
+        </button>
+        <button type="button" role="tab" aria-selected="false" data-tab="dice" class="nav-tab-btn px-3 py-2.5 font-bold border-b-2 border-transparent text-slate-300 hover:text-white whitespace-nowrap transition-colors flex items-center gap-1.5">
+          <i data-lucide="dices" class="w-4 h-4" aria-hidden="true"></i> Dados 3D
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Stage -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-5 main-bottom-pad">
+    <div id="hero-auth-portal" class="mb-6"></div>
+    <section id="character-view" class="transition-opacity duration-200"></section>
+    <section id="chargen-view" class="hidden transition-opacity duration-200"></section>
+    <section id="mapgen-view" class="hidden transition-opacity duration-200"></section>
+    <section id="compendium-view" class="hidden transition-opacity duration-200"></section>
+    <section id="books-view" class="hidden transition-opacity duration-200"></section>
+    <section id="vault-view" class="hidden transition-opacity duration-200"></section>
+    <section id="quests-view" class="hidden transition-opacity duration-200"></section>
+    <section id="combat-view" class="hidden transition-opacity duration-200"></section>
+    <section id="rules-guide-view" class="hidden transition-opacity duration-200"></section>
+    <section id="battle-tutorial-view" class="hidden transition-opacity duration-200"></section>
+    <section id="dice-view" class="hidden transition-opacity duration-200"></section>
+  </main>
+
+  <!-- Mobile Bottom Tactical Dock -->
+  <nav id="mobile-bottom-dock" aria-label="Navegação tática inferior" class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-obsidian-900/95 backdrop-blur-xl border-t border-amber-500/25 pb-safe-nav">
+    <div class="grid grid-cols-5">
+      <button type="button" data-tab="character" aria-selected="true" class="mobile-dock-btn relative min-h-[56px] flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold text-slate-300">
+        <span class="dock-indicator absolute top-0 inset-x-3 h-0.5 bg-amber-400 opacity-0 transition-opacity"></span>
+        <i data-lucide="shield" class="w-5 h-5" aria-hidden="true"></i>
+        <span>Ficha</span>
+      </button>
+      <button type="button" data-tab="combat" aria-selected="false" class="mobile-dock-btn relative min-h-[56px] flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold text-slate-300">
+        <span class="dock-indicator absolute top-0 inset-x-3 h-0.5 bg-amber-400 opacity-0 transition-opacity"></span>
+        <i data-lucide="swords" class="w-5 h-5" aria-hidden="true"></i>
+        <span>Combate</span>
+      </button>
+      <button type="button" data-tab="dice" aria-selected="false" class="mobile-dock-btn relative min-h-[56px] flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold text-slate-300">
+        <span class="dock-indicator absolute top-0 inset-x-3 h-0.5 bg-amber-400 opacity-0 transition-opacity"></span>
+        <i data-lucide="dices" class="w-5 h-5" aria-hidden="true"></i>
+        <span>Dados</span>
+      </button>
+      <button type="button" data-tab="compendium" aria-selected="false" class="mobile-dock-btn relative min-h-[56px] flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold text-slate-300">
+        <span class="dock-indicator absolute top-0 inset-x-3 h-0.5 bg-amber-400 opacity-0 transition-opacity"></span>
+        <i data-lucide="scroll-text" class="w-5 h-5" aria-hidden="true"></i>
+        <span>Codex</span>
+      </button>
+      <button type="button" id="btn-open-modules-drawer" aria-expanded="false" aria-controls="mobile-modules-drawer" aria-selected="false" class="mobile-dock-btn relative min-h-[56px] flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold text-slate-300">
+        <span class="dock-indicator absolute top-0 inset-x-3 h-0.5 bg-amber-400 opacity-0 transition-opacity"></span>
+        <i data-lucide="layers" class="w-5 h-5" aria-hidden="true"></i>
+        <span>Arsenal</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile All-Modules Drawer (Bottom Sheet) -->
+  <div id="mobile-modules-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-modules-title" class="md:hidden fixed inset-0 z-50 hidden modal-backdrop flex items-end">
+    <div class="w-full max-h-[82vh] overflow-y-auto rounded-t-3xl border-t border-amber-500/30 bg-obsidian-900 p-5 pb-8 shadow-2xl">
+      <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-800">
+        <h2 id="drawer-modules-title" class="font-arcane text-base font-black text-amber-300">Arsenal de Módulos</h2>
+        <button type="button" id="btn-close-modules-drawer" aria-label="Fechar menu de módulos" class="min-h-10 min-w-10 inline-flex items-center justify-center rounded-lg border border-slate-700 bg-obsidian-950 text-slate-200">
+          <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div class="grid grid-cols-2 gap-2.5 text-xs font-bold">
+        <button type="button" data-tab="character" class="drawer-tab-btn min-h-12 flex items-center gap-2.5 rounded-xl border border-slate-800 bg-obsidian-950 px-3 text-slate-200"><i data-lucide="shield" class="w-4 h-4 text-amber-400"></i><span>Ficha 5e</span></button>
+        <button type="button" data-tab="chargen" class="drawer-tab-btn min-h-12 flex items-center gap-2.5 rounded-xl border border-slate-800 bg-obsidian-950 px-3 text-slate-200"><i data-lucide="sparkles" class="w-4 h-4 text-purple-400"></i><span>Gerador</span></button>
+        <button type="button" data-tab="mapgen" class="drawer-tab-btn min-h-12 flex items-center gap-2.5 rounded-xl border border-slate-800 bg-obsidian-950 px-3 text-slate-200"><i data-lucide="map" class="w-4 h-4 text-emerald-400"></i><span>Mapas</span></button>
+        <button type="button" data-tab="compendium" class="drawer-tab-btn min-h-12 flex items-center gap-2.5 rounded-xl border border-slate-800 bg-obsidian-950 px-3 text-slate-200"><i data-lucide="scroll-text" class="w-4 h-4 text-amber-400"></i><span>Compêndio</span></button>
+        <button type="button" data-tab="books" class="drawer-tab-btn min-h-12 flex items-center gap-2.5 rounded-xl border border-slate-800 bg-obsidian-950 px-3 text-slate-200"><i data-lucide="book-open" class="w-4 h-4 text-purple-400"></i><span>Tríade SRD</span></button>
+        <button type="button" data-tab="vault" class="drawer-tab-btn min-h-12 flex items-center gap-2.5 rounded-xl border border-slate-800 bg-obsidian-950 px-3 text-slate-200"><i data-lucide="gem" class="w-4 h-4 text-cyan-400"></i><span>Vault Mídias</span></button>
+        <button type="button" data-tab="quests" class="drawer-tab-btn min-h-12 flex items-center gap-2.5 rounded-xl border border-slate-800 bg-obsidian-950 px-3 text-slate-200"><i data-lucide="compass" class="w-4 h-4 text-amber-400"></i><span>Missões</span></button>
+        <button type="button" data-tab="combat" class="drawer-tab-btn min-h-12 flex items-center gap-2.5 rounded-xl border border-slate-800 bg-obsidian-950 px-3 text-slate-200"><i data-lucide="swords" class="w-4 h-4 text-red-400"></i><span>Combate</span></button>
+        <button type="button" data-tab="rules-guide" class="drawer-tab-btn min-h-12 flex items-center gap-2.5 rounded-xl border border-slate-800 bg-obsidian-950 px-3 text-slate-200"><i data-lucide="book-open" class="w-4 h-4 text-emerald-400"></i><span>Como Jogar</span></button>
+        <button type="button" data-tab="battle-tutorial" class="drawer-tab-btn min-h-12 flex items-center gap-2.5 rounded-xl border border-slate-800 bg-obsidian-950 px-3 text-slate-200"><i data-lucide="crosshair" class="w-4 h-4 text-cyan-400"></i><span>Manual Batalha</span></button>
+        <button type="button" data-tab="dice" class="drawer-tab-btn min-h-12 flex items-center gap-2.5 rounded-xl border border-slate-800 bg-obsidian-950 px-3 text-slate-200 col-span-2 justify-center"><i data-lucide="dices" class="w-4 h-4 text-amber-400"></i><span>Torre de Dados 3D (Three.js)</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Global Command Palette (Ctrl + K) -->
+  <div id="modal-command-palette" role="dialog" aria-modal="true" aria-label="Paleta de comandos e busca rápida" class="fixed inset-0 z-50 flex items-start justify-center pt-16 sm:pt-20 p-4 modal-backdrop hidden">
+    <div class="arcane-panel p-4 rounded-2xl border border-amber-500/40 w-full max-w-xl shadow-2xl relative">
+      <div class="flex items-center gap-3 pb-3 border-b border-slate-800">
+        <i data-lucide="search" class="w-5 h-5 text-amber-400 shrink-0" aria-hidden="true"></i>
+        <input
+          type="text"
+          id="command-palette-input"
+          placeholder="Digite um comando, magia, monstro ou missão..."
+          class="flex-1 min-h-10 bg-transparent text-sm text-slate-100 placeholder-slate-400 focus:outline-none font-medium"
+        />
+        <button type="button" id="btn-close-palette" aria-label="Fechar busca" class="min-h-10 min-w-10 inline-flex items-center justify-center rounded-lg text-slate-300 hover:text-white">
+          <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div id="command-palette-results" class="mt-3 space-y-1.5 max-h-80 overflow-y-auto pr-1 text-xs"></div>
+      <div class="pt-3 border-t border-slate-800/80 mt-3 flex items-center justify-between text-[11px] text-slate-400">
+        <span>Navegação tática instantânea</span>
+        <span>ESC para fechar</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Backup & Storage Modal -->
+  <div id="modal-backup" role="dialog" aria-modal="true" aria-labelledby="modal-backup-title" class="fixed inset-0 z-50 flex items-center justify-center p-4 modal-backdrop hidden">
+    <div class="arcane-panel p-6 rounded-2xl border border-amber-500/40 w-full max-w-md shadow-2xl relative">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-800 mb-4">
+        <h2 id="modal-backup-title" class="font-arcane font-bold text-amber-300 text-base flex items-center gap-2">
+          <i data-lucide="hard-drive-download" class="w-4 h-4" aria-hidden="true"></i> Gestão de Dados &amp; Local-First
+        </h2>
+        <button type="button" id="btn-close-backup" aria-label="Fechar modal de backup" class="min-h-10 min-w-10 inline-flex items-center justify-center rounded-lg text-slate-300 hover:text-white">
+          <i data-lucide="x" class="w-4 h-4" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div class="space-y-4 text-xs">
+        <p class="text-slate-300 leading-relaxed">
+          O Arcane Lore armazena 100% dos seus dados localmente via <code class="text-amber-400">localStorage</code> e <code class="text-purple-300">Cache API</code>. Exporte e restaure backups quando quiser.
+        </p>
+
+        <div class="p-3.5 rounded-xl bg-obsidian-950 border border-slate-800 space-y-2">
+          <div class="font-bold text-slate-100">Exportar Campanha (JSON)</div>
+          <p class="text-[11px] text-slate-400">Gera um backup completo com personagem, missões e encontros.</p>
+          <button type="button" id="btn-export-json" class="min-h-11 w-full bg-amber-500 hover:bg-amber-400 text-obsidian-950 font-bold rounded-lg transition-colors">
+            Baixar Backup .JSON
+          </button>
+        </div>
+
+        <div class="p-3.5 rounded-xl bg-obsidian-950 border border-slate-800 space-y-2">
+          <div class="font-bold text-slate-100">Restaurar Campanha (JSON)</div>
+          <p class="text-[11px] text-slate-400">Carregue um arquivo JSON de backup previamente exportado.</p>
+          <label class="block">
+            <span class="sr-only">Selecionar arquivo JSON de backup</span>
+            <input type="file" id="input-import-json" accept=".json" class="block w-full text-xs text-slate-300 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-purple-900 file:text-purple-100 hover:file:bg-purple-800 cursor-pointer" />
+          </label>
+        </div>
+
+        <div class="pt-2 border-t border-slate-800 flex justify-between items-center">
+          <span class="text-slate-400 text-[11px]">Precisa recomeçar?</span>
+          <button type="button" id="btn-reset-data" class="min-h-10 px-2 text-red-400 hover:text-red-300 font-semibold text-xs">
+            Restaurar Base Padrão
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Auth & Profile Modal -->
+  <div id="modal-auth" role="dialog" aria-modal="true" aria-label="Perfil do aventureiro" class="fixed inset-0 z-50 flex items-center justify-center p-4 modal-backdrop hidden">
+    <div id="modal-auth-content" class="w-full max-w-md"></div>
+  </div>
+
+  <!-- Institutional Footer -->
+  <footer class="mt-auto border-t border-amber-500/20 bg-obsidian-900/95 text-slate-300 pt-10 pb-24 md:pb-10 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-8">
+      <div class="md:col-span-4 space-y-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-amber-500 text-obsidian-950 flex items-center justify-center">
+            <i data-lucide="swords" class="w-4 h-4" aria-hidden="true"></i>
+          </div>
+          <span class="font-arcane font-black text-lg text-amber-400 tracking-wider">ARCANE LORE</span>
+        </div>
+        <p class="text-xs text-slate-400 leading-relaxed">
+          Aplicação web tática, modular e 100% offline para mestres e jogadores de D&amp;D 5ª Edição. Construída por <strong class="text-slate-200">Wallace de Paulo Soares</strong>.
+        </p>
+      </div>
+
+      <div class="md:col-span-4 space-y-2.5">
+        <h2 class="font-arcane font-bold text-sm text-slate-100">Contatos &amp; Redes Oficiais</h2>
+        <a href="https://wa.me/5522992004410" target="_blank" rel="noopener noreferrer" class="flex min-h-11 items-center gap-2.5 px-3 rounded-lg bg-obsidian-950 border border-slate-800 hover:border-emerald-500/50 text-xs text-slate-200 hover:text-emerald-300">
+          <i data-lucide="message-circle" class="w-4 h-4 text-emerald-400" aria-hidden="true"></i>
+          <span class="font-mono">(22) 99200-4410</span>
+        </a>
+        <a href="https://github.com/wallacextreme" target="_blank" rel="noopener noreferrer" class="flex min-h-11 items-center gap-2.5 px-3 rounded-lg bg-obsidian-950 border border-slate-800 hover:border-purple-500/50 text-xs text-slate-200 hover:text-purple-300">
+          <i data-lucide="external-link" class="w-4 h-4 text-purple-400" aria-hidden="true"></i>
+          <span class="font-mono">github.com/wallacextreme</span>
+        </a>
+        <a href="https://linkedin.com/in/wallace-soares" target="_blank" rel="noopener noreferrer" class="flex min-h-11 items-center gap-2.5 px-3 rounded-lg bg-obsidian-950 border border-slate-800 hover:border-cyan-500/50 text-xs text-slate-200 hover:text-cyan-300">
+          <i data-lucide="external-link" class="w-4 h-4 text-cyan-400" aria-hidden="true"></i>
+          <span class="font-mono">linkedin.com/in/wallace-soares</span>
+        </a>
+      </div>
+
+      <div class="md:col-span-4 space-y-3">
+        <h2 class="font-arcane font-bold text-sm text-amber-400">Apoie o Desenvolvimento (PIX)</h2>
+        <div class="p-3.5 rounded-xl bg-obsidian-950 border border-amber-500/30 space-y-2.5">
+          <div class="flex items-center justify-between text-[11px]">
+            <span class="text-slate-400">Tipo: <strong class="text-slate-200">CPF</strong></span>
+            <span class="text-emerald-400 font-semibold">Doação Voluntária</span>
+          </div>
+          <div class="p-2 rounded bg-obsidian-900 border border-slate-800 font-mono text-center text-xs text-amber-300 font-bold select-all tracking-wider">
+            05700690764
+          </div>
+          <button type="button" id="btn-copy-pix" class="min-h-11 w-full px-3 rounded-lg bg-amber-500 hover:bg-amber-400 text-obsidian-950 font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2">
+            <i data-lucide="copy" class="w-4 h-4" aria-hidden="true"></i>
+            <span id="btn-copy-pix-text">Copiar Chave PIX</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto pt-6 mt-8 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-400 text-center sm:text-left">
+      <div>© 2026 Arcane Lore: Codex &amp; Quest Nexus. Criado por <strong class="text-slate-200">Wallace de Paulo Soares</strong>.</div>
+      <div>SRD 5.1 licenciado sob <strong class="text-slate-300">Creative Commons CC-BY-4.0</strong>.</div>
+    </div>
+  </footer>
+
+</body>
+</html>
